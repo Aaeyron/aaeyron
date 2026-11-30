@@ -45,7 +45,7 @@ export default function CertificateCard({
         aria-hidden
         className="chip absolute -top-2.5 left-4 z-10 py-0 text-[0.65rem]"
       >
-        <span className="text-accent-text">{pad(index + 1)}</span> / {pad(total)}
+        <span className="text-ink">{pad(index + 1)}</span> / {pad(total)}
       </span>
 
       {/* ---------- Image side ---------- */}

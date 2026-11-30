@@ -19,11 +19,15 @@ async function githubFetch(path: string, revalidate: number): Promise<unknown> {
   return response.json();
 }
 
+/** How many items the home GitHub panel shows. */
+export const RECENT_COMMITS = 4;
+export const TOP_LANGUAGES = 4;
+
 /** Search authored public commits; push events do not reliably include commit details. */
 export async function getRecentCommits(): Promise<RecentCommit[] | null> {
   try {
     const query = encodeURIComponent(`author:${githubUsername}`);
-    const data = await githubFetch(`/search/commits?q=${query}&sort=committer-date&order=desc&per_page=5`, 3600);
+    const data = await githubFetch(`/search/commits?q=${query}&sort=committer-date&order=desc&per_page=${RECENT_COMMITS}`, 3600);
     if (!isRecord(data) || data.incomplete_results !== false || !Array.isArray(data.items)) return null;
     const commits: RecentCommit[] = [];
     for (const item of data.items) {
@@ -46,7 +50,8 @@ export async function getRecentCommits(): Promise<RecentCommit[] | null> {
   }
 }
 
-/** Percentages use all code bytes. Group the remainder and round to a total of 100.0%. */
+/** Percentages use all code bytes: the top TOP_LANGUAGES, plus the rest grouped as "Other" (the
+ * panel lists only the named languages). Rounded so all buckets total 100.0%. */
 export function summarizeLanguages(repositories: LanguageBytes[]): LanguageShare[] {
   const totals = new Map<string, number>();
   for (const languages of repositories) {
@@ -56,8 +61,8 @@ export function summarizeLanguages(repositories: LanguageBytes[]): LanguageShare
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   const total = sorted.reduce((sum, [, bytes]) => sum + bytes, 0);
   if (!total) return [];
-  const buckets = sorted.slice(0, 5);
-  if (sorted.length > 5) buckets.push(["Other", sorted.slice(5).reduce((sum, [, bytes]) => sum + bytes, 0)]);
+  const buckets = sorted.slice(0, TOP_LANGUAGES);
+  if (sorted.length > TOP_LANGUAGES) buckets.push(["Other", sorted.slice(TOP_LANGUAGES).reduce((sum, [, bytes]) => sum + bytes, 0)]);
   const shares = buckets.map(([name, bytes]) => ({ name, units: Math.floor(bytes / total * 1000), exact: bytes / total * 1000 }));
   const missing = 1000 - shares.reduce((sum, share) => sum + share.units, 0);
   const remainderOrder = [...shares].sort((a, b) => (b.exact - b.units) - (a.exact - a.units));

@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
- * Slim section rail for /resources and the internship case study, desktop only (≥1280px). A hairline with a short tick and
+ * Slim section rail for the internship case study, desktop only (≥1280px). A hairline with a short tick and
  * the section number for each group, like a ruler. Scroll-spy (IntersectionObserver) marks the
  * section in view: its number turns ink with a longer ink tick and the link gets
  * aria-current. Each number is a plain anchor (Lenis smooth-scrolls it, or it jumps instantly

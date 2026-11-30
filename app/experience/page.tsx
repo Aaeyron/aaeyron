@@ -92,7 +92,7 @@ export default function Experience() {
                     </dl>
                   </article>
 
-                  {/* The project(s) built during it, with one blue accent line on the left (static). The
+                  {/* The project(s) built during it, with one grey line on the left (static). The
                       button (to /experience/<slug>) is the only thing here that reacts on hover. */}
                   {job.builtDuring.map((product) => (
                     <article
@@ -100,7 +100,7 @@ export default function Experience() {
                       aria-labelledby={`built-${product.slug}`}
                       className="border-t border-line pt-8 lg:border-t-0 lg:pl-12 lg:pt-0"
                     >
-                      <div className="border-l-2 border-accent pl-4 sm:pl-6">
+                      <div className="border-l-2 border-line-strong pl-4 sm:pl-6">
                         <div className="flex h-6 items-center gap-4">
                           <span className="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-muted">Built during this internship</span>
                           <span aria-hidden className="h-px min-w-4 flex-1 bg-line" />

@@ -35,7 +35,7 @@ export default function SelectedProjectCard({ project, index, total }: Props) {
       <div className="flex flex-1 flex-col p-6 sm:p-7">
         <div className="flex items-start justify-between gap-4">
           <span className="font-mono text-xs text-muted">
-            <span className="text-accent-text">{num}</span> / {String(total).padStart(2, "0")}
+            <span className="text-ink">{num}</span> / {String(total).padStart(2, "0")}
           </span>
           <ul className="flex flex-wrap justify-end gap-1.5" aria-label="Status">
             {project.badges.map((b) => (
@@ -48,7 +48,7 @@ export default function SelectedProjectCard({ project, index, total }: Props) {
 
         <span
           aria-hidden
-          className="draw-x mt-6 block h-px w-8 bg-accent"
+          className="draw-x mt-6 block h-px w-8 bg-ink"
         />
 
         <h3 id={`sp-${project.slug}`} className="mt-5 text-2xl font-semibold tracking-[-0.025em] sm:text-[1.75rem]">

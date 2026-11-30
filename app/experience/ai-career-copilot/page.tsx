@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { aiCareerCopilot as product, type ProductBullet } from "@/lib/content";
-import SectionRail from "../../components/resources/SectionRail";
+import SectionRail from "../../components/ui/SectionRail";
 import ButtonLink from "../../components/ui/ButtonLink";
-import { CornerMarks, Highlight, Label, LabelRule, PlusMarks, SectionHeader } from "../../components/ui/primitives";
+import { CornerMarks, Highlight, Label, LabelRule, SectionHeader } from "../../components/ui/primitives";
 
 export const metadata: Metadata = {
   title: "AI Career Copilot",
@@ -18,26 +18,6 @@ const caption = "font-mono text-[0.7rem] uppercase tracking-[0.08em] text-muted"
 /** Body copy: 15–16px, ~1.65 line-height, ~65ch lines. */
 const body = "max-w-[65ch] text-[0.9375rem] leading-[1.65] sm:text-base";
 const sharpBtn = "sharp rounded-none!";
-
-/**
- * Corner + texture per numbered section, so neighbours never match. Each card keeps to three
- * details: a corner treatment, a texture and the accent tick.
- */
-const sectionLooks: { corner: "brackets" | "plus" | "notch"; tex: string }[] = [
-  { corner: "brackets", tex: "tex-lines fade-tr" },
-  { corner: "plus", tex: "tex-dots fade-br" },
-  { corner: "notch", tex: "tex-grid fade-tr" },
-  { corner: "brackets", tex: "tex-cross fade-bl" },
-  { corner: "plus", tex: "tex-lines fade-br" },
-  { corner: "notch", tex: "tex-dots fade-tr" },
-  { corner: "brackets", tex: "tex-grid fade-bl" },
-];
-
-function Corner({ kind }: { kind: (typeof sectionLooks)[number]["corner"] }) {
-  if (kind === "plus") return <PlusMarks />;
-  if (kind === "notch") return <span aria-hidden className="notch" />;
-  return <CornerMarks />;
-}
 
 function Bullet({ item }: { item: ProductBullet }) {
   return (
@@ -84,7 +64,7 @@ function ExternalButton({ href, variant, children }: { href: string; variant: "p
  * Case study for AI Career Copilot (built during the Apno AI internship). Linked from the
  * internship card on /experience; not in the nav, so the navbar keeps Experience active
  * (isActivePath matches /experience/*). Everything is visible (no accordions); the seven
- * numbered sections get the desktop-only section rail (≥1280px) from /resources.
+ * numbered sections get the desktop-only section rail (≥1280px).
  */
 export default function AiCareerCopilotPage() {
   return (
@@ -121,7 +101,7 @@ export default function AiCareerCopilotPage() {
         <div className="lg:col-span-8">
           <p className={caption}>Overview</p>
           <p className="mt-3 max-w-[65ch] text-lg leading-[1.65] text-ink">{product.overview}</p>
-          <div className="mt-8 border-l-2 border-accent pl-4">
+          <div className="mt-8 border-l-2 border-line-strong pl-4">
             <p className={caption}>Starting point</p>
             <p className={`mt-1.5 text-muted ${body}`}>{product.startingPoint}</p>
           </div>
@@ -129,15 +109,13 @@ export default function AiCareerCopilotPage() {
       </section>
 
       {/* Key numbers: the page's visual highlight. Static card (no hover): card shadow, corner
-          brackets, a dot texture from the bottom-right and the accent tick. */}
+          brackets, a dot texture from the bottom-right and the ink tick. */}
       <section aria-labelledby="numbers-title" className="mt-[var(--block-gap)]" data-reveal>
         <h2 id="numbers-title" className={caption}>
           Key numbers
         </h2>
         <div className="card relative mt-4 border border-line bg-bg">
           <CornerMarks />
-          <span aria-hidden className="tex tex-dots fade-br" />
-          <span aria-hidden className="absolute -left-px top-6 h-5 w-0.5 bg-accent" />
           <dl className="relative grid sm:grid-cols-3">
             {product.stats.map((s, n) => (
               <div
@@ -179,14 +157,11 @@ export default function AiCareerCopilotPage() {
         <SectionRail sections={product.groups.map((g) => ({ id: g.id, label: g.title }))} />
         <div className="space-y-[var(--block-gap)]">
           {product.groups.map((g, i) => {
-            const look = sectionLooks[i % sectionLooks.length];
             const titleId = `${g.id}-title`;
             return (
               <section key={g.id} id={g.id} aria-labelledby={titleId} className="scroll-mt-28" data-reveal>
                 <div className="card relative border border-line bg-bg p-6 sm:p-8">
-                  <Corner kind={look.corner} />
-                  <span aria-hidden className={`tex ${look.tex}`} />
-                  <span aria-hidden className="absolute -left-px top-7 h-5 w-0.5 bg-accent sm:top-9" />
+                  <CornerMarks />
                   <div className="relative grid gap-6 lg:grid-cols-12 lg:gap-10">
                     <div className="lg:col-span-4">
                       <LabelRule index={pad(i + 1)} className="max-w-56">

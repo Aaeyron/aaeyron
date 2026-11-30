@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { certifications, projects, projectsSummary, selectedProjects } from "@/lib/content";
+import { certifications, selectedProjects } from "@/lib/content";
+import BackgroundBoxes from "./components/layout/BackgroundBoxes";
 import Hero from "./components/home/Hero";
-import SchoolProjectCard from "./components/projects/SchoolProjectCard";
 import TechStack from "./components/home/TechStack";
-import AboutTeaser from "./components/home/AboutTeaser";
 import GitHubContributions from "./components/home/GitHubContributions";
 import ContactBlock from "./components/home/ContactBlock";
 import SelectedProjectCard from "./components/projects/SelectedProjectCard";
@@ -34,6 +33,8 @@ function MoreLink({ href, children }: { href: string; children: React.ReactNode 
 export default function Home() {
   return (
     <>
+      {/* More background squares on the home page, on top of the set every page gets. */}
+      <BackgroundBoxes set="home" />
       <Hero />
 
       <section id="work" aria-labelledby="work-title" className="section border-t border-line">
@@ -41,7 +42,7 @@ export default function Home() {
           <SectionHeader
             id="work-title"
             index="01"
-            label="Selected projects · 2026"
+            label="Projects"
             title={<>What I’m <Highlight>building</Highlight> this year.</>}
             action={<MoreLink href="/projects">All projects</MoreLink>}
           >
@@ -58,44 +59,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="school-projects" aria-labelledby="school-title" className="section border-t border-line">
-        <div className="container-x">
-          <SectionHeader
-            id="school-title"
-            index="02"
-            label={`Earlier school projects · ${projectsSummary}`}
-            title={<>Where I started, and <Highlight>how</Highlight> I built it.</>}
-          >
-            <p>
-              All three are 3rd-year college projects I built solo to learn. The code for each is on GitHub, and FlashMind
-              has a live demo.
-            </p>
-          </SectionHeader>
-
-          {/* One card per row; each card is image + details side by side from 1024px. */}
-          <ul className="grid gap-8">
-            {projects.map((project, i) => (
-              <li key={project.slug} className="flex" data-reveal>
-                <SchoolProjectCard
-                  project={project}
-                  index={i}
-                  total={projects.length}
-                  description={project.summary}
-                  titleId={`school-${project.slug}`}
-                />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       <TechStack />
 
       <section id="certifications" aria-labelledby="certs-title" className="section border-t border-line">
         <div className="container-x">
           <SectionHeader
             id="certs-title"
-            index="04"
+            index="03"
             label="Certifications"
             title={<>Skills, <Highlight>certified</Highlight>.</>}
             action={<MoreLink href="/certificates">View all certificates</MoreLink>}
@@ -106,7 +76,6 @@ export default function Home() {
         </div>
       </section>
 
-      <AboutTeaser />
       <GitHubContributions />
       <ContactBlock />
     </>

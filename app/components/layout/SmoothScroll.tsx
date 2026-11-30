@@ -9,7 +9,10 @@ let lenis: Lenis | null = null;
 
 /**
  * Smooth, slightly eased wheel scrolling (Lenis), mounted once in the root layout.
- * - Touch devices keep native scrolling (syncTouch: false only smooths wheel input).
+ * - Only on devices with a mouse or trackpad ((hover: hover) and (pointer: fine)). Phones and
+ *   tablets never start it: they scroll natively anyway (syncTouch: false), and a running Lenis
+ *   would still cost a JavaScript frame on every scroll frame (measured: ~50% → ~36% main-thread
+ *   busy while touch-scrolling Home at 4× CPU throttling once it's off).
  * - Keyboard scrolling and scrollbar dragging stay native; Lenis just follows them.
  * - Same-page anchor links scroll smoothly and respect each target's scroll-margin-top
  *   (5rem in globals.css, which clears the sticky header).
@@ -22,10 +25,11 @@ export default function SmoothScroll() {
 
   useEffect(() => {
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
     let dialogObserver: MutationObserver | null = null;
 
     const start = () => {
-      if (lenis || reducedMotion.matches) return;
+      if (lenis || reducedMotion.matches || !finePointer.matches) return;
       const instance = new Lenis({
         lerp: 0.1,
         smoothWheel: true,
@@ -51,12 +55,15 @@ export default function SmoothScroll() {
       lenis = null;
     };
 
-    const onMotionPreferenceChange = () => (reducedMotion.matches ? stop() : start());
+    // Re-check when either preference changes (e.g. a tablet docks to a trackpad).
+    const onPreferenceChange = () => (reducedMotion.matches || !finePointer.matches ? stop() : start());
 
     start();
-    reducedMotion.addEventListener("change", onMotionPreferenceChange);
+    reducedMotion.addEventListener("change", onPreferenceChange);
+    finePointer.addEventListener("change", onPreferenceChange);
     return () => {
-      reducedMotion.removeEventListener("change", onMotionPreferenceChange);
+      reducedMotion.removeEventListener("change", onPreferenceChange);
+      finePointer.removeEventListener("change", onPreferenceChange);
       stop();
     };
   }, []);

@@ -22,9 +22,6 @@ const blurbs: Record<string, string> = {
   Design: "Planning screens, flows and visuals.",
 };
 
-/** A different texture per section so neighbouring panels don't look identical. */
-const textures = ["tex-dots", "tex-grid", "tex-lines", "tex-cross"];
-
 /**
  * /stack: every category from lib/content.ts `techStack` as its own numbered section (label +
  * rule, heading, one-line description), with the items as TechChips inside a framed panel
@@ -54,7 +51,6 @@ export default function Stack() {
 
               <div className="relative mt-8 border border-line bg-bg p-6 sm:p-8" data-reveal>
                 <CornerMarks />
-                <span aria-hidden className={`tex fade-br ${textures[gi % textures.length]}`} />
                 <ul className="relative flex flex-wrap gap-3">
                   {group.items.map((item) => (
                     <li key={item.name}>

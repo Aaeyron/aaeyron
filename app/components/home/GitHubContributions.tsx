@@ -12,10 +12,10 @@ const top = 28;
 const dayMs = 86_400_000;
 const colors = [
   "var(--surface)",
-  "color-mix(in srgb, var(--accent) 25%, var(--bg))",
-  "color-mix(in srgb, var(--accent) 50%, var(--bg))",
-  "color-mix(in srgb, var(--accent) 75%, var(--bg))",
-  "var(--accent)",
+  "color-mix(in srgb, var(--ink) 25%, var(--bg))",
+  "color-mix(in srgb, var(--ink) 50%, var(--bg))",
+  "color-mix(in srgb, var(--ink) 75%, var(--bg))",
+  "var(--ink)",
 ];
 const dateFormat = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 const monthFormat = new Intl.DateTimeFormat("en", { month: "short", timeZone: "UTC" });
@@ -50,7 +50,7 @@ async function ContributionCalendar() {
     <>
       <div className="mb-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
         <p className="text-lg font-medium">
-          <span className="text-accent-text">{total.toLocaleString("en")}</span> contributions in the last year
+          <span className="text-ink">{total.toLocaleString("en")}</span> contributions in the last year
         </p>
         <p className="font-mono text-xs text-muted">{activeDays} active days</p>
       </div>
@@ -108,7 +108,7 @@ export default function GitHubContributions() {
       <div className="container-x">
         <SectionHeader
           id="github-title"
-          index="06"
+          index="04"
           label="GitHub activity"
           title={<>Learning through <Highlight>building</Highlight>.</>}
           action={

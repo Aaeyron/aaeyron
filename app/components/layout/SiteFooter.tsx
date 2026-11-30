@@ -2,11 +2,13 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { contactLinks, navLinks, profile, resumeAriaLabel, resumeUrl } from "@/lib/content";
 import { Label } from "../ui/primitives";
+import BackgroundBoxes from "./BackgroundBoxes";
 import SocialIcons from "./SocialIcons";
 
 export default function SiteFooter() {
   return (
-    <footer className="border-t border-line bg-chrome">
+    <footer className="relative isolate overflow-clip border-t border-line bg-chrome">
+      <BackgroundBoxes set="footer" />
       <div className="container-x grid-12 gap-y-10 py-12 sm:py-16">
         <div className="col-span-4 sm:col-span-8 lg:col-span-5">
           <p className="h3">{profile.name}</p>

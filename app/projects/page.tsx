@@ -16,7 +16,7 @@ export default function Projects() {
       <SectionHeader
         as="h1"
         index="01"
-        label="Selected projects · 2026"
+        label="Projects"
         title={<>What I’m <Highlight>building</Highlight> this year.</>}
       >
         <p>Three projects I’m working on now. All are still in progress.</p>

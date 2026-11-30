@@ -5,6 +5,7 @@ import { themeScript } from "@/lib/theme-script";
 import SiteHeader from "./components/layout/SiteHeader";
 import SiteFooter from "./components/layout/SiteFooter";
 import RevealRoot from "./components/ui/RevealRoot";
+import BackgroundBoxes from "./components/layout/BackgroundBoxes";
 import SmoothScroll from "./components/layout/SmoothScroll";
 import "./globals.css";
 
@@ -53,10 +54,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         <SiteHeader />
-        {/* relative: anchors the graph-paper + drawing background layers (main::before, .page-drawing,
-            main::after in globals.css). The div is decorative and absolutely positioned (no layout). */}
-        <main id="main" tabIndex={-1} className="relative flex-1 outline-none">
-          <div aria-hidden className="page-drawing" />
+        {/* relative + isolate: anchors the background squares (BackgroundBoxes) and keeps them above
+            the faded background but behind all content; overflow-x-clip trims the ones that bleed
+            off the screen edge (clip, not hidden, so sticky elements keep working). */}
+        <main id="main" tabIndex={-1} className="relative isolate flex-1 overflow-x-clip outline-none">
+          <BackgroundBoxes />
           {children}
         </main>
         <SiteFooter />

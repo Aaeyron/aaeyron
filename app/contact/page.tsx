@@ -19,6 +19,7 @@ export default function Contact() {
           Have a project, opportunity, or idea you want to discuss? Send me a message and tell me what you’re working on.
         </p>
       </SectionHeader>
+
       {/* 02: form + WhatsApp side by side from 1024px, stacked below. */}
       <section aria-label="Send a message">
         <div data-reveal>

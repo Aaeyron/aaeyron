@@ -19,8 +19,6 @@ export const profile = {
   whatsapp: { display: "09156604726", href: "https://wa.me/639156604726" },
   status: "Open to opportunities & collaborations",
   availability: "Open to opportunities & collaborations. Feel free to reach out.",
-  /** Profile photo, used by the home Focus section. */
-  photo: "/images/MeAgain.jpeg",
 };
 
 /** About text in Aaron's own wording. Not shown anywhere right now (the About page was removed). */
@@ -31,12 +29,6 @@ export const aboutMe = {
     "I work on web apps, mobile apps, backends, and databases. I care about making software that is simple and easy to use.",
     "I learn best by building. Every project teaches me something new, and I try to do better on the next one.",
   ],
-};
-
-/** Home "Focus" section: work and direction only. */
-export const homeFocus = {
-  heading: "What I’m working toward.",
-  text: "I’m building my skills as a software and AI/ML engineer through real projects, from full-stack web apps to an AI-assisted accessibility app for my capstone. I focus on making software that is simple, useful, and easy to use.",
 };
 
 /** "Profile" box: two capability areas side by side. Not shown anywhere right now (the About page was removed). */
@@ -108,25 +100,6 @@ export const socialLinks: SocialLink[] = [
 
 export const githubUser = "Aaeyron";
 
-// All three are school projects from my 3rd year of college, built solo as a beginner to learn.
-// Not real products. Only FlashMind (frontend-only) has a live demo; the other two were never put online.
-export type Project = {
-  slug: string;
-  title: string;
-  tagline: string;
-  /** Short paragraph shown on the home page rows. */
-  summary: string;
-  context: string;
-  stack: string[];
-  image: { src: string; alt: string };
-  /** GitHub repo, only if a real public repo exists. */
-  repo?: string;
-  /** Hosted demo, only if one really exists. */
-  live?: string;
-  /** Short, honest status tag for the school-project cards (never "shipped" / "live product"). */
-  status: string;
-};
-
 /** This year's highlights, shown first. Only the details Aaron provided — nothing is deployed. */
 export type SelectedProject = {
   slug: string;
@@ -168,49 +141,6 @@ export const selectedProjects: SelectedProject[] = [
     description:
       "A tutoring services and learning materials platform that combines service booking, e-commerce, an admin dashboard, and a learning platform.",
     badges: ["In development"],
-  },
-];
-
-export const projectsSummary = "3 school projects";
-
-export const projects: Project[] = [
-  {
-    slug: "library-management-system",
-    title: "Library Management System",
-    tagline: "A 3rd-year school project: a role-based library system with a React front end and a Django REST backend.",
-    summary:
-      "A school project I built in my 3rd year of college to learn full-stack development. A React front end talks to a Django REST API, with role-based features for Admins, Librarians and Users: book management, borrowing and return tracking, and sign-in.",
-    context: "3rd-year school project",
-    stack: ["React", "Django", "Python", "REST API"],
-    image: { src: "/images/LMS1.png", alt: "Library Management System dashboard" },
-    repo: "https://github.com/Aaeyron/Library-Management-System",
-    status: "Not deployed · code on GitHub",
-  },
-  {
-    slug: "janas-boutique",
-    title: "Jana’s Boutique",
-    tagline: "A 3rd-year school project: an online boutique storefront and inventory concept.",
-    summary:
-      "A school project from my 3rd year of college: a concept storefront for an online boutique, with product browsing, ordering and inventory tracking. Built with a Next.js front end, a PHP backend and a MySQL database.",
-    context: "3rd-year school project · concept",
-    stack: ["Next.js", "PHP", "MySQL"],
-    image: { src: "/images/Boutique1.png", alt: "Jana’s Boutique storefront concept" },
-    repo: "https://github.com/Aaeyron/Janasboutique",
-    status: "Concept · not deployed",
-  },
-  {
-    slug: "flashmind",
-    title: "FlashMind",
-    tagline: "A UI/UX design exploration for my HCI class: a flashcard concept based on active recall, with a live demo.",
-    summary:
-      "A UI/UX design exploration for my HCI (Human-Computer Interaction) subject in my 3rd year of college. I used it to practise and test my UI/UX skills on a flashcard concept built around active recall. It’s a frontend-only project with a live demo you can try.",
-    context: "3rd-year HCI design exploration",
-    stack: ["UI/UX", "HCI", "React"],
-    image: { src: "/images/FlashMind Display.png", alt: "FlashMind flashcard study screen" },
-    repo: "https://github.com/Aaeyron/FlashMind",
-    // From the original projects page (git c54bef3: liveLink).
-    live: "https://flash-mind-alpha.vercel.app/",
-    status: "Frontend-only demo",
   },
 ];
 
@@ -278,38 +208,6 @@ export const techStack: TechGroup[] = [
       { name: "Canva", icon: "SiCanva" },
     ],
   },
-];
-
-/**
- * AI tools row in the home hero (rendered by app/components/home/AiTools.tsx), in display order.
- * Logos only: `logo` is a path under /public, drawn in the ink colour through a CSS mask (the
- * file's shape is used as-is) inside a circle; the name is screen-reader text. If the logo file
- * doesn't exist (checked on the server), `fallbackIcon` is drawn in the same circle instead; with
- * neither, the name is shown as plain text, so a tool is never invisible.
- *
- * Logo sources and licenses:
- * - Codex: /brand/codex.svg isn't in the repo yet. OpenAI's logos were removed from Simple Icons
- *   (v16.0.0, PR #13944) for lack of brand permission, so add the file only from OpenAI's own
- *   brand assets (openai.com/brand). Until then: PLACEHOLDER, Lucide's generic "terminal" UI
- *   icon (ISC license, already a project dependency), not an imitation of any OpenAI or Codex
- *   logo. The official file replaces it automatically once added.
- * - Claude Code: /brand/claude-code.svg is Simple Icons "claudecode" v16.38.0, unmodified
- *   (CC0 1.0; source code.claude.com). The trademark belongs to Anthropic.
- * - Antigravity: /brand/antigravity.svg is the official "Icon - One Color" SVG from
- *   antigravity.google/press. Only the viewBox is tightened around the mark (padding); the path
- *   is unchanged. The trademark belongs to Google.
- */
-export type AiTool = {
-  name: string;
-  logo: string;
-  /** Generic UI icon shown until the logo file exists (see AiTools.tsx for the available keys). */
-  fallbackIcon?: "terminal";
-};
-
-export const aiTools: AiTool[] = [
-  { name: "Codex", logo: "/brand/codex.svg", fallbackIcon: "terminal" },
-  { name: "Claude Code", logo: "/brand/claude-code.svg" },
-  { name: "Antigravity", logo: "/brand/antigravity.svg" },
 ];
 
 // Certifications shown on the site (home + /certificates), in display order.
@@ -386,16 +284,6 @@ export const currentWork = {
       "An AI-assisted mobile app that recognizes printed English text and General Algebra expressions and converts them into digital text, UEB, and Nemeth Braille, for teachers who handle visually impaired students.",
   },
   also: ["mg-sakura-learning-platform", "jm-learning-hub"],
-};
-
-/** "Early solo projects" framing for the 3 school projects. Not shown anywhere right now (the About page was removed). */
-export const earlySolo = {
-  intro:
-    "My 3rd year of college was my first time building projects on my own as a solo developer. These three school projects are where I practised, made mistakes, and strengthened my skills across frontend, backend, and UI/UX.",
-  introEmphasis: "my first time building projects on my own",
-  note: "I built them to learn. They were class projects, not real products. Two of them were never put online; FlashMind has a live demo.",
-  labels: ["School project", "3rd year college", "Solo developer"],
-  marker: "v1 · first solo build",
 };
 
 /** A bullet in a product detail group: plain text, or a bold lead-in followed by text. */
@@ -580,52 +468,8 @@ export const navLinks = [
   { href: "/projects", label: "Projects" },
   { href: "/stack", label: "Stack" },
   { href: "/certificates", label: "Certificates" },
-  { href: "/resources", label: "Resources" },
   { href: "/contact", label: "Contact" },
 ];
-
-/**
- * /resources page. Links open in a new tab; keep URLs exactly as given.
- * Every URL here was fetched before publishing, and notes only state what the official page
- * says (no cost, dates or certificates unless the page confirms them).
- */
-export type ResourceStatus = "learning" | "next" | "target" | "done";
-
-export type ResourceLink = {
-  title: string;
-  url: string;
-  /** Where I am with it. Shown as a tag and used by the page filter. Edit freely. */
-  status?: ResourceStatus;
-  /** One line on why it's on the list (keep it under ~90 characters). */
-  why?: string;
-  /** Short factual note, only what the official page states. */
-  note?: string;
-  /** Follow-on courses, shown nested under this one as a path (used for CS50). */
-  next?: ResourceLink[];
-};
-
-export type ResourceGroup =
-  | { id: string; label: string; title: string; kind: "links"; links: ResourceLink[] }
-  | { id: string; label: string; title: string; kind: "path"; start: ResourceLink }
-  | { id: string; label: string; title: string; kind: "tools"; tools: string[] };
-
-export const resourceGroups: ResourceGroup[] = [
-  {
-    id: "where-i-started",
-    label: "Journey",
-    title: "Where I started my journey",
-    kind: "path",
-    start: {
-      title: "CS50: Introduction to Computer Science (Harvard Online)",
-      url: "https://pll.harvard.edu/course/cs50-introduction-computer-science",
-      next: [
-        { title: "Introduction to Programming with Python", url: "https://cs50.harvard.edu/python/" },
-        { title: "Introduction to Artificial Intelligence", url: "https://cs50.harvard.edu/ai/" },
-      ],
-    },
-  },
-];
-
 
 export const isActivePath = (pathname: string, href: string) =>
   href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);

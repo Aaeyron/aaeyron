@@ -25,7 +25,7 @@ async function RecentCommits() {
             <span aria-hidden className="absolute -left-3 bottom-5 top-5 w-px origin-top scale-y-0 bg-ink transition-transform duration-300 group-hover/commit:scale-y-100 sm:-left-4" />
             <GitCommitHorizontal size={18} aria-hidden className="mt-1 shrink-0 text-muted transition-colors duration-200 group-hover/commit:text-ink" />
             <div className="min-w-0 flex-1">
-              <p className="break-words text-base font-medium leading-relaxed">{commit.message}</p>
+              <p className="line-clamp-2 break-words text-base font-medium leading-relaxed" title={commit.message}>{commit.message}</p>
               <p className="mt-2 break-all font-mono text-[0.7rem] text-muted">{commit.repository} <span aria-hidden>·</span> {commit.sha.slice(0, 7)}</p>
               <time dateTime={commit.date} className="mt-1 block font-mono text-[0.7rem] text-muted">
                 {commitDate.format(new Date(commit.date))} · {commitTime.format(new Date(commit.date))} PHT
@@ -44,8 +44,9 @@ async function RecentCommits() {
 const percentLabel = (p: number) => (p > 0 && p < 1 ? "<1%" : `${Math.round(p)}%`);
 
 /**
- * Top languages as a ranked list: one row per language (rank · name · percentage on the
- * right), split by hairlines; no separators between items. Static (not links).
+ * Top languages as a ranked list (the top TOP_LANGUAGES; the "Other" remainder isn't listed):
+ * one row per language (rank · name · percentage of all code on the right), split by
+ * hairlines. Static (not links).
  */
 async function TopLanguages() {
   const data = await getTopLanguages();
@@ -54,7 +55,7 @@ async function TopLanguages() {
   return (
     <>
       <ol className="mt-6">
-        {data.languages.map((language, i) => (
+        {data.languages.filter((language) => language.name !== "Other").map((language, i) => (
           <li key={language.name} className="flex items-baseline gap-3 border-b border-line py-3.5 first:border-t">
             <span aria-hidden className="w-5 shrink-0 font-mono text-[0.65rem] text-muted">
               {String(i + 1).padStart(2, "0")}
@@ -85,11 +86,11 @@ function TickRule({ className = "" }: { className?: string }) {
 /**
  * One GitHub activity panel (the panel itself is static; only the commit rows and the profile
  * link inside react on hover). Frame: 1px border, corner marks,
- * a faint diagonal texture fading in from the top-right, and an accent tick on the left
+ * a faint diagonal texture fading in from the top-right, and an ink tick on the left
  * border. Inside: a full-width "GitHub activity" caption with a tick-ended rule; Recent
  * commits (left, ~60%) and Top languages (right, ~40%) split by a vertical hairline; and a
- * footer row (source note + profile link) closing the panel. Black/white apart from the
- * panel's accent tick.
+ * footer row (source note + profile link) closing the panel.
+ * Black and white throughout.
  */
 export default function GitHubDetails() {
   return (
@@ -100,7 +101,6 @@ export default function GitHubDetails() {
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(135deg,var(--lines)_0_1px,transparent_1px_9px)] [mask-image:linear-gradient(225deg,#000,transparent_40%)]"
         />
-        <span aria-hidden className="absolute -left-px top-6 h-5 w-0.5 bg-accent sm:top-8" />
 
         <div className="relative">
           {/* Header caption. */}

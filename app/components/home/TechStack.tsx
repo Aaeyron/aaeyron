@@ -5,9 +5,9 @@ import TechChip from "../stack/TechChip";
 import { Highlight, Label, SectionHeader } from "../ui/primitives";
 
 /**
- * Accent treatment, matching the other sections (max ~3 accent touches per element):
- * - header: accent "03" and the drawn-in rule with an accent tip (SectionHeader `rule`).
- * - group headings: a short accent tick, the accent group number, a neutral hairline.
+ * Details, matching the other sections (blue only on the numbers):
+ * - header: blue "03" and the drawn-in grey rule (SectionHeader `rule`).
+ * - group headings: a short ink tick, the blue group number, a neutral hairline.
  * - items: TechChip (static labels with the card shadow; they don't react on hover).
  * A "See the full stack" link in the header's action slot goes to /stack.
  */
@@ -18,7 +18,7 @@ export default function TechStack() {
         <SectionHeader
           rule
           id="stack-title"
-          index="03"
+          index="02"
           label="Tech Stack"
           title={<>What I <Highlight>work</Highlight> with.</>}
           action={
@@ -38,7 +38,7 @@ export default function TechStack() {
           {techStack.map((group, g) => (
             <div key={group.group}>
               <h3 className="mb-4 flex items-center gap-3" data-reveal>
-                <span aria-hidden className="h-4 w-0.5 shrink-0 bg-accent" />
+                <span aria-hidden className="h-4 w-0.5 shrink-0 bg-ink" />
                 <Label index={String(g + 1).padStart(2, "0")}>{group.group}</Label>
                 <span aria-hidden className="h-px min-w-6 flex-1 bg-line" />
               </h3>

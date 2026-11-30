@@ -11,23 +11,20 @@
    only for small labels, dates and tags. Hierarchy comes from size and
    weight alone: 400 body · 500 labels/UI · 600–700 headings. No italics.
 
-   Colour follows 60-30-10:
-     60  --page --bg                   warm off-white / warm charcoal. --page
-                                       is the page itself; --bg is raised
-                                       surfaces (cards, panels, fields), a
-                                       touch lighter in both modes so
-                                       containers lift with their shadows.
-     30  --ink --muted --line --surface  warm greys (both modes)
-     10  --accent family               electric blue, for some text and small
-         static details only: the highlighted title word, section numbers,
-         status dot, tags, accent ticks and lines. Never on buttons or
-         links, in any state: those use ink (fills, borders, hover, focus).
-   Contrast (AA): #3B6BF5 fill = 4.56:1 on white, 4.61:1 on black, and
-   white text on it = 4.56:1 (so --on-accent stays pure white). Light
-   mode on the off-white page #F4F2EC: --muted 5.9:1, --accent-text 4.9:1
-   (≥4.5:1 on --surface too); --ink ~15:1. Dark mode on --page #131312 /
-   --bg #1C1C1A: --ink 15.3 / 14.1, --muted 7.3 / 6.7, --accent-text
-   6.4 / 5.8; the #3B6BF5 focus ring 4.1 / 3.7 (≥3:1 non-text).
+   Colour: black and light first.
+     --page                            warm off-white / warm charcoal: one plain
+                                       page colour behind every section.
+     --bg                              raised surfaces (cards, panels, chips,
+                                       fields), a touch lighter than the page.
+     --ink --muted --line --surface    warm greys (both modes)
+     --accent family                   electric blue, ONLY for the one
+         highlighted word in a page or section title and the logo dot.
+         Everything else (numbers, tags, badges, ticks, lines, focus,
+         selection) is ink or muted.
+   Contrast (AA) on the page / cards: light #F5F4F0 / #FBFBF9: --ink 16.3 / 17.3:1,
+   --muted 6.4 / 6.8:1, --accent-text 5.3 / 5.6:1. Dark #121211 / #1B1B19:
+   --ink 16.2 / 14.9:1, --muted 7.8 / 7.2:1, --accent-text 7.3 / 6.7:1.
+   Selection (ink on --line-strong): 9.3:1 light, 8.3:1 dark.
 
    Depth: containers sit on the page with a hard offset shadow
    (--shadow-card, sharp, no blur) that grows (neutral, not blue)
@@ -35,25 +32,22 @@
    shadow, which reads on the charcoal page.
    ------------------------------------------------------------------ */
 :root {
-  --page: #f4f2ec;
+  --page: #f5f4f0;
   /* Site chrome (navbar, mobile menu, footer): a hair darker than the page, so the frame
      never reads as white and cards stay the lightest elements. */
-  --chrome: #efede5;
-  --bg: #faf9f5;
-  --surface: #ece9e1;
-  --ink: #1b1b1a;
-  --muted: #5f5c55;
-  --line: #d8d4ca;
-  --line-strong: #bdb8ad;
-  --accent: #3b6bf5;
-  --accent-text: #2e5ce6;
-  --accent-soft: color-mix(in srgb, var(--accent) 10%, var(--bg));
-  /* Text on a solid accent fill: pure white is needed for AA on #3B6BF5. */
-  --on-accent: #ffffff;
+  --chrome: #eeede8;
+  --bg: #fbfbf9;
+  --surface: #ecebe6;
+  --ink: #171716;
+  --muted: #5b5953;
+  --line: #dcd9d1;
+  --line-strong: #bebbb2;
+  --accent: #2f62f2;
+  --accent-text: #2457e8;
   /* Decorative only (background lines, textures) — never used for text. */
-  --lines: rgb(27 27 26 / 0.08);
+  --lines: rgb(23 23 22 / 0.08);
 
-  --shadow-tone: rgb(27 27 26 / 0.1);
+  --shadow-tone: rgb(23 23 22 / 0.1);
   --shadow-tone-hover: color-mix(in srgb, var(--ink) 22%, transparent);
   --shadow-card: 4px 4px 0 var(--shadow-tone);
   --shadow-card-hover: 6px 6px 0 var(--shadow-tone-hover);
@@ -83,16 +77,16 @@
    (mirrors light mode). Cards lift through the lighter --bg plus a soft dark offset shadow,
    which shows on charcoal (no light glows). */
 :root[data-theme="dark"] {
-  --page: #131312;
-  --chrome: #0f0f0e;
-  --bg: #1c1c1a;
-  --surface: #262624;
-  --ink: #ece9e2;
-  --muted: #a5a29a;
-  --line: #2f2e2b;
-  --line-strong: #48463f;
-  --accent-text: #6b92ff;
-  --lines: rgb(236 233 226 / 0.07);
+  --page: #121211;
+  --chrome: #0d0d0c;
+  --bg: #1b1b19;
+  --surface: #252523;
+  --ink: #f0eee8;
+  --muted: #aaa79f;
+  --line: #2c2b29;
+  --line-strong: #464540;
+  --accent-text: #7c9dff;
+  --lines: rgb(240 238 232 / 0.07);
   --shadow-tone: rgb(0 0 0 / 0.45);
   --shadow-tone-hover: rgb(0 0 0 / 0.6);
   color-scheme: dark;
@@ -101,16 +95,16 @@
 /* No-JS fallback: follow the OS unless the user picked light. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --page: #131312;
-    --chrome: #0f0f0e;
-    --bg: #1c1c1a;
-    --surface: #262624;
-    --ink: #ece9e2;
-    --muted: #a5a29a;
-    --line: #2f2e2b;
-    --line-strong: #48463f;
-    --accent-text: #6b92ff;
-    --lines: rgb(236 233 226 / 0.07);
+    --page: #121211;
+    --chrome: #0d0d0c;
+    --bg: #1b1b19;
+    --surface: #252523;
+    --ink: #f0eee8;
+    --muted: #aaa79f;
+    --line: #2c2b29;
+    --line-strong: #464540;
+    --accent-text: #7c9dff;
+    --lines: rgb(240 238 232 / 0.07);
     --shadow-tone: rgb(0 0 0 / 0.45);
     --shadow-tone-hover: rgb(0 0 0 / 0.6);
     color-scheme: dark;
@@ -135,8 +129,6 @@
   --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
   --color-accent-text: var(--accent-text);
-  --color-accent-soft: var(--accent-soft);
-  --color-on-accent: var(--on-accent);
 
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Consolas, monospace;
@@ -161,134 +153,63 @@ html.lenis {
   scroll-behavior: auto;
 }
 
-/* Page background: calm, static "paper", fixed to the viewport behind everything (body is
-   transparent; cards and panels use bg-bg to sit on top). A decorative pseudo-element, never
-   announced, no pointer events, no animation, on its own compositor layer so scrolling never
-   repaints it. Theme colours come from the existing tokens only.
-     - a soft glow from the top centre (--bg, which is a touch lighter than --page),
-     - a slightly darker falloff in the bottom corners (--chrome, a touch darker),
-     - paper grain: tiny feTurbulence noise, mid-grey at ~2–3% average opacity, so it darkens
-       the off-white and lightens the charcoal by the same faint amount.
-   The grid and drawing scroll with the page instead: see main::before / .page-drawing /
-   main::after below. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  transform: translateZ(0);
-  will-change: transform;
-}
-body::before {
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.11'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse 75% 55% at 50% -5%, color-mix(in srgb, var(--bg) 90%, transparent), transparent 70%),
-    radial-gradient(ellipse 55% 45% at 0% 100%, color-mix(in srgb, var(--chrome) 80%, transparent), transparent 75%),
-    radial-gradient(ellipse 55% 45% at 100% 100%, color-mix(in srgb, var(--chrome) 80%, transparent), transparent 75%);
-  background-size: 180px 180px, 100% 100%, 100% 100%, 100% 100%;
-}
-/* Graph paper + technical drawing, behind the page content inside <main>. Three decorative
-   layers that scroll with the page (not fixed), all anchored to the top-left of <main> so they
-   share one origin and line up exactly:
-     main::before   the grid: 25px cells, a slightly stronger major line every 5 cells (125px).
-                    Pure CSS gradients: minor lines in --line, major lines in --line-strong.
-     .page-drawing  the drawing, in --line-strong (public/bg/drawing.svg)
-     main::after    the ~1 in 10 accent elements, in --accent (public/bg/drawing-accent.svg)
-   The drawing is a fixed, seeded, seamless tile generated by scripts/gen-drawing.mjs (re-run it
-   to change the sheet), identical on every load: lines only, snapped to the grid: dimension and
-   chain dimensions (with their length numbers), A–A section marks, straight leader lines, dashed
-   traces, tick rulers and small straight fillers, all on grid lines with lengths in whole cells.
-   No shapes, cells or free-standing labels. The tile is an exact multiple of 125px (1500×1750;
-   phones 1000×1250 with figures at 75% size), so it repeats in step with the grid with no drift.
-   The tiles are masks over a token colour, so they follow the theme with no new colours.
-   Containers (bg-bg) cover all three layers; the halos (.text-halo, .icon-halo, .bg-halo) fade
-   them out around content.
-   Decorative only: hidden from assistive tech, no pointer events, no animation.
-   Margin fade: all three layers also carry two linear-gradient masks (intersected), so the sheet
-   fades in softly from the left/right page edges over --bg-fade, and below the navbar / above
-   the footer (the top and bottom of <main>) over --bg-fade-y. The middle stays at full strength.
-   Knobs, tuned separately: */
-:root {
-  --bg-grid-opacity: 0.4;
-  --bg-detail-opacity: 0.9;
-  --bg-fade: 160px; /* side fade; the top/bottom fade follows it (100px here, never under 80px) */
-  --bg-fade-y: max(80px, calc(var(--bg-fade) * 0.625));
-  --bg-fade-x-mask: linear-gradient(to right, transparent, #000 var(--bg-fade), #000 calc(100% - var(--bg-fade)), transparent);
-  --bg-fade-y-mask: linear-gradient(to bottom, transparent, #000 var(--bg-fade-y), #000 calc(100% - var(--bg-fade-y)), transparent);
-  --bg-tile-size: 1500px 1750px;
-}
-@media (max-width: 767px) {
-  :root {
-    --bg-fade: 48px; /* phones: narrow side fade; top/bottom stays 80px */
-    --bg-tile-size: 1000px 1250px;
+/* Faded page margins: a soft tint (--lines: a faint ink in light mode, a faint light in dark) at
+   the left and right edges that fades out to the plain page before the content, so the eye
+   settles on the column.
+   No lines or drawn details. The fade spans the space outside the content
+   container (at least 2rem), so it never sits behind content on wide screens. Phones stay plain.
+   One static background on <main>: nothing to repaint while scrolling. */
+@media (min-width: 640px) {
+  main {
+    --margin-fade: max(2rem, calc((100% - var(--container)) / 2));
+    background:
+      linear-gradient(
+        to right,
+        var(--lines),
+        transparent var(--margin-fade),
+        transparent calc(100% - var(--margin-fade)),
+        var(--lines)
+      ),
+      var(--page);
   }
 }
-/* Halos (.bg-halo) reach --halo-size past content, which on narrow screens is past the 16px
-   gutter; clip them at the page edges. clip (not hidden) makes no scroll container, so sticky
-   elements and in-page anchors are unaffected. */
-main {
-  overflow-x: clip;
-}
-main::before,
-main::after,
-.page-drawing {
-  content: "";
+
+/* Background squares (BackgroundBoxes): large outlined boxes scattered freely behind the content
+   (left/top in %, centred on that point), each with its own twist. --box is set per box (px);
+   phones draw them at 60% size. */
+.bg-boxes {
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
 }
-main::before {
-  -webkit-mask-image: var(--bg-fade-x-mask), var(--bg-fade-y-mask);
-  mask-image: var(--bg-fade-x-mask), var(--bg-fade-y-mask);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  opacity: var(--bg-grid-opacity);
-  background-image:
-    linear-gradient(to right, var(--line-strong) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--line-strong) 1px, transparent 1px),
-    linear-gradient(to right, var(--line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-  background-size:
-    125px 125px,
-    125px 125px,
-    25px 25px,
-    25px 25px;
-  background-position: 0 0;
+.bg-box {
+  position: absolute;
+  translate: -50% 0;
+  width: var(--box);
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
 }
-/* Drawing layers: the tile (repeating) intersected with the two fade gradients. */
-main::after,
-.page-drawing {
-  opacity: var(--bg-detail-opacity);
-  -webkit-mask-image: var(--bg-tile), var(--bg-fade-x-mask), var(--bg-fade-y-mask);
-  mask-image: var(--bg-tile), var(--bg-fade-x-mask), var(--bg-fade-y-mask);
-  -webkit-mask-composite: source-in, source-in;
-  mask-composite: intersect;
-  -webkit-mask-repeat: repeat, no-repeat, no-repeat;
-  mask-repeat: repeat, no-repeat, no-repeat;
-  -webkit-mask-position: 0 0;
-  mask-position: 0 0;
-  -webkit-mask-size: var(--bg-tile-size), 100% 100%, 100% 100%;
-  mask-size: var(--bg-tile-size), 100% 100%, 100% 100%;
+.bg-box-dashed {
+  border-style: dashed;
+  border-color: var(--line-strong);
 }
-.page-drawing {
-  --bg-tile: url("/bg/drawing.svg");
-  background: var(--line-strong);
+/* A second outline offset down-right, like a stacked sheet. */
+.bg-box-double::after {
+  content: "";
+  position: absolute;
+  inset: 14px -14px -14px 14px;
+  border: 1px solid var(--line);
 }
-main::after {
-  --bg-tile: url("/bg/drawing-accent.svg");
-  background: var(--accent);
+.bg-box-tilt {
+  rotate: 6deg;
 }
-/* Phones: the same 25px grid; the phone tile (figures at 75% size, fewer elements). */
-@media (max-width: 767px) {
-  .page-drawing {
-    --bg-tile: url("/bg/drawing-sm.svg");
-  }
-  main::after {
-    --bg-tile: url("/bg/drawing-accent-sm.svg");
+.bg-box-fill {
+  background: var(--lines);
+}
+@media (max-width: 639px) {
+  .bg-box {
+    width: calc(var(--box) * 0.6);
   }
 }
 
@@ -332,8 +253,8 @@ select:disabled {
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--line-strong);
+  color: var(--ink);
 }
 
 /* Focus ring: ink (not blue) with an offset, in both themes; ink is ≥14:1 on the page and surfaces. */
@@ -488,20 +409,21 @@ html:has(dialog[open]) {
     text-decoration-thickness: 2px;
   }
 
+  /* Pulsing status dot in the colour of its text (ink, muted, or light on the solid ink tag). */
   .status-dot {
     position: relative;
     display: inline-block;
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 999px;
-    background: var(--accent);
+    background: currentColor;
   }
   .status-dot::after {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: var(--accent);
+    background: currentColor;
     animation: ping 2.4s var(--ease-out) infinite;
   }
 
@@ -549,10 +471,9 @@ html:has(dialog[open]) {
   .chip-wrap {
     white-space: normal;
   }
+  /* Emphasised tag (status labels, the "Copied!" note): same box as any chip, ink text. */
   .chip-accent {
-    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-    background: var(--accent-soft);
-    color: var(--accent-text);
+    color: var(--ink);
   }
 
   /* Crop marks: 4 L-shaped corners just outside a container (see <CornerMarks>). */
@@ -639,104 +560,33 @@ html:has(dialog[open]) {
   }
 
   /* --------------------- Container system ---------------------
-     Shared vocabulary for cards and panels. Keep it to ~3 details per
-     container and vary them (corners: brackets / notch / plus marks;
-     textures: lines / dots / crosshatch) so sections don't all match. */
+     Shared vocabulary for cards and panels. One consistent drawing detail on every container:
+     corner crop marks (<CornerMarks>), plus the card shadow. No per-section variations. */
 
   /* Depth: hard offset shadow at rest (.card). It never changes unless the card is
      clickable: the hover lift is opt-in (.card-lift) AND only applies to a real link or
      button (a.card-lift / button.card-lift), so a static container can't pick it up by
      accident. Keyboard focus lifts too. Put these on an inner element, not on a
-     [data-reveal] wrapper (its reveal transform wins). The lift moves the (relative) card with
-     top/left rather than a transform: a transform would make the card a stacking context and
-     put its .bg-halo above its own fill and shadow while lifted. */
+     [data-reveal] wrapper (its reveal transform wins). */
   .card {
     box-shadow: var(--shadow-card);
     transition:
       box-shadow var(--dur-fast) var(--ease-out),
-      top var(--dur-fast) var(--ease-out),
-      left var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out),
       border-color var(--dur-fast) var(--ease-out);
   }
   @media (hover: hover) {
     :is(a, button).card-lift:hover {
-      top: -2px;
-      left: -2px;
+      transform: translate(-2px, -2px);
       box-shadow: var(--shadow-card-hover);
     }
   }
   :is(a, button).card-lift:focus-visible {
-    top: -2px;
-    left: -2px;
+    transform: translate(-2px, -2px);
     box-shadow: var(--shadow-card-hover);
   }
 
-  /* Halos: the grid and drawing fade out just before they reach content, following its shape.
-     All three use --page, so they work in both themes, and none changes size, layout or the
-     colour of the content itself.
-
-     1. .text-halo: text that sits directly on the page (page/section titles, descriptions, text
-        links, the hero name and copy). A layered text-shadow in --page: a tight 1px edge plus
-        --text-halo-near and --text-halo-far blurs, so the background fades in the shape of each
-        glyph and stays visible between words, lines and around the paragraph. Inherited, so it
-        goes on a text container; anything inside with its own fill (cards, chips, buttons) turns
-        it off, since a --page glow on another fill would only smudge the letters. */
-  :root {
-    --text-halo-near: 3px;
-    --text-halo-far: 8px;
-    --icon-halo: 4px;
-  }
-  .text-halo {
-    text-shadow:
-      0 0 1px var(--page),
-      0 0 var(--text-halo-near) var(--page),
-      0 0 var(--text-halo-far) var(--page);
-  }
-  .text-halo :is(.card, .chip, [class*="bg-"]) {
-    text-shadow: none;
-  }
-
-  /* 2. .icon-halo: icons and logos on the page. A drop-shadow follows the icon's outline (or the
-        circle it sits in), not its bounding box. */
-  .icon-halo {
-    filter: drop-shadow(0 0 1px var(--page)) drop-shadow(0 0 var(--icon-halo) var(--page));
-  }
-
-  /* 3. .bg-halo: rectangles (cards, panels, photo frames, certificate cards). Every .card gets it;
-     small chip-style .card items opt out with .no-halo (their 8px gaps are too tight for it).
-     Knobs: --halo-size (how far it reaches) and --halo-strength.
-     How it works: a ::before layer --halo-size larger on each side, filled with --page and faded
-     to transparent at its outer edge by two intersected linear-gradient masks (soft on all four
-     sides and at the corners, so overlapping halos blend with no edge). At z-index -1 and with
-     no stacking context on the element, it paints above the background layers in <main> but
-     under every element's fill, border, shadow and text, so it never covers content and never
-     changes the card shadows. Absolute, so no element changes size or position. */
-  :root {
-    --halo-size: 18px;
-    --halo-strength: 0.7;
-  }
-  :is(.bg-halo, .card:not(.no-halo)) {
-    position: relative;
-  }
-  :is(.bg-halo, .card:not(.no-halo))::before {
-    content: "";
-    position: absolute;
-    inset: calc(var(--halo-size) * -1);
-    z-index: -1;
-    pointer-events: none;
-    background: var(--page);
-    opacity: var(--halo-strength);
-    -webkit-mask-image:
-      linear-gradient(to right, transparent, #000 var(--halo-size), #000 calc(100% - var(--halo-size)), transparent),
-      linear-gradient(to bottom, transparent, #000 var(--halo-size), #000 calc(100% - var(--halo-size)), transparent);
-    mask-image:
-      linear-gradient(to right, transparent, #000 var(--halo-size), #000 calc(100% - var(--halo-size)), transparent),
-      linear-gradient(to bottom, transparent, #000 var(--halo-size), #000 calc(100% - var(--halo-size)), transparent);
-    -webkit-mask-composite: source-in;
-    mask-composite: intersect;
-  }
-
-  /* Textures: an aria-hidden span with .tex + one pattern + one fade. */
+  /* Texture: an aria-hidden span with .tex .tex-lines (the certificate image frame). */
   .tex {
     position: absolute;
     inset: 0;
@@ -744,70 +594,6 @@ html:has(dialog[open]) {
   }
   .tex-lines {
     background-image: repeating-linear-gradient(135deg, var(--lines) 0 1px, transparent 1px 9px);
-  }
-  .tex-dots {
-    background-image: radial-gradient(circle, var(--line-strong) 0.7px, transparent 1.2px);
-    background-size: 7px 7px;
-    opacity: 0.7;
-  }
-  .tex-grid {
-    background-image:
-      linear-gradient(var(--lines) 1px, transparent 1px),
-      linear-gradient(90deg, var(--lines) 1px, transparent 1px);
-    background-size: 14px 14px;
-  }
-  .tex-cross {
-    background-image:
-      repeating-linear-gradient(45deg, var(--lines) 0 1px, transparent 1px 8px),
-      repeating-linear-gradient(135deg, var(--lines) 0 1px, transparent 1px 8px);
-  }
-  .fade-tr { -webkit-mask-image: linear-gradient(225deg, #000, transparent 50%); mask-image: linear-gradient(225deg, #000, transparent 50%); }
-  .fade-bl { -webkit-mask-image: linear-gradient(45deg, #000, transparent 50%); mask-image: linear-gradient(45deg, #000, transparent 50%); }
-  .fade-br { -webkit-mask-image: linear-gradient(315deg, #000, transparent 50%); mask-image: linear-gradient(315deg, #000, transparent 50%); }
-
-  /* Cut corner (top-left): covers the corner with the page colour (--page, not the
-     raised --bg, since the corner sits over the page) and draws
-     the diagonal edge. Don't combine with corner brackets on that corner. */
-  .notch {
-    position: absolute;
-    top: -1px;
-    left: -1px;
-    width: 16px;
-    height: 16px;
-    z-index: 1;
-    pointer-events: none;
-    background: linear-gradient(
-      135deg,
-      var(--page) calc(50% - 0.5px),
-      var(--line-strong) calc(50% - 0.5px) calc(50% + 0.5px),
-      transparent calc(50% + 0.5px)
-    );
-  }
-
-  /* Plus marks at the corners (see <PlusMarks>); ink on group hover. */
-  .plus {
-    position: absolute;
-    width: 9px;
-    height: 9px;
-    color: var(--line-strong);
-    pointer-events: none;
-    transition: color var(--dur-fast) var(--ease-out);
-  }
-  .plus::before,
-  .plus::after {
-    content: "";
-    position: absolute;
-    background: currentColor;
-  }
-  .plus::before { left: 4px; top: 0; width: 1px; height: 9px; }
-  .plus::after { top: 4px; left: 0; width: 9px; height: 1px; }
-  @media (hover: hover) {
-    .group:hover .plus-hover {
-      color: var(--ink);
-    }
-  }
-  .group:focus-within .plus-hover {
-    color: var(--ink);
   }
 
   /* Technical-drawing annotation sitting on a border ("FIG. 01", "REF 02"). */
@@ -871,11 +657,11 @@ html:has(dialog[open]) {
 .sharp:focus-visible {
   border-radius: 0;
 }
-/* Focus: accent border plus a 1px accent ring inside it. */
+/* Field focus: ink border plus a 1px ink ring inside it (≥14:1 on the page and cards). */
 .contact-form .field:focus-visible {
   outline: none;
-  border-color: var(--accent);
-  box-shadow: inset 0 0 0 1px var(--accent);
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
 }
 .contact-form [tabindex="-1"]:focus-visible {
   outline: none;
@@ -953,7 +739,7 @@ html.reveal-ready [data-reveal].is-visible {
   transform: none;
 }
 
-/* 3 · Draw-in details (corner marks scale in from their corner; accent lines draw left→right) */
+/* 3 · Draw-in details (corner marks scale in from their corner; rules draw left→right) */
 .draw-x {
   transform-origin: left center;
 }

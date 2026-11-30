@@ -1,10 +1,10 @@
-import { ArrowDown, FileText } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { profile, resumeAriaLabel, resumeUrl } from "@/lib/content";
-import heroPhoto from "@/public/images/profile home.png";
-import AiTools from "./AiTools";
-import ButtonLink from "../ui/ButtonLink";
+import heroPhoto from "@/public/images/MeAgain.jpeg";
 import PhotoFrame from "../ui/PhotoFrame";
-import { CornerMarks, enterStyle, Label } from "../ui/primitives";
+import { enterStyle, Label } from "../ui/primitives";
+
+const heroLink = "group inline-flex min-h-11 items-center gap-1.5 font-medium text-ink";
 
 /**
  * From 768px: a text column (About label, then name → bio → buttons) beside the photo. The photo
@@ -13,8 +13,8 @@ import { CornerMarks, enterStyle, Label } from "../ui/primitives";
  * stay balanced without fixed offsets.
  * Under 768px: one left-aligned column (photo centered): About → name → bio → buttons → photo.
  *
- * The photo is sized exactly like the "05 Focus" photo (grid-12 col-span-4, 4:5), measured from
- * this section's content width via @container / cqw. On phones it's capped at 300px.
+ * The photo (4:5, a third of the content width from 1024px, half from 768px) is measured from the
+ * content width via @container / cqw. On phones it's capped at 300px.
  */
 export default function Hero() {
   return (
@@ -37,7 +37,7 @@ export default function Hero() {
 
         {/* Name, bio and buttons as one block. From 768px it's centred in the row beside the photo
             (self-center), which keeps it balanced against the photo at every width. */}
-        <div className="text-halo pt-6 md:col-start-1 md:row-start-2 md:self-center md:pt-0">
+        <div className="pt-6 md:col-start-1 md:row-start-2 md:self-center md:pt-0">
           {/* One word group per line so the name always breaks the same way. */}
           <h1
             id="hero-title"
@@ -47,10 +47,10 @@ export default function Hero() {
             <span className="block">Aaron Seth</span>
             <span className="block">Nagtalon</span>
           </h1>
-          {/* Thin rule with an accent tip that draws in under the name (same motif as section labels). */}
+          {/* Thin grey rule that draws in under the name (same motif as section labels). */}
           <span
             aria-hidden
-            className="enter draw-x mt-6 block h-px w-full max-w-64 bg-[linear-gradient(to_right,var(--accent)_0,var(--accent)_28px,var(--line-strong)_28px)]"
+            className="enter draw-x mt-6 block h-px w-full max-w-64 bg-line-strong"
             style={enterStyle(1)}
           />
           <p className="enter measure mt-6 text-lg text-muted" style={enterStyle(2)}>
@@ -58,35 +58,30 @@ export default function Hero() {
             projects. Open to opportunities and collaborations.
           </p>
 
-          {/* Supporting lines under the bio: one size down and muted, so the bio stays the main
-              paragraph; ~65 characters per line. Then the AI tools row. */}
-          <div className="enter" style={enterStyle(2)}>
-            <p className="mt-4 max-w-[65ch] text-muted">
-              Currently focused on generative AI and prompt engineering.
-            </p>
-            <AiTools className="mt-5" />
-          </div>
+          {/* Focus line under the bio: one size down and muted, so the bio stays the main paragraph. */}
+          <p className="enter mt-4 max-w-[65ch] text-muted" style={enterStyle(2)}>
+            Currently focused on generative AI and prompt engineering.
+          </p>
 
-          {/* Buttons under the hero text: side by side and left-aligned at every width, 32px below
-              it and 12px apart; they stack full width only on very narrow phones (<400px). */}
-          <div className="enter mt-8 flex w-full flex-col gap-3 min-[400px]:flex-row" style={enterStyle(3)}>
-            <ButtonLink href="#work" variant="ink" className="sharp w-full rounded-none! min-[400px]:w-auto">
-              <CornerMarks inset="-4px" />
-              See my work <ArrowDown size={17} aria-hidden className="transition-transform duration-200 group-hover:translate-y-0.5" />
-            </ButtonLink>
-            <ButtonLink
-              href={resumeUrl}
-              variant="secondary"
-              external
-              aria-label={resumeAriaLabel}
-              className="sharp w-full rounded-none! min-[400px]:w-auto"
-            >
-              <FileText size={17} aria-hidden /> View résumé
-            </ButtonLink>
+          {/* Two plain text links (no box): ink text, an arrow that nudges on hover, 44px tap height.
+              Side by side and left-aligned, 32px below the text. */}
+          <div className="enter mt-8 flex flex-wrap items-center gap-x-8" style={enterStyle(3)}>
+            <a href="#work" className={heroLink}>
+              See my work
+              <ArrowDown size={17} aria-hidden className="transition-transform duration-200 group-hover:translate-y-0.5" />
+            </a>
+            <a href={resumeUrl} target="_blank" rel="noopener noreferrer" aria-label={resumeAriaLabel} className={heroLink}>
+              View résumé
+              <ArrowUpRight
+                size={17}
+                aria-hidden
+                className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+            </a>
           </div>
         </div>
 
-        {/* Photo in the shared PhotoFrame (same frame as the 05 Focus photo). From 768px it starts
+        {/* Photo in the shared PhotoFrame. From 768px it starts
             in the About label's row (both align to the top), so the label's top border and the
             frame's top border share one line, and spans the text row below. */}
         <div
@@ -95,10 +90,9 @@ export default function Hero() {
         >
           <PhotoFrame
             src={heroPhoto}
-            alt={`Photo of ${profile.name} working on a laptop`}
+            alt={`Photo of ${profile.name}`}
             priority
             sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 300px"
-            position="object-[50%_40%]"
             label="Aaeyron"
             fig="Fig. 01"
           />

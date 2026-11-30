@@ -9,7 +9,7 @@ export const legalSite = "aaeyron.tech";
 
 /**
  * Shared layout for /privacy and /terms: page header, an "On this page" index (sticky on
- * desktop), and numbered sections. Each section has an index tab, a heading with an accent
+ * desktop), and numbered sections. Each section has an index tab, a heading with an ink
  * tick, and plain-language body text. The contact block at the end has corner marks.
  */
 export default function LegalPage({
@@ -93,7 +93,7 @@ export default function LegalPage({
                 <span aria-hidden className="h-px flex-1 bg-line" />
               </div>
               <h2 id={`${s.id}-title`} className="relative mt-5 pl-4 text-xl font-semibold tracking-[-0.02em] text-ink">
-                <span aria-hidden className="absolute left-0 top-1 h-5 w-0.5 bg-accent" />
+                <span aria-hidden className="absolute left-0 top-1 h-5 w-0.5 bg-ink" />
                 {s.title}
               </h2>
               <div className="measure mt-4 space-y-3 text-muted [&_strong]:font-medium [&_strong]:text-ink [&_ul]:list-none [&_ul]:space-y-2 [&_li]:relative [&_li]:pl-4 [&_li]:before:absolute [&_li]:before:left-0 [&_li]:before:top-[0.7em] [&_li]:before:size-1 [&_li]:before:bg-line-strong">

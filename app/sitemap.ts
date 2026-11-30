@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/content";
 
-const pages = ["/", "/experience", "/projects", "/stack", "/certificates", "/resources", "/contact"];
+const pages = ["/", "/experience", "/projects", "/stack", "/certificates", "/contact"];
 /** Detail pages linked from a section (not in the nav). */
 const detailPages = ["/experience/ai-career-copilot"];
 const legalPages = ["/privacy", "/terms"];

@@ -69,10 +69,10 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   );
 }
 
-// Same black/white "ink" button as the home hero's "See my work"; while sending/cooling down
-// (aria-disabled) it stays dimmed and doesn't invert on hover.
+// The black/white primary button; while sending/cooling down (aria-disabled) it stays dimmed
+// and doesn't invert on hover.
 const sendBtn = buttonClass(
-  "ink",
+  "primary",
   "shrink-0 rounded-none! aria-disabled:opacity-50 aria-disabled:hover:bg-ink aria-disabled:hover:text-bg aria-disabled:active:translate-y-0",
 );
 

@@ -39,7 +39,7 @@ export function InternshipBadge({
   ) : started ? (
     <span aria-hidden className="status-dot" />
   ) : (
-    <span aria-hidden className="size-1.5 border border-accent" />
+    <span aria-hidden className="size-1.5 border border-ink" />
   );
   return (
     <span className={`chip ${mono ? "text-ink" : started ? "chip-accent" : ""}`}>

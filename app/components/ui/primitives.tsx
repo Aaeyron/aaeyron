@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 
 type LabelProps = {
   children: ReactNode;
-  /** Section index shown in the accent colour, e.g. "01". */
+  /** Section index shown in ink, e.g. "01". */
   index?: string;
   accent?: boolean;
   /** Keep original casing (tech names, categories). */
@@ -26,7 +26,7 @@ export function Label({ children, index, accent, plain, wrap, section, className
     >
       {index && (
         <>
-          <span className="text-accent-text">{index}</span>
+          <span className="text-ink">{index}</span>
           <span aria-hidden className="h-3 w-px bg-line-strong" />
         </>
       )}
@@ -63,24 +63,7 @@ export function CornerMarks({ hover = false, inset = "-5px" }: { hover?: boolean
 }
 
 /**
- * Small "+" marks at the four corners of the nearest `relative` parent (a corner
- * treatment alternative to <CornerMarks>). `hover` turns them ink when a parent
- * `.group` is hovered or focused. Decorative.
- */
-export function PlusMarks({ hover = false, inset = "-5px" }: { hover?: boolean; inset?: string }) {
-  const cls = `plus ${hover ? "plus-hover" : ""}`;
-  return (
-    <span aria-hidden className="pointer-events-none absolute inset-0">
-      <span className={cls} style={{ top: inset, left: inset }} />
-      <span className={cls} style={{ top: inset, right: inset }} />
-      <span className={cls} style={{ bottom: inset, left: inset }} />
-      <span className={cls} style={{ bottom: inset, right: inset }} />
-    </span>
-  );
-}
-
-/**
- * Section label box followed by a thin rule that draws in (accent tip, grey line).
+ * Section label box followed by a thin grey rule that draws in.
  * Decorative rule is aria-hidden.
  */
 export function LabelRule({
@@ -105,14 +88,14 @@ export function LabelRule({
       </Label>
       <span
         aria-hidden
-        className="draw-x h-px min-w-8 flex-1 bg-[linear-gradient(to_right,var(--accent)_0,var(--accent)_28px,var(--line-strong)_28px)]"
+        className="draw-x h-px min-w-8 flex-1 bg-line-strong"
       />
     </Tag>
   );
 }
 
 /**
- * Highlights one key phrase inside a paragraph (accent colour, or bold).
+ * Highlights one key phrase inside a paragraph (medium ink, or bold).
  * If the phrase isn't found, the text renders unchanged.
  */
 export function Emphasis({ text, phrase, bold = false }: { text: string; phrase: string; bold?: boolean }) {
@@ -124,7 +107,7 @@ export function Emphasis({ text, phrase, bold = false }: { text: string; phrase:
       {bold ? (
         <strong className="font-semibold text-ink">{phrase}</strong>
       ) : (
-        <span className="font-medium text-accent-text">{phrase}</span>
+        <span className="font-medium text-ink">{phrase}</span>
       )}
       {text.slice(at + phrase.length)}
     </>
@@ -149,7 +132,7 @@ export function Panel({
 }) {
   return (
     <div
-      className={`bg-halo relative border border-line bg-bg ${
+      className={`relative border border-line bg-bg ${
         // Only hover panels need the colour transition; leaving it off lets a `.card`
         // class supply its own (shadow + lift) transition.
         hover ? "group transition-colors duration-200 hover:border-ink focus-within:border-ink" : ""
@@ -198,7 +181,7 @@ export function SectionHeader({ index, label, title, children, action, id, as: H
   const enter = (i: number) => (isPage ? { className: "enter", style: enterStyle(i) } : {});
 
   return (
-    <div className="text-halo mb-[var(--section-header-gap)] flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+    <div className="mb-[var(--section-header-gap)] flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
       <div className="measure" {...(isPage ? {} : { "data-reveal": true })}>
         <div {...enter(0)}>
           {rule ? (
@@ -233,7 +216,7 @@ export function SectionHeader({ index, label, title, children, action, id, as: H
   );
 }
 
-/** One highlighted word in the accent colour — use once per headline at most. */
+/** One highlighted word in the accent colour, in page and section titles only (the only blue text on the site). */
 export function Highlight({ children }: { children: ReactNode }) {
   return <span className="text-accent-text">{children}</span>;
 }
