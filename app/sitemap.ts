@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
-import { siteUrl } from "@/lib/content";
+import { certifications, siteUrl } from "@/lib/content";
 
 const pages = ["/", "/experience", "/projects", "/stack", "/certificates", "/contact"];
 /** Detail pages linked from a section (not in the nav). */
-const detailPages = ["/experience/ai-career-copilot"];
+const detailPages = ["/experience/ai-career-copilot", ...certifications.map((c) => `/certificates/${c.id}`)];
 const legalPages = ["/privacy", "/terms"];
 
 export default function sitemap(): MetadataRoute.Sitemap {

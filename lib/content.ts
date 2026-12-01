@@ -232,9 +232,99 @@ export type Certificate = {
   credentialUrl?: string;
   /** Shows a "Final project" note on the card. */
   finalProject?: boolean;
+  /** Tag above the title. Defaults to "Completed" (courses); awards set their own. */
+  tag?: string;
+  /** Text of the credentialUrl link. Defaults to "Verify credential". */
+  credentialLabel?: string;
+  /** Your role, shown as a mono line under the description. */
+  role?: string;
+  /** Extra links next to the credential link (e.g. the project's live site and code). */
+  links?: { label: string; href: string }[];
+  /** Shown only on /certificates, not in the home "Skills, certified" section. */
+  certificatesPageOnly?: boolean;
+  /** Extra content for the details page (/certificates/<id>), below the certificate card. */
+  details?: CertificateDetails;
+};
+
+export type CertificateDetails = {
+  /** Key numbers, shown in one card (2–4 work best). */
+  stats?: { value: string; label: string }[];
+  /** Tools and topics, shown as labels. */
+  skills?: string[];
+  /** Numbered sections, each a title and a bullet list. */
+  sections?: { title: string; items: ProductBullet[] }[];
 };
 
 export const certifications: Certificate[] = [
+  {
+    id: "ds4-hackathon",
+    title: "Overall Champion, Davao Student Startup Summit 4: Hackathon Edition",
+    issuer: "DICE · Davao Interschool Computer Enthusiasts",
+    date: "November 15, 2026",
+    dateIso: "2026-11-15",
+    tag: "Overall champion",
+    certificatesPageOnly: true,
+    image: "/images/hackathon-champion.png",
+    credentialUrl:
+      "https://www.facebook.com/dice.dvo/posts/pfbid0HyD3XXWBrFy1wdcjAfbk3CYLxqN5wrh3jsynQyuLZPpTfSoPB7BQTx43LwQ3Vyxjl",
+    credentialLabel: "DICE announcement",
+    links: [
+      { label: "Live site", href: "https://plan-trace-gov.vercel.app/" },
+      { label: "GitHub", href: "https://github.com/Hanseooo/PlanTrace" },
+    ],
+    alt: "Overall Champion certificate from DICE for the Davao Student Startup Summit 4: Hackathon Edition, 2026 Davao Startup Week",
+    description:
+      "Our team of three fourth-year BSIT students from Holy Cross of Davao College won Overall Champion at DS4 with PlanTrace, an AI-assisted plan consistency checker that helps local government units find inconsistencies, spot potential project conflicts, and improve coordination across development plans. On the build, I worked on the LLM layer (Gemini with an OpenRouter fallback and caching), PDF upload and extraction with retry, the editable PPA review table with a source panel that highlights each PPA in the page text, and the seed data and planted-findings answer key we tested against.",
+    role: "Co-developer · Documentation · Project pitching · Research and architecture",
+    details: {
+      stats: [
+        { value: "Overall", label: "Champion of DS4: Hackathon Edition" },
+        { value: "3", label: "Fourth-year BSIT students on the team" },
+        { value: "4", label: "Consistency checks PlanTrace runs across plans" },
+      ],
+      skills: ["Next.js", "TypeScript", "FastAPI", "Python", "PostgreSQL", "PyMuPDF", "LangChain", "Gemini", "OpenRouter"],
+      sections: [
+        {
+          title: "The problem",
+          items: [
+            "A city’s plans (CLUP, CDP, LDIP, AIP, LDRRMP, LCCAP) should connect, but offices often write them separately, so the same project can appear twice, lose its parent plan, or land in a zone that forbids it.",
+            "PlanTrace reads the uploaded plans, extracts every program, project and activity (PPA) into one table for a planner to confirm, then checks the plans against each other.",
+          ],
+        },
+        {
+          title: "What PlanTrace checks",
+          items: [
+            { lead: "Duplicate:", text: "the same project in two plans, often with different costs or years." },
+            { lead: "Orphan:", text: "an AIP or LDIP project with no parent in the CDP." },
+            { lead: "CCC pair:", text: "the Conflict-Compatibility-Complementarity test, pre-filled as a matrix with Excel export." },
+            { lead: "Zone conflict:", text: "a project in a land use or hazard zone that forbids it." },
+            "Each finding shows a reason and the source page, and a person confirms or rejects it.",
+          ],
+        },
+        {
+          title: "What I built",
+          items: [
+            { lead: "Seed data:", text: "a fictional city source, its plan PDFs and a seed command, plus planted findings and an answer key to test the checks against." },
+            { lead: "LLM layer:", text: "Gemini with an OpenRouter fallback and a response cache." },
+            { lead: "Upload and extraction:", text: "the upload form, plan status page, and a retry endpoint with its Retry UI, with the endpoint tests written first." },
+            { lead: "API:", text: "GET /plans from the database with CI and smoke-test wiring, and the GET /barangays and GET /pages/{id} contract." },
+            { lead: "PPA review:", text: "editable cells, add row, delete with confirmation, and confirm plan, backed by real database writes." },
+            { lead: "Source panel:", text: "shows the plan page next to the table and highlights the selected PPA in the page text." },
+            { lead: "UI polish:", text: "readability fixes and clearer guidance for first-time users." },
+          ],
+        },
+        {
+          title: "My role",
+          items: [
+            { lead: "Co-developer:", text: "built features alongside my teammates across the API and the web app, listed under What I built." },
+            { lead: "Documentation:", text: "the written specs and roadmap the team built from, kept up to date as each build slice closed." },
+            { lead: "Research and architecture:", text: "shaping the problem research into the system design, the data model and the API contract." },
+            { lead: "Project pitching:", text: "presenting PlanTrace to the judges." },
+          ],
+        },
+      ],
+    },
+  },
   {
     id: "codechum",
     title: "CodeChum Certificate",
@@ -246,6 +336,22 @@ export const certifications: Certificate[] = [
     alt: "CodeChum Academy certificate",
     description:
       "Completed Information Management through CodeChum, earning a total score of 1069/1130. This certificate recognizes my completion of the course’s MySQL-based learning activities and assessments.",
+    details: {
+      stats: [
+        { value: "1069", label: "Total score, out of 1130" },
+        { value: "94.6%", label: "Of all available points" },
+      ],
+      skills: ["MySQL", "SQL", "Information Management"],
+      sections: [
+        {
+          title: "What it covered",
+          items: [
+            "Information Management at Holy Cross of Davao College, taken through CodeChum’s graded platform.",
+            "MySQL-based learning activities and assessments, each checked automatically for correct results.",
+          ],
+        },
+      ],
+    },
   },
   {
     id: "cs50-ai",
@@ -259,6 +365,47 @@ export const certifications: Certificate[] = [
     alt: "CS50 certificate awarded to Aaron Seth Nagtalon for completing Introduction to Artificial Intelligence with Python, including twelve projects, in 2026",
     description:
       "Completed all 12 hands-on projects covering search, knowledge representation, probability, optimization, machine learning, neural networks, computer vision, and natural language processing. Built AI systems in Python, from Bayesian inference and game AI to traffic sign classification, sentence parsing, and BERT attention visualization. This journey strengthened my problem-solving, testing, and debugging skills, and my understanding of how AI systems work beyond using existing tools or APIs.",
+    details: {
+      stats: [
+        { value: "12", label: "Projects completed" },
+        { value: "7", label: "Topics, from search to language" },
+      ],
+      skills: ["Python", "TensorFlow", "scikit-learn", "NLTK", "Transformers"],
+      sections: [
+        {
+          title: "Search and knowledge",
+          items: [
+            { lead: "Degrees:", text: "finds the shortest chain of shared movies between two actors with breadth-first search." },
+            { lead: "Tic-Tac-Toe:", text: "an AI that plays optimally with minimax." },
+            { lead: "Knights:", text: "solves logic puzzles with propositional logic and model checking." },
+            { lead: "Minesweeper:", text: "an AI that infers which cells are safe from what it knows so far." },
+          ],
+        },
+        {
+          title: "Uncertainty and optimization",
+          items: [
+            { lead: "PageRank:", text: "ranks web pages by sampling and by iterating the PageRank formula." },
+            { lead: "Heredity:", text: "infers who carries a gene with a Bayesian network." },
+            { lead: "Crossword:", text: "fills a crossword as a constraint satisfaction problem with backtracking and arc consistency." },
+          ],
+        },
+        {
+          title: "Learning and neural networks",
+          items: [
+            { lead: "Shopping:", text: "predicts whether a visitor will buy, using k-nearest neighbors." },
+            { lead: "Nim:", text: "an AI that teaches itself the game with Q-learning." },
+            { lead: "Traffic:", text: "a convolutional neural network in TensorFlow that classifies traffic signs." },
+          ],
+        },
+        {
+          title: "Language",
+          items: [
+            { lead: "Parser:", text: "parses sentences with a context-free grammar and pulls out noun phrases." },
+            { lead: "Attention:", text: "predicts masked words with BERT and draws its attention patterns." },
+          ],
+        },
+      ],
+    },
   },
   {
     id: "cs50-python",
@@ -272,6 +419,40 @@ export const certifications: Certificate[] = [
     alt: "CS50 certificate awarded to Aaron Seth Nagtalon for completing Introduction to Programming with Python, including nine problem sets and one final project, in 2026",
     description:
       "Completed all nine problem sets and a final project covering functions, conditionals, loops, exceptions, libraries, unit testing, file I/O, regular expressions, and object-oriented programming. Built Python command-line programs working with APIs and files, then developed DataLens, a CSV dataset analyzer using Pandas with pytest tests for dataset summaries, column statistics, validation, and error handling. This journey strengthened my problem-solving, modular programming, testing, and debugging skills, and my ability to turn raw data into useful insights.",
+    details: {
+      stats: [
+        { value: "9", label: "Problem sets completed" },
+        { value: "1", label: "Final project: DataLens" },
+      ],
+      skills: ["Python", "Pandas", "pytest", "Regular expressions", "OOP"],
+      sections: [
+        {
+          title: "Problem sets",
+          items: [
+            "Functions and variables, conditionals, and loops.",
+            "Exceptions, libraries and working with APIs.",
+            "Unit tests with pytest.",
+            "File I/O, regular expressions, and object-oriented programming.",
+          ],
+        },
+        {
+          title: "Final project: DataLens",
+          items: [
+            "A command-line CSV dataset analyzer built with Pandas.",
+            { lead: "Features:", text: "dataset summaries, column statistics, validation, and clear error handling for bad input." },
+            { lead: "Tests:", text: "pytest tests covering the summaries, statistics, validation and error cases." },
+          ],
+        },
+        {
+          title: "What I took from it",
+          items: [
+            "Breaking programs into small, testable functions.",
+            "Testing and debugging habits I now use in every project.",
+            "Turning raw data into useful insights.",
+          ],
+        },
+      ],
+    },
   },
 ];
 

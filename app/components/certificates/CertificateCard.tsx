@@ -1,7 +1,8 @@
 import Image from "next/image";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import type { Certificate } from "@/lib/content";
 import { CornerMarks } from "../ui/primitives";
+import ButtonLink from "../ui/ButtonLink";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -14,11 +15,12 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * shown: no link, no enlarge, no zoom.
  * - Image side: framed box (1px border, padding ring with a faint texture, corner marks) and a
  *   fixed 1.3:1 area with object-fit: contain, so nothing is cropped and all cards align.
- * - Details side: COMPLETED tag, title, a mono meta line (issuer · issued date), description
- *   (15px, ~1.65 line-height, ~65ch), a "Final project" note when one was required, and a
- *   "Verify credential" link when a public one exists.
- * Card (static; only the Verify credential link reacts on hover): site shadow, corner marks,
- * and an index tab on the top border.
+ * - Details side: tag (COMPLETED by default), title, a mono meta line (issuer · issued date), a
+ *   three-line preview of the description, then a "View details" button (full write-up on
+ *   /certificates/<id>), the "Verify credential" link when a public one exists, and a
+ *   "Final project" note when one was required.
+ * Card (static; only the button and link react on hover): site shadow, corner marks, and an
+ * index tab on the top border.
  */
 export default function CertificateCard({
   cert,
@@ -71,7 +73,7 @@ export default function CertificateCard({
       <div className="flex min-w-0 flex-col p-6 sm:p-8">
         <span className="inline-flex w-fit items-center gap-1.5 border border-line-strong bg-bg px-1.5 py-0.5 font-mono text-[0.65rem] uppercase leading-none tracking-[0.1em] text-muted">
           <Check size={11} aria-hidden />
-          Completed
+          {cert.tag ?? "Completed"}
         </span>
 
         <H id={titleId} className="mt-4 text-xl font-semibold leading-snug tracking-[-0.02em] text-ink sm:text-2xl">
@@ -84,37 +86,48 @@ export default function CertificateCard({
         <span aria-hidden className="mt-5 block h-px bg-line" />
 
         {cert.description && (
-          <p className="measure mt-5 text-[0.9375rem] leading-[1.65] text-ink">{cert.description}</p>
+          // Short preview only (3 lines); the full text is on /certificates/<id>.
+          <p className="measure mt-5 line-clamp-3 text-[0.9375rem] leading-[1.65] text-ink">{cert.description}</p>
         )}
 
-        {(cert.finalProject || cert.credentialUrl) && (
-          <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-6">
-            {cert.finalProject && (
-              <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-muted">
-                <span aria-hidden className="size-1.5 bg-ink" />
-                Final project
-              </span>
-            )}
-            {cert.credentialUrl && (
-              <a
-                href={cert.credentialUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="sharp group/v inline-flex min-h-11 items-center gap-1.5 font-medium text-ink"
-              >
-                Verify credential
-                <span className="sr-only"> for {cert.title} (opens in a new tab)</span>
-                <ArrowUpRight
-                  size={16}
-                  aria-hidden
-                  className="transition-transform duration-200 group-hover/v:-translate-y-0.5 group-hover/v:translate-x-0.5"
-                />
-              </a>
-            )}
-          </div>
-        )}
+        <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-6">
+          <ButtonLink href={`/certificates/${cert.id}`} variant="secondary" className="rounded-none!">
+            View details
+            <span className="sr-only"> for {cert.title}</span>
+            <ArrowRight size={16} aria-hidden className="transition-transform duration-200 group-hover:translate-x-0.5" />
+          </ButtonLink>
+          {cert.credentialUrl && (
+            <ExternalLink href={cert.credentialUrl} label={cert.credentialLabel ?? "Verify credential"} context={cert.title} />
+          )}
+          {cert.finalProject && (
+            <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-muted">
+              <span aria-hidden className="size-1.5 bg-ink" />
+              Final project
+            </span>
+          )}
+        </div>
       </div>
     </article>
+  );
+}
+
+/** An external link on a certificate card or detail page ("Verify credential" and any extra links). */
+export function ExternalLink({ href, label, context }: { href: string; label: string; context: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="sharp group/v inline-flex min-h-11 items-center gap-1.5 font-medium text-ink"
+    >
+      {label}
+      <span className="sr-only"> for {context} (opens in a new tab)</span>
+      <ArrowUpRight
+        size={16}
+        aria-hidden
+        className="transition-transform duration-200 group-hover/v:-translate-y-0.5 group-hover/v:translate-x-0.5"
+      />
+    </a>
   );
 }
 

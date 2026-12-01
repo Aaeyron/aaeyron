@@ -72,7 +72,7 @@ export default function Home() {
           >
             <p>Courses I’ve completed.</p>
           </SectionHeader>
-          <CertificateList certs={certifications} />
+          <CertificateList certs={certifications.filter((c) => !c.certificatesPageOnly)} />
         </div>
       </section>
 

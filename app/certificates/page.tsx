@@ -6,7 +6,7 @@ import { Highlight, SectionHeader } from "../components/ui/primitives";
 export const metadata: Metadata = {
   title: "Certificates",
   alternates: { canonical: "/certificates" },
-  description: "Courses Aaron Seth Nagtalon has finished, and the work behind each certificate.",
+  description: "Courses and awards Aaron Seth Nagtalon has earned, and the work behind each certificate.",
 };
 
 /** /certificates: every certificate in lib/content.ts `certifications`, newest first. */
@@ -15,7 +15,7 @@ export default function Certificates() {
   return (
     <div className="container-x section">
       <SectionHeader as="h1" rule label="Certificates" title={<>What I’ve <Highlight>completed</Highlight>.</>}>
-        <p>Courses I’ve finished and the work behind them.</p>
+        <p>Courses I’ve finished, awards I’ve earned, and the work behind them.</p>
       </SectionHeader>
 
       <CertificateList certs={newestFirst} headingLevel="h2" />
