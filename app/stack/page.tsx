@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Stack",
   alternates: { canonical: "/stack" },
   description:
-    "The languages, frameworks, databases, tools and design apps Aaron Seth Nagtalon builds with.",
+    "The languages, frameworks, databases, AI and data libraries, tools and design apps Aaron Seth Nagtalon builds with.",
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -18,7 +18,9 @@ const blurbs: Record<string, string> = {
   "Frontend & Mobile": "What I build web interfaces and mobile apps with.",
   Backend: "Servers, APIs and the logic behind them.",
   Databases: "Where the data lives.",
-  "Tools & Deployment": "Testing APIs, building and shipping.",
+  "AI & Machine Learning": "Language models in my apps, and the ML libraries from my CS50 AI projects.",
+  "Data & Documents": "Analyzing data and pulling text out of PDFs and images.",
+  "Tools & Deployment": "Version control, testing, building and shipping.",
   Design: "Planning screens, flows and visuals.",
 };
 

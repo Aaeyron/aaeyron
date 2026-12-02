@@ -2,7 +2,7 @@ import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import type { Certificate } from "@/lib/content";
 import { CornerMarks } from "../ui/primitives";
-import ButtonLink from "../ui/ButtonLink";
+import Link from "next/link";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -16,7 +16,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * - Image side: framed box (1px border, padding ring with a faint texture, corner marks) and a
  *   fixed 1.3:1 area with object-fit: contain, so nothing is cropped and all cards align.
  * - Details side: tag (COMPLETED by default), title, a mono meta line (issuer · issued date), a
- *   three-line preview of the description, then a "View details" button (full write-up on
+ *   three-line preview of the description, then a "View details" link (full write-up on
  *   /certificates/<id>), the "Verify credential" link when a public one exists, and a
  *   "Final project" note when one was required.
  * Card (static; only the button and link react on hover): site shadow, corner marks, and an
@@ -91,11 +91,11 @@ export default function CertificateCard({
         )}
 
         <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-6">
-          <ButtonLink href={`/certificates/${cert.id}`} variant="secondary" className="rounded-none!">
+          <Link href={`/certificates/${cert.id}`} className="sharp group inline-flex min-h-11 items-center gap-1.5 font-medium text-ink">
             View details
             <span className="sr-only"> for {cert.title}</span>
             <ArrowRight size={16} aria-hidden className="transition-transform duration-200 group-hover:translate-x-0.5" />
-          </ButtonLink>
+          </Link>
           {cert.credentialUrl && (
             <ExternalLink href={cert.credentialUrl} label={cert.credentialLabel ?? "Verify credential"} context={cert.title} />
           )}

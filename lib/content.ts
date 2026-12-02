@@ -172,6 +172,7 @@ export const techStack: TechGroup[] = [
     items: [
       { name: "React", icon: "SiReact" },
       { name: "Next.js", icon: "SiNextdotjs" },
+      { name: "Tailwind CSS", icon: "SiTailwindcss" },
       { name: "Flutter", icon: "SiFlutter" },
     ],
   },
@@ -179,7 +180,9 @@ export const techStack: TechGroup[] = [
     group: "Backend",
     items: [
       { name: "Django", icon: "SiDjango" },
+      { name: "FastAPI", icon: "SiFastapi" },
       { name: "Node.js", icon: "SiNodedotjs" },
+      { name: "Vercel Serverless", icon: "SiVercel" },
       { name: "REST APIs" },
     ],
   },
@@ -193,8 +196,33 @@ export const techStack: TechGroup[] = [
     ],
   },
   {
+    group: "AI & Machine Learning",
+    items: [
+      { name: "Gemini API", icon: "SiGooglegemini" },
+      { name: "LangChain", icon: "SiLangchain" },
+      { name: "OpenRouter" },
+      { name: "Prompt Engineering" },
+      { name: "TensorFlow", icon: "SiTensorflow" },
+      { name: "scikit-learn", icon: "SiScikitlearn" },
+      { name: "Hugging Face Transformers", icon: "SiHuggingface" },
+      { name: "NLTK" },
+    ],
+  },
+  {
+    group: "Data & Documents",
+    items: [
+      { name: "Pandas", icon: "SiPandas" },
+      { name: "PyMuPDF" },
+      { name: "pdf.js" },
+      { name: "Tesseract.js" },
+    ],
+  },
+  {
     group: "Tools & Deployment",
     items: [
+      { name: "Git", icon: "SiGit" },
+      { name: "GitHub", icon: "SiGithub" },
+      { name: "pytest", icon: "SiPytest" },
       { name: "Postman", icon: "SiPostman" },
       { name: "Vercel", icon: "SiVercel" },
       { name: "CMake", icon: "SiCmake" },

@@ -3,7 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Check } from "lucide-react";
 import { certifications, type ProductBullet } from "@/lib/content";
-import ButtonLink from "../../components/ui/ButtonLink";
+import Link from "next/link";
 import { ExternalLink } from "../../components/certificates/CertificateCard";
 import { CornerMarks, Label, LabelRule, enterStyle } from "../../components/ui/primitives";
 
@@ -49,10 +49,10 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 /** "← Back to Certificates": a normal link, so new tab / middle click work. */
 function BackLink({ className = "" }: { className?: string }) {
   return (
-    <ButtonLink href="/certificates" variant="secondary" className={`rounded-none! ${className}`}>
+    <Link href="/certificates" className={`sharp group inline-flex min-h-11 items-center gap-1.5 font-medium text-ink ${className}`}>
       <ArrowLeft size={16} aria-hidden className="transition-transform duration-200 group-hover:-translate-x-0.5" />
       Back to Certificates
-    </ButtonLink>
+    </Link>
   );
 }
 
