@@ -73,8 +73,19 @@ export default function TactileLensPage() {
         }
       >
         <p className="font-mono text-xs">{study.tagline}</p>
-        {project.repo && (
-          <div className="mt-4 flex flex-wrap gap-x-6">
+        <div className="mt-4 flex flex-wrap gap-x-6">
+          {project.live && (
+            <a href={project.live} target="_blank" rel="noopener noreferrer" className={textLink}>
+              View live site
+              <span className="sr-only"> (opens in a new tab)</span>
+              <ArrowUpRight
+                size={16}
+                aria-hidden
+                className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+            </a>
+          )}
+          {project.repo && (
             <a href={project.repo} target="_blank" rel="noopener noreferrer" className={textLink}>
               View on GitHub
               <span className="sr-only"> (opens in a new tab)</span>
@@ -84,8 +95,8 @@ export default function TactileLensPage() {
                 className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               />
             </a>
-          </div>
-        )}
+          )}
+        </div>
       </SectionHeader>
 
       {/* Cover image, framed like the certificate images. */}

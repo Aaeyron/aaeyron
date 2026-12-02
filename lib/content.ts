@@ -110,6 +110,8 @@ export type SelectedProject = {
   badges: string[];
   /** Only set when a real public repo exists. */
   repo?: string;
+  /** Public website link, only when Aaron supplies one. */
+  live?: string;
   /** Optional screenshot. Put it in /public/images and set { src, alt }; leave unset for the text-only card. */
   image?: { src: string; alt: string };
   /** Set when the project has its own page at /projects/<slug> (adds a "View details" link). */
@@ -124,8 +126,9 @@ export const selectedProjects: SelectedProject[] = [
     category: "AI-assisted Android app / Accessibility",
     description:
       "An Android app that helps Braille teachers turn printed lessons into Braille. It reads English text with Unified English Braille (UEB) and general-algebra math with the Nemeth Code, online with a large vision-language model or fully offline with fine-tuned models on the phone.",
-    badges: ["Capstone", "In progress"],
+    badges: ["Capstone", "Completed"],
     repo: "https://github.com/Aaeyron/TactileLens",
+    live: "https://tactile-lens-website.vercel.app/",
     image: {
       src: "/images/tactilelens-cover.png",
       alt: "TactileLens preview: the headline “From printed algebra to Braille, in one photo” next to two phones showing a scan result with recognized text and its Braille",
@@ -308,7 +311,7 @@ export const tactileLens: ProjectCaseStudy = {
   ],
   footnotes: [
     "Accuracy figures were measured on a PC with the app’s models; confirmation on a phone is pending.",
-    "TactileLens is a capstone project and still in progress. The Braille output has not yet been reviewed by a certified Braille expert.",
+    "TactileLens is a capstone project. The Braille output has not yet been reviewed by a certified Braille expert.",
   ],
 };
 

@@ -43,10 +43,10 @@ export default function Home() {
             id="work-title"
             index="01"
             label="Projects"
-            title={<>What I’m <Highlight>building</Highlight> this year.</>}
+            title={<>What I’ve <Highlight>built</Highlight> this year.</>}
             action={<MoreLink href="/projects">All projects</MoreLink>}
           >
-            <p>My capstone project, still in progress.</p>
+            <p>My capstone project.</p>
           </SectionHeader>
 
           <ul className={`grid gap-8 ${selectedProjects.length > 1 ? "md:grid-cols-2 lg:grid-cols-3" : ""}`}>

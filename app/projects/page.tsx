@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Projects",
   alternates: { canonical: "/projects" },
   description:
-    "TactileLens, the capstone project Aaron Seth Nagtalon is building in 2026: an Android app that turns printed English text and algebra into UEB and Nemeth Braille.",
+    "TactileLens, the capstone project Aaron Seth Nagtalon built in 2026: an Android app that turns printed English text and algebra into UEB and Nemeth Braille.",
 };
 
 export default function Projects() {
@@ -17,9 +17,9 @@ export default function Projects() {
         as="h1"
         index="01"
         label="Projects"
-        title={<>What I’m <Highlight>building</Highlight> this year.</>}
+        title={<>What I’ve <Highlight>built</Highlight> this year.</>}
       >
-        <p>My capstone project, still in progress.</p>
+        <p>My capstone project.</p>
       </SectionHeader>
 
       <ul className={`grid gap-8 ${selectedProjects.length > 1 ? "md:grid-cols-2 lg:grid-cols-3" : ""}`}>

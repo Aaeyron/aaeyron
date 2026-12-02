@@ -15,7 +15,7 @@ type Props = {
 /**
  * Text-first project card. If `project.image` is set in lib/content.ts, a screenshot panel
  * appears on top (or on the left in the wide layout); otherwise the card is text-only.
- * Footer: "View details" (when the project has its own page) and "View on GitHub", both
+ * Footer: "View details" (when the project has its own page), "View live site" and "View on GitHub", all
  * text links with an arrow.
  */
 export default function SelectedProjectCard({ project, index, total, wide = false }: Props) {
@@ -97,6 +97,21 @@ export default function SelectedProjectCard({ project, index, total, wide = fals
                 View details <span className="sr-only">: {project.title}</span>
                 <ArrowRight size={16} aria-hidden className="transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
+            )}
+            {project.live && (
+              <a
+                href={project.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex min-h-11 items-center gap-1.5 font-medium text-ink"
+              >
+                View live site <span className="sr-only">: {project.title} (opens in a new tab)</span>
+                <ArrowUpRight
+                  size={16}
+                  aria-hidden
+                  className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </a>
             )}
             {project.repo ? (
               <a
