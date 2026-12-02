@@ -46,13 +46,13 @@ export default function Home() {
             title={<>What I’m <Highlight>building</Highlight> this year.</>}
             action={<MoreLink href="/projects">All projects</MoreLink>}
           >
-            <p>This year’s highlights. All three are still in progress.</p>
+            <p>My capstone project, still in progress.</p>
           </SectionHeader>
 
-          <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <ul className={`grid gap-8 ${selectedProjects.length > 1 ? "md:grid-cols-2 lg:grid-cols-3" : ""}`}>
             {selectedProjects.map((p, i) => (
               <li key={p.slug} className="flex" data-reveal>
-                <SelectedProjectCard project={p} index={i} total={selectedProjects.length} />
+                <SelectedProjectCard project={p} index={i} total={selectedProjects.length} wide={selectedProjects.length === 1} />
               </li>
             ))}
           </ul>

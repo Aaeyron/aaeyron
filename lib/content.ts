@@ -100,7 +100,7 @@ export const socialLinks: SocialLink[] = [
 
 export const githubUser = "Aaeyron";
 
-/** This year's highlights, shown first. Only the details Aaron provided — nothing is deployed. */
+/** This year's highlights, shown first. Only the details Aaron provided. */
 export type SelectedProject = {
   slug: string;
   title: string;
@@ -112,37 +112,205 @@ export type SelectedProject = {
   repo?: string;
   /** Optional screenshot. Put it in /public/images and set { src, alt }; leave unset for the text-only card. */
   image?: { src: string; alt: string };
+  /** Set when the project has its own page at /projects/<slug> (adds a "View details" link). */
+  hasDetails?: boolean;
 };
 
 export const selectedProjects: SelectedProject[] = [
   {
-    slug: "mg-sakura-learning-platform",
-    title: "MG Sakura Learning Platform",
-    category: "Centralized learning & student management platform",
-    description:
-      "A centralized learning and student management platform for MG Sakura Technical Institute, built for Filipinos who want to learn the Japanese language.",
-    badges: ["In progress"],
-    repo: "https://github.com/Aaeyron/mg-sakura-learning-platform",
-  },
-  {
     slug: "tactilelens",
     title: "TactileLens",
     label: "Capstone project",
-    category: "AI-assisted mobile app / Accessibility",
+    category: "AI-assisted Android app / Accessibility",
     description:
-      "A capstone project developing an AI-assisted mobile app that recognizes printed English text and General Algebra expressions, then converts them into digital text, UEB, and Nemeth Braille, built for teachers who handle visually impaired students.",
+      "An Android app that helps Braille teachers turn printed lessons into Braille. It reads English text with Unified English Braille (UEB) and general-algebra math with the Nemeth Code, online with a large vision-language model or fully offline with fine-tuned models on the phone.",
     badges: ["Capstone", "In progress"],
     repo: "https://github.com/Aaeyron/TactileLens",
-  },
-  {
-    slug: "jm-learning-hub",
-    title: "JM Learning Hub",
-    category: "Full-Stack Educational Web Platform / Tutoring Booking & E-Commerce System",
-    description:
-      "A tutoring services and learning materials platform that combines service booking, e-commerce, an admin dashboard, and a learning platform.",
-    badges: ["In development"],
+    image: {
+      src: "/images/tactilelens-cover.png",
+      alt: "TactileLens preview: the headline “From printed algebra to Braille, in one photo” next to two phones showing a scan result with recognized text and its Braille",
+    },
+    hasDetails: true,
   },
 ];
+
+/** A numbered section on a project page: optional intro sentence, then bullets. */
+export type ProjectSection = { id: string; title: string; intro?: string; items: ProductBullet[] };
+
+/** Full write-up for a project page (/projects/<slug>). */
+export type ProjectCaseStudy = {
+  slug: string;
+  tagline: string;
+  overview: string;
+  /** Short callout under the overview. */
+  goal: string;
+  stats: { value: string; label: string }[];
+  /** Languages and the main tools, shown as labels. */
+  stack: string[];
+  sections: ProjectSection[];
+  footnotes: string[];
+};
+
+/** TactileLens (capstone). Source: the TactileLens team's PORTFOLIO_CONTENT.md. */
+export const tactileLens: ProjectCaseStudy = {
+  slug: "tactilelens",
+  tagline: "Capstone project · 2026 · AI · Accessibility · Math Braille",
+  overview:
+    "TactileLens is an Android app that helps Braille teachers (teachers of visually impaired students) turn printed lessons into Braille. The teacher takes a photo of a worksheet. The app reads the English text, the math and the tables, then gives back Unified English Braille (UEB) for words and the Nemeth Code for math, focused on general algebra.",
+  goal:
+    "Save teachers the slow, specialized work of transcribing math into Braille by hand, and stay safe: anything the app is unsure of is held for the teacher to check, never guessed.",
+  stats: [
+    { value: "~94%", label: "of formulas read correctly offline on held-back camera photos, with none wrong (the rest held for review)" },
+    { value: "5", label: "AI models running fully offline on the phone" },
+    { value: "8", label: "general-algebra topics the data, training and tests are built around" },
+  ],
+  stack: [
+    "Dart",
+    "Flutter",
+    "Kotlin",
+    "Python",
+    "FastAPI",
+    "Node.js",
+    "Express",
+    "PostgreSQL",
+    "Supabase",
+    "ONNX Runtime",
+    "PaddleOCR-VL",
+    "Liblouis",
+    "Docker",
+    "Render",
+    "GitHub Actions",
+  ],
+  sections: [
+    {
+      id: "braille",
+      title: "Braille coverage and scope",
+      items: [
+        { lead: "UEB Grade 1:", text: "uncontracted text, every letter spelled out." },
+        { lead: "UEB Grade 2:", text: "contracted text." },
+        { lead: "Nemeth Code:", text: "math, focused on general algebra." },
+        {
+          lead: "8 algebra topics:",
+          text: "linear equations, inequalities, polynomials, exponents, radicals, fractions, functions and quadratic equations.",
+        },
+      ],
+    },
+    {
+      id: "architecture",
+      title: "System architecture",
+      intro: "Three parts that work together, with two ways to scan.",
+      items: [
+        {
+          lead: "Mobile app (Flutter + Kotlin):",
+          text: "camera, cropping, results, History, Materials and settings, plus a full offline engine in Kotlin that runs five AI models on the phone with ONNX Runtime and makes Braille with a built-in copy of Liblouis.",
+        },
+        {
+          lead: "Backend API (Node.js + Express):",
+          text: "accounts (email, Google sign-in, password reset), saved History, Materials folders and uploads, and fair-use limits on online scans. It is the only part allowed to talk to the AI service.",
+        },
+        {
+          lead: "AI service (Python + FastAPI):",
+          text: "reads page photos with PaddleOCR-VL-1.6 and turns them into UEB and Nemeth with Liblouis, after a math normalizer prepares each formula and holds anything it cannot handle safely.",
+        },
+        { lead: "Online scan (signed-in users):", text: "the photo goes to the server and the large model, for the best accuracy, especially on math." },
+        { lead: "Offline scan (guests):", text: "everything runs on the phone with no internet, and scans never leave the device." },
+      ],
+    },
+    {
+      id: "features",
+      title: "Features",
+      items: [
+        { lead: "Scan:", text: "in-app camera with a guide frame, or a gallery photo, then crop." },
+        {
+          lead: "Braille result:",
+          text: "Braille next to the recognized text and formulas, a Braille 1 / Braille 2 switch for text (math stays in Nemeth), and save to PDF or Materials.",
+        },
+        { lead: "Review holds:", text: "unsure formulas appear as readable text with a short reason instead of possibly wrong Braille." },
+        { lead: "History:", text: "every past scan, synced to the cloud for accounts and kept on the phone for guests, with failed uploads synced later without duplicates." },
+        { lead: "Materials:", text: "folders for results and files (PDF, JPG, PNG) by class or lesson, with export and printing to PDF." },
+        { lead: "Accounts:", text: "email or Google sign-up, password reset by email, or guest use with no account." },
+      ],
+    },
+    {
+      id: "machine-learning",
+      title: "Machine learning",
+      items: [
+        { lead: "PaddleOCR-VL-1.6:", text: "a large vision-language model that reads whole pages online, and the “teacher” that labels training data." },
+        { lead: "PP-FormulaNet_plus-S:", text: "a small formula model that turns a formula image into LaTeX on the phone, fine-tuned on the project’s own data." },
+        { lead: "PP-DocLayoutV3 and PP-OCRv6:", text: "find the page layout, then find and read lines of printed text on the phone." },
+        { lead: "Own dataset:", text: "photos and screenshots of real algebra worksheets for all 8 topics, kept apart so the model learns real classroom conditions." },
+        { lead: "Knowledge distillation:", text: "the large model’s readings became labels for the small offline model, with automatic checks that threw out bad labels." },
+        { lead: "Synthetic data:", text: "a custom generator made tens of thousands of formula images across the 8 topics, plus a filtered part of im2latex-100k." },
+        { lead: "Fair testing:", text: "a leak guard kept test photos out of training; models were chosen on a validation set and confirmed on a separate held-back set." },
+        {
+          lead: "Safety by agreement:",
+          text: "two fine-tuned models read every formula, and it becomes Braille only when both agree. If they disagree, the app re-reads it a few ways, then holds it for the teacher.",
+        },
+      ],
+    },
+    {
+      id: "results",
+      title: "What the research showed",
+      items: [
+        "Fine-tuning on the project’s own photos made the small offline model far better at reading camera photos of algebra than the stock model.",
+        "The two-model check greatly cut wrong formulas reaching Braille, while correct results went up.",
+        "On held-back camera photos, the latest offline setup reads about 94% of formulas correctly and shows no wrong ones. This was measured on a PC with the app’s models; phone confirmation is pending.",
+        "Alternatives were tested and set aside with evidence: a larger formula model (too slow on a phone), the large model on the phone (far too slow), another open-source formula model (weaker on radicals), and more auto-labelled data (label noise made it worse).",
+      ],
+    },
+    {
+      id: "process",
+      title: "Planning and development",
+      items: [
+        { lead: "Problem first:", text: "Braille teachers spend a long time transcribing math, so the scope was set to general algebra in Nemeth plus English text in UEB." },
+        { lead: "Safety rule:", text: "a wrong Braille formula is worse than a held one. No AI change went in unless tests showed it added no wrong formulas." },
+        { lead: "Measured iteration:", text: "every model was compared with the current app on fixed test sets, and results, including failed experiments, were recorded." },
+        { lead: "Braille expert review:", text: "open Braille questions were listed for an expert, and the app holds those cases until they are answered." },
+        { lead: "Workflow:", text: "a branch per change, pull requests with automated tests, merged only after testing on a real phone, and a feature freeze before the defense." },
+        { lead: "Deployment:", text: "the server in Docker on Render, the database on Supabase, checked with live end-to-end scans." },
+      ],
+    },
+    {
+      id: "quality",
+      title: "Testing, privacy and safety",
+      items: [
+        { lead: "Tests for every part:", text: "Flutter tests for the app, JUnit for the Kotlin engine, Node tests for the backend and Python tests for the AI service." },
+        { lead: "CI:", text: "GitHub Actions builds and tests the server image on every pull request." },
+        { lead: "AI benchmarks:", text: "every model change is measured on held-out photos as correct, wrong and held." },
+        { lead: "Privacy:", text: "guest mode keeps every scan, History entry and Material on the phone. Online photos go to the project’s server and, when used, the hosted OCR provider." },
+        { lead: "Security:", text: "hashed passwords, login tokens in secure storage, and row-level security in the database." },
+      ],
+    },
+    {
+      id: "challenges",
+      title: "Engineering challenges solved",
+      items: [
+        { lead: "Offline AI on a phone:", text: "five models on Android with a native Kotlin engine, including image processing ported from Python." },
+        { lead: "Training on limited hardware:", text: "models trained on a consumer GPU and PC, with safeguards for memory and disk space." },
+        {
+          lead: "Unreliable uploads:",
+          text: "uploads to the hosted OCR service kept stalling, so the service now fetches the image itself through a short-lived private link, and online scans became reliable.",
+        },
+        { lead: "Braille on the server:", text: "the standard Linux package lacked a needed Liblouis feature, so the library is built from source and checked during deployment." },
+        { lead: "Never losing a scan:", text: "failed uploads are saved on the phone and synced later without duplicates." },
+      ],
+    },
+    {
+      id: "limitations",
+      title: "Limitations and future work",
+      items: [
+        { lead: "Expert review pending:", text: "the Braille output has not yet been reviewed by a certified Braille expert, so square roots and some Nemeth spacing rules are held and teachers should check results." },
+        { lead: "Offline is weaker:", text: "harder and multi-line formulas are often only partly read offline, and offline tables come out as plain text." },
+        { lead: "Android only:", text: "offline scanning and Braille Grade 1 are untested on iPhone, and a scan cannot be cancelled once started." },
+        { lead: "Next:", text: "expert review, more hand-checked classroom photos (radicals and exponents), better offline multi-line and table support, output to Braille embossers and refreshable displays, iPhone support and more math topics." },
+      ],
+    },
+  ],
+  footnotes: [
+    "Accuracy figures were measured on a PC with the app’s models; confirmation on a phone is pending.",
+    "TactileLens is a capstone project and still in progress. The Braille output has not yet been reviewed by a certified Braille expert.",
+  ],
+};
 
 /**
  * Home page "Tech Stack". Add items or groups here.
@@ -492,7 +660,7 @@ export const currentWork = {
     description:
       "An AI-assisted mobile app that recognizes printed English text and General Algebra expressions and converts them into digital text, UEB, and Nemeth Braille, for teachers who handle visually impaired students.",
   },
-  also: ["mg-sakura-learning-platform", "jm-learning-hub"],
+  also: [] as string[],
 };
 
 /** A bullet in a product detail group: plain text, or a bold lead-in followed by text. */

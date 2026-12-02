@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Projects",
   alternates: { canonical: "/projects" },
   description:
-    "Projects Aaron Seth Nagtalon is building in 2026: MG Sakura Learning Platform, TactileLens (capstone) and JM Learning Hub. All are in progress.",
+    "TactileLens, the capstone project Aaron Seth Nagtalon is building in 2026: an Android app that turns printed English text and algebra into UEB and Nemeth Braille.",
 };
 
 export default function Projects() {
@@ -19,13 +19,13 @@ export default function Projects() {
         label="Projects"
         title={<>What I’m <Highlight>building</Highlight> this year.</>}
       >
-        <p>Three projects I’m working on now. All are still in progress.</p>
+        <p>My capstone project, still in progress.</p>
       </SectionHeader>
 
-      <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      <ul className={`grid gap-8 ${selectedProjects.length > 1 ? "md:grid-cols-2 lg:grid-cols-3" : ""}`}>
         {selectedProjects.map((p, i) => (
           <li key={p.slug} className="flex" data-reveal>
-            <SelectedProjectCard project={p} index={i} total={selectedProjects.length} />
+            <SelectedProjectCard project={p} index={i} total={selectedProjects.length} wide={selectedProjects.length === 1} />
           </li>
         ))}
       </ul>
