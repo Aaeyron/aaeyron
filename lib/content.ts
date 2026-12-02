@@ -167,23 +167,7 @@ export const tactileLens: ProjectCaseStudy = {
     { value: "5", label: "AI models running fully offline on the phone" },
     { value: "8", label: "general-algebra topics the data, training and tests are built around" },
   ],
-  stack: [
-    "Dart",
-    "Flutter",
-    "Kotlin",
-    "Python",
-    "FastAPI",
-    "Node.js",
-    "Express",
-    "PostgreSQL",
-    "Supabase",
-    "ONNX Runtime",
-    "PaddleOCR-VL",
-    "Liblouis",
-    "Docker",
-    "Render",
-    "GitHub Actions",
-  ],
+  stack: ["Flutter", "Kotlin", "Python", "FastAPI", "Node.js", "PostgreSQL", "Supabase", "ONNX Runtime", "PaddleOCR", "Liblouis", "Docker"],
   sections: [
     {
       id: "braille",
@@ -200,23 +184,12 @@ export const tactileLens: ProjectCaseStudy = {
     },
     {
       id: "architecture",
-      title: "System architecture",
-      intro: "Three parts that work together, with two ways to scan.",
+      title: "How it works",
       items: [
-        {
-          lead: "Mobile app (Flutter + Kotlin):",
-          text: "camera, cropping, results, History, Materials and settings, plus a full offline engine in Kotlin that runs five AI models on the phone with ONNX Runtime and makes Braille with a built-in copy of Liblouis.",
-        },
-        {
-          lead: "Backend API (Node.js + Express):",
-          text: "accounts (email, Google sign-in, password reset), saved History, Materials folders and uploads, and fair-use limits on online scans. It is the only part allowed to talk to the AI service.",
-        },
-        {
-          lead: "AI service (Python + FastAPI):",
-          text: "reads page photos with PaddleOCR-VL-1.6 and turns them into UEB and Nemeth with Liblouis, after a math normalizer prepares each formula and holds anything it cannot handle safely.",
-        },
-        { lead: "Online scan (signed-in users):", text: "the photo goes to the server and the large model, for the best accuracy, especially on math." },
-        { lead: "Offline scan (guests):", text: "everything runs on the phone with no internet, and scans never leave the device." },
+        { lead: "Mobile app (Flutter + Kotlin):", text: "the teacher’s app, with an offline engine that runs five AI models on the phone (ONNX Runtime) and makes Braille with Liblouis." },
+        { lead: "Backend API (Node.js + Express):", text: "accounts, History, Materials and fair-use limits, with PostgreSQL on Supabase." },
+        { lead: "AI service (Python + FastAPI):", text: "reads page photos with PaddleOCR-VL-1.6 and turns them into UEB and Nemeth with Liblouis." },
+        { lead: "Online or offline:", text: "signed-in users scan online for the best accuracy; guests scan fully offline, and their scans never leave the phone." },
       ],
     },
     {
@@ -224,31 +197,19 @@ export const tactileLens: ProjectCaseStudy = {
       title: "Features",
       items: [
         { lead: "Scan:", text: "in-app camera with a guide frame, or a gallery photo, then crop." },
-        {
-          lead: "Braille result:",
-          text: "Braille next to the recognized text and formulas, a Braille 1 / Braille 2 switch for text (math stays in Nemeth), and save to PDF or Materials.",
-        },
+        { lead: "Braille result:", text: "Braille next to the recognized text and formulas, with a Braille 1 / Braille 2 switch for text and export to PDF." },
         { lead: "Review holds:", text: "unsure formulas appear as readable text with a short reason instead of possibly wrong Braille." },
-        { lead: "History:", text: "every past scan, synced to the cloud for accounts and kept on the phone for guests, with failed uploads synced later without duplicates." },
-        { lead: "Materials:", text: "folders for results and files (PDF, JPG, PNG) by class or lesson, with export and printing to PDF." },
-        { lead: "Accounts:", text: "email or Google sign-up, password reset by email, or guest use with no account." },
+        { lead: "History, Materials and accounts:", text: "past scans and lesson folders, synced for accounts and kept on the phone for guests." },
       ],
     },
     {
       id: "machine-learning",
       title: "Machine learning",
       items: [
-        { lead: "PaddleOCR-VL-1.6:", text: "a large vision-language model that reads whole pages online, and the “teacher” that labels training data." },
-        { lead: "PP-FormulaNet_plus-S:", text: "a small formula model that turns a formula image into LaTeX on the phone, fine-tuned on the project’s own data." },
-        { lead: "PP-DocLayoutV3 and PP-OCRv6:", text: "find the page layout, then find and read lines of printed text on the phone." },
-        { lead: "Own dataset:", text: "photos and screenshots of real algebra worksheets for all 8 topics, kept apart so the model learns real classroom conditions." },
-        { lead: "Knowledge distillation:", text: "the large model’s readings became labels for the small offline model, with automatic checks that threw out bad labels." },
-        { lead: "Synthetic data:", text: "a custom generator made tens of thousands of formula images across the 8 topics, plus a filtered part of im2latex-100k." },
-        { lead: "Fair testing:", text: "a leak guard kept test photos out of training; models were chosen on a validation set and confirmed on a separate held-back set." },
-        {
-          lead: "Safety by agreement:",
-          text: "two fine-tuned models read every formula, and it becomes Braille only when both agree. If they disagree, the app re-reads it a few ways, then holds it for the teacher.",
-        },
+        { lead: "On the phone:", text: "PP-DocLayoutV3 finds the page layout, PP-OCRv6 reads the text, and PP-FormulaNet_plus-S, fine-tuned on the project’s own data, turns formulas into LaTeX." },
+        { lead: "Online:", text: "PaddleOCR-VL-1.6, a large vision-language model, reads whole pages and also labels the training data." },
+        { lead: "Training data:", text: "real algebra worksheet photos for all 8 topics, labels from the large model (knowledge distillation), and tens of thousands of generated formula images." },
+        { lead: "Safety by agreement:", text: "two fine-tuned models read every formula, and it becomes Braille only when both agree. Otherwise the app re-reads it, then holds it for the teacher." },
       ],
     },
     {
@@ -257,55 +218,16 @@ export const tactileLens: ProjectCaseStudy = {
       items: [
         "Fine-tuning on the project’s own photos made the small offline model far better at reading camera photos of algebra than the stock model.",
         "The two-model check greatly cut wrong formulas reaching Braille, while correct results went up.",
-        "On held-back camera photos, the latest offline setup reads about 94% of formulas correctly and shows no wrong ones. This was measured on a PC with the app’s models; phone confirmation is pending.",
-        "Alternatives were tested and set aside with evidence: a larger formula model (too slow on a phone), the large model on the phone (far too slow), another open-source formula model (weaker on radicals), and more auto-labelled data (label noise made it worse).",
-      ],
-    },
-    {
-      id: "process",
-      title: "Planning and development",
-      items: [
-        { lead: "Problem first:", text: "Braille teachers spend a long time transcribing math, so the scope was set to general algebra in Nemeth plus English text in UEB." },
-        { lead: "Safety rule:", text: "a wrong Braille formula is worse than a held one. No AI change went in unless tests showed it added no wrong formulas." },
-        { lead: "Measured iteration:", text: "every model was compared with the current app on fixed test sets, and results, including failed experiments, were recorded." },
-        { lead: "Braille expert review:", text: "open Braille questions were listed for an expert, and the app holds those cases until they are answered." },
-        { lead: "Workflow:", text: "a branch per change, pull requests with automated tests, merged only after testing on a real phone, and a feature freeze before the defense." },
-        { lead: "Deployment:", text: "the server in Docker on Render, the database on Supabase, checked with live end-to-end scans." },
-      ],
-    },
-    {
-      id: "quality",
-      title: "Testing, privacy and safety",
-      items: [
-        { lead: "Tests for every part:", text: "Flutter tests for the app, JUnit for the Kotlin engine, Node tests for the backend and Python tests for the AI service." },
-        { lead: "CI:", text: "GitHub Actions builds and tests the server image on every pull request." },
-        { lead: "AI benchmarks:", text: "every model change is measured on held-out photos as correct, wrong and held." },
-        { lead: "Privacy:", text: "guest mode keeps every scan, History entry and Material on the phone. Online photos go to the project’s server and, when used, the hosted OCR provider." },
-        { lead: "Security:", text: "hashed passwords, login tokens in secure storage, and row-level security in the database." },
-      ],
-    },
-    {
-      id: "challenges",
-      title: "Engineering challenges solved",
-      items: [
-        { lead: "Offline AI on a phone:", text: "five models on Android with a native Kotlin engine, including image processing ported from Python." },
-        { lead: "Training on limited hardware:", text: "models trained on a consumer GPU and PC, with safeguards for memory and disk space." },
-        {
-          lead: "Unreliable uploads:",
-          text: "uploads to the hosted OCR service kept stalling, so the service now fetches the image itself through a short-lived private link, and online scans became reliable.",
-        },
-        { lead: "Braille on the server:", text: "the standard Linux package lacked a needed Liblouis feature, so the library is built from source and checked during deployment." },
-        { lead: "Never losing a scan:", text: "failed uploads are saved on the phone and synced later without duplicates." },
+        "On held-back camera photos, the offline setup reads about 94% of formulas correctly with no wrong ones; the rest are held for review.",
       ],
     },
     {
       id: "limitations",
-      title: "Limitations and future work",
+      title: "Limitations and next steps",
       items: [
-        { lead: "Expert review pending:", text: "the Braille output has not yet been reviewed by a certified Braille expert, so square roots and some Nemeth spacing rules are held and teachers should check results." },
-        { lead: "Offline is weaker:", text: "harder and multi-line formulas are often only partly read offline, and offline tables come out as plain text." },
-        { lead: "Android only:", text: "offline scanning and Braille Grade 1 are untested on iPhone, and a scan cannot be cancelled once started." },
-        { lead: "Next:", text: "expert review, more hand-checked classroom photos (radicals and exponents), better offline multi-line and table support, output to Braille embossers and refreshable displays, iPhone support and more math topics." },
+        "The Braille output has not yet been reviewed by a certified Braille expert, so square roots and some Nemeth spacing rules are held and teachers should check results.",
+        "Offline reading is weaker than online, especially for harder and multi-line formulas.",
+        "Android only for now. Next: expert review, more classroom photos, Braille embossers and displays, and iPhone support.",
       ],
     },
   ],
@@ -754,15 +676,6 @@ export const aiCareerCopilot: InternshipProduct = {
       ],
     },
     {
-      id: "reliability",
-      title: "Reliability",
-      items: [
-        "Diagnosed a production failure (a retired model returning 404) by testing candidate models with the real key.",
-        "Moved to gemini-3.5-flash with an automatic fallback to gemini-3.1-flash-lite on 503, 429, or 404.",
-        "Added a 45-second timeout, correct Gemini 3 thinking settings, and logging of status and error messages.",
-      ],
-    },
-    {
       id: "evaluation",
       title: "Evaluation",
       items: [
@@ -802,15 +715,6 @@ export const aiCareerCopilot: InternshipProduct = {
         { lead: "Model names go stale.", text: "Production broke because a model was retired, which is why I added a fallback and logging." },
         { lead: "Secrets belong on the server.", text: "Anything in browser code is public." },
         { lead: "Free-tier limits are a design constraint.", text: "The main model allows about 20 requests a day, which shaped the fallback design." },
-      ],
-    },
-    {
-      id: "limitations",
-      title: "Known limitations",
-      items: [
-        "Some rewrite suggestions can add details not in the resume. I measured this, and a stricter prompt did not fix it. A server-side check would be the next step.",
-        "“Or” requirements (AWS or GCP or Azure) are counted as missing.",
-        "OCR accuracy depends on image quality, and PDFs with 3+ columns aren’t perfectly cleaned.",
       ],
     },
   ],
