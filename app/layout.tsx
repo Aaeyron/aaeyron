@@ -55,7 +55,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </a>
         <SiteHeader />
         {/* relative + isolate: anchors the background squares (BackgroundBoxes) and keeps them above
-            the faded background but behind all content; overflow-x-clip trims the ones that bleed
+            the page background but behind all content; overflow-x-clip trims the ones that bleed
             off the screen edge (clip, not hidden, so sticky elements keep working). */}
         <main id="main" tabIndex={-1} className="relative isolate flex-1 overflow-x-clip outline-none">
           <BackgroundBoxes />
