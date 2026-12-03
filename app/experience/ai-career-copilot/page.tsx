@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { aiCareerCopilot as product } from "@/lib/content";
-import SectionRail from "../../components/ui/SectionRail";
 import { Highlight, SectionHeader } from "../../components/ui/primitives";
 import { body, Captioned, ExternalLink, KeyNumbers, NumberedSection, StackLine, textLink } from "../../components/ui/Article";
 
@@ -28,7 +27,7 @@ function BackLink({ className = "" }: { className?: string }) {
  * internship on /experience; not in the nav, so the navbar keeps Experience active.
  * Open layout (no cards), same building blocks as the TactileLens page: header and links,
  * overview and starting point, key numbers, stack line, then numbered sections split by line
- * labels with the desktop section rail (≥1280px).
+ * labels.
  */
 export default function AiCareerCopilotPage() {
   return (
@@ -73,8 +72,7 @@ export default function AiCareerCopilotPage() {
         <StackLine items={product.stack} />
       </div>
 
-      <div className="relative mt-[var(--block-gap)]">
-        <SectionRail sections={product.groups.map((g) => ({ id: g.id, label: g.title }))} />
+      <div className="mt-[var(--block-gap)]">
         <div className="space-y-[var(--block-gap)]">
           {product.groups.map((g, i) => (
             <NumberedSection key={g.id} id={g.id} index={i + 1} title={g.title} items={g.items} />

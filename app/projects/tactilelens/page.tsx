@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { selectedProjects, tactileLens as study } from "@/lib/content";
-import SectionRail from "../../components/ui/SectionRail";
 import { Highlight, SectionHeader } from "../../components/ui/primitives";
 import { body, Captioned, ExternalLink, ImageFrame, KeyNumbers, NumberedSection, StackLine, textLink } from "../../components/ui/Article";
 
@@ -27,8 +26,7 @@ function BackLink({ className = "" }: { className?: string }) {
 /**
  * /projects/tactilelens: the capstone write-up, opened from "View details" on the project card.
  * Open layout (no cards): page header and links, the framed cover image (the only box), overview
- * and goal, key numbers, stack line, then numbered sections split by line labels, with the
- * desktop section rail (≥1280px). Content lives in lib/content.ts `tactileLens`.
+ * and goal, key numbers, stack line, then numbered sections split by line labels. Content lives in lib/content.ts `tactileLens`.
  */
 export default function TactileLensPage() {
   return (
@@ -78,8 +76,7 @@ export default function TactileLensPage() {
         <StackLine items={study.stack} />
       </div>
 
-      <div className="relative mt-[var(--block-gap)]">
-        <SectionRail sections={study.sections.map((g) => ({ id: g.id, label: g.title }))} />
+      <div className="mt-[var(--block-gap)]">
         <div className="space-y-[var(--block-gap)]">
           {study.sections.map((g, i) => (
             <NumberedSection key={g.id} id={g.id} index={i + 1} title={g.title} intro={g.intro} items={g.items} />

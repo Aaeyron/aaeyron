@@ -2,16 +2,37 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { profile, resumeAriaLabel, resumeUrl } from "@/lib/content";
 import heroPhoto from "@/public/images/MeAgain.jpeg";
 import PhotoFrame from "../ui/PhotoFrame";
-import { enterStyle, Label } from "../ui/primitives";
+import { enterStyle } from "../ui/primitives";
 
 const heroLink = "group inline-flex min-h-11 items-center gap-1.5 font-medium text-ink";
 
 /**
- * From 768px: a text column (About label, then name → bio → buttons) beside the photo. The photo
- * starts in the About label's row, so the top of the label and the top of the frame line up; the
- * name/bio/buttons block is centred vertically in the rest of the photo's height, so the two sides
- * stay balanced without fixed offsets.
- * Under 768px: one left-aligned column (photo centered): About → name → bio → buttons → photo.
+ * "See my work" and "View résumé": two plain text links (no box), ink text, an arrow that nudges
+ * on hover, 44px tap height, side by side and left-aligned.
+ */
+function HeroLinks({ className = "", step }: { className?: string; step: number }) {
+  return (
+    <div className={`enter flex-wrap items-center gap-x-8 ${className}`} style={enterStyle(step)}>
+      <a href="#work" className={heroLink}>
+        See my work
+        <ArrowDown size={17} aria-hidden className="transition-transform duration-200 group-hover:translate-y-0.5" />
+      </a>
+      <a href={resumeUrl} target="_blank" rel="noopener noreferrer" aria-label={resumeAriaLabel} className={heroLink}>
+        View résumé
+        <ArrowUpRight
+          size={17}
+          aria-hidden
+          className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+        />
+      </a>
+    </div>
+  );
+}
+
+/**
+ * From 768px: the text (name → bio → links) beside the photo, centred vertically against it so
+ * the two sides stay balanced without fixed offsets.
+ * Under 768px: one left-aligned column (photo centered): name → bio → photo → links.
  *
  * The photo (4:5, a third of the content width from 1024px, half from 768px) is measured from the
  * content width via @container / cqw. On phones it's capped at 300px.
@@ -19,25 +40,10 @@ const heroLink = "group inline-flex min-h-11 items-center gap-1.5 font-medium te
 export default function Hero() {
   return (
     <section aria-labelledby="hero-title" className="@container container-x py-[var(--section-pad)]">
-      <div className="grid gap-y-8 md:grid-cols-[minmax(0,1fr)_calc(50cqw-12px)] md:grid-rows-[auto_1fr] md:gap-x-10 lg:grid-cols-[minmax(0,1fr)_calc(100cqw/3-16px)] lg:gap-x-16">
-        <div className="md:col-start-1 md:row-start-1">
-          {/* md:flex (not a line box) so, beside the photo, the label's top border sits exactly on the
-              row's top line. Phones keep the original line box. */}
-          <div className="enter md:flex" style={enterStyle(0)}>
-            {/* "About" + a short tagline, split by a thin divider (same as the index divider in <Label>). */}
-            <Label className="field-label" wrap>
-              <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
-                <span>About</span>
-                <span aria-hidden className="h-3 w-px bg-line-strong" />
-                <span className="font-medium">Building web apps end to end</span>
-              </span>
-            </Label>
-          </div>
-        </div>
-
+      <div className="grid gap-y-8 md:grid-cols-[minmax(0,1fr)_calc(50cqw-12px)] md:gap-x-10 lg:grid-cols-[minmax(0,1fr)_calc(100cqw/3-16px)] lg:gap-x-16">
         {/* Name, bio and buttons as one block. From 768px it's centred in the row beside the photo
             (self-center), which keeps it balanced against the photo at every width. */}
-        <div className="pt-6 md:col-start-1 md:row-start-2 md:self-center md:pt-0">
+        <div className="md:col-start-1 md:row-start-1 md:self-center">
           {/* One word group per line so the name always breaks the same way. */}
           <h1
             id="hero-title"
@@ -63,29 +69,13 @@ export default function Hero() {
             Currently focused on generative AI and prompt engineering.
           </p>
 
-          {/* Two plain text links (no box): ink text, an arrow that nudges on hover, 44px tap height.
-              Side by side and left-aligned, 32px below the text. */}
-          <div className="enter mt-8 flex flex-wrap items-center gap-x-8" style={enterStyle(3)}>
-            <a href="#work" className={heroLink}>
-              See my work
-              <ArrowDown size={17} aria-hidden className="transition-transform duration-200 group-hover:translate-y-0.5" />
-            </a>
-            <a href={resumeUrl} target="_blank" rel="noopener noreferrer" aria-label={resumeAriaLabel} className={heroLink}>
-              View résumé
-              <ArrowUpRight
-                size={17}
-                aria-hidden
-                className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              />
-            </a>
-          </div>
+          {/* From 768px the links sit under the text, beside the photo. */}
+          <HeroLinks className="mt-8 hidden md:flex" step={3} />
         </div>
 
-        {/* Photo in the shared PhotoFrame. From 768px it starts
-            in the About label's row (both align to the top), so the label's top border and the
-            frame's top border share one line, and spans the text row below. */}
+        {/* Photo in the shared PhotoFrame, in the right column from 768px. */}
         <div
-          className="enter mx-auto mt-2 w-[min(100cqw,300px)] md:col-start-2 md:row-span-2 md:row-start-1 md:mx-0 md:mt-0 md:w-full md:self-start"
+          className="enter mx-auto mt-2 w-[min(100cqw,300px)] md:col-start-2 md:row-start-1 md:mx-0 md:mt-0 md:w-full md:self-start"
           style={enterStyle(4)}
         >
           <PhotoFrame
@@ -97,6 +87,10 @@ export default function Hero() {
             fig="Fig. 01"
           />
         </div>
+
+        {/* Under 768px the links come after the photo instead (only one copy is ever displayed,
+            so screen readers and keyboards meet them once). */}
+        <HeroLinks className="flex md:hidden" step={5} />
       </div>
     </section>
   );
