@@ -1,4 +1,4 @@
-# Hi, I'm Aaron
+# Hi, I'm Aaeyron
 
 I'm a fourth-year Information Technology student and an aspiring Software and AI Engineer.
 
