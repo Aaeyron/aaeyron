@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { selectedProjects, tactileLens as study } from "@/lib/content";
-import { Highlight, SectionHeader } from "../../components/ui/primitives";
-import { body, Captioned, ExternalLink, ImageFrame, KeyNumbers, NumberedSection, StackLine, textLink } from "../../components/ui/Article";
+import { Highlight, SectionHeader } from "@/components/ui/primitives";
+import { body, Captioned, ExternalLink, ImageFrame, KeyNumbers, NumberedSection, StackLine, textLink } from "@/components/ui/Article";
 
 const project = selectedProjects.find((p) => p.slug === study.slug)!;
 

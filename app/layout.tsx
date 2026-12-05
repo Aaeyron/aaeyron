@@ -2,11 +2,11 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { profile, siteUrl } from "@/lib/content";
 import { themeScript } from "@/lib/theme-script";
-import SiteHeader from "./components/layout/SiteHeader";
-import SiteFooter from "./components/layout/SiteFooter";
-import RevealRoot from "./components/ui/RevealRoot";
-import BackgroundBoxes from "./components/layout/BackgroundBoxes";
-import SmoothScroll from "./components/layout/SmoothScroll";
+import SiteHeader from "@/components/layout/SiteHeader";
+import SiteFooter from "@/components/layout/SiteFooter";
+import RevealRoot from "@/components/ui/RevealRoot";
+import BackgroundBoxes from "@/components/layout/BackgroundBoxes";
+import SmoothScroll from "@/components/layout/SmoothScroll";
 import "./globals.css";
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });

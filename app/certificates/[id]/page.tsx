@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { certifications } from "@/lib/content";
-import { LabelRule, enterStyle } from "../../components/ui/primitives";
+import { LabelRule, enterStyle } from "@/components/ui/primitives";
 import {
   body,
   Captioned,
@@ -13,7 +13,7 @@ import {
   NumberedSection,
   StackLine,
   textLink,
-} from "../../components/ui/Article";
+} from "@/components/ui/Article";
 
 const findCert = (id: string) => certifications.find((c) => c.id === id);
 

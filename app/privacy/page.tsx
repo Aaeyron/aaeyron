@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { profile } from "@/lib/content";
-import LegalPage, { legalSite, type LegalSection } from "../components/legal/LegalPage";
+import LegalPage, { legalSite, type LegalSection } from "@/components/legal/LegalPage";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",

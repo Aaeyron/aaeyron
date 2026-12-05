@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { techStack } from "@/lib/content";
-import TechChip from "../components/stack/TechChip";
-import { CornerMarks, Highlight, LabelRule, SectionHeader } from "../components/ui/primitives";
+import TechChip from "@/components/stack/TechChip";
+import { CornerMarks, Highlight, LabelRule, SectionHeader } from "@/components/ui/primitives";
 
 export const metadata: Metadata = {
   title: "Stack",

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { aiCareerCopilot as product } from "@/lib/content";
-import { Highlight, SectionHeader } from "../../components/ui/primitives";
-import { body, Captioned, ExternalLink, KeyNumbers, NumberedSection, StackLine, textLink } from "../../components/ui/Article";
+import { Highlight, SectionHeader } from "@/components/ui/primitives";
+import { body, Captioned, ExternalLink, KeyNumbers, NumberedSection, StackLine, textLink } from "@/components/ui/Article";
 
 export const metadata: Metadata = {
   title: "AI Career Copilot",

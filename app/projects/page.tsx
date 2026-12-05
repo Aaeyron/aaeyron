@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { selectedProjects } from "@/lib/content";
-import SelectedProjectCard from "../components/projects/SelectedProjectCard";
-import { Highlight, SectionHeader } from "../components/ui/primitives";
+import SelectedProjectCard from "@/components/projects/SelectedProjectCard";
+import { Highlight, SectionHeader } from "@/components/ui/primitives";
 
 export const metadata: Metadata = {
   title: "Projects",

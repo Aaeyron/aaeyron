@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import ContactForm from "../components/contact/ContactForm";
-import WhatsAppCard from "../components/contact/WhatsAppCard";
-import ContactButtons from "../components/ui/ContactButtons";
-import { Highlight, Label, SectionHeader } from "../components/ui/primitives";
+import ContactForm from "@/components/contact/ContactForm";
+import WhatsAppCard from "@/components/contact/WhatsAppCard";
+import ContactButtons from "@/components/ui/ContactButtons";
+import { Highlight, Label, SectionHeader } from "@/components/ui/primitives";
 
 export const metadata: Metadata = {
   title: "Contact",

@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { certifications, selectedProjects } from "@/lib/content";
-import BackgroundBoxes from "./components/layout/BackgroundBoxes";
-import Hero from "./components/home/Hero";
-import TechStack from "./components/home/TechStack";
-import GitHubContributions from "./components/home/GitHubContributions";
-import ContactBlock from "./components/home/ContactBlock";
-import SelectedProjectCard from "./components/projects/SelectedProjectCard";
-import { CertificateList } from "./components/certificates/CertificateCard";
-import { Highlight, SectionHeader } from "./components/ui/primitives";
+import BackgroundBoxes from "@/components/layout/BackgroundBoxes";
+import Hero from "@/components/home/Hero";
+import TechStack from "@/components/home/TechStack";
+import GitHubContributions from "@/components/home/GitHubContributions";
+import ContactBlock from "@/components/home/ContactBlock";
+import SelectedProjectCard from "@/components/projects/SelectedProjectCard";
+import { CertificateList } from "@/components/certificates/CertificateCard";
+import { Highlight, SectionHeader } from "@/components/ui/primitives";
 
 // Re-render hourly so the internship "incoming" → "currently" switch also reaches the HTML.
 export const revalidate = 3600;

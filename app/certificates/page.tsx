@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { certifications } from "@/lib/content";
-import { CertificateList } from "../components/certificates/CertificateCard";
-import { Highlight, SectionHeader } from "../components/ui/primitives";
+import { CertificateList } from "@/components/certificates/CertificateCard";
+import { Highlight, SectionHeader } from "@/components/ui/primitives";
 
 export const metadata: Metadata = {
   title: "Certificates",

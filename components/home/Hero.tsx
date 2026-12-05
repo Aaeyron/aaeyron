@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { profile, resumeAriaLabel, resumeUrl } from "@/lib/content";
-import heroPhoto from "@/public/images/MeAgain.jpeg";
+import heroPhoto from "@/public/images/profile/hero-photo.jpeg";
 import PhotoFrame from "../ui/PhotoFrame";
 import { enterStyle } from "../ui/primitives";
 

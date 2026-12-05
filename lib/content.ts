@@ -130,7 +130,7 @@ export const selectedProjects: SelectedProject[] = [
     repo: "https://github.com/Aaeyron/TactileLens",
     live: "https://tactile-lens-website.vercel.app/",
     image: {
-      src: "/images/tactilelens-cover.png",
+      src: "/images/projects/tactilelens-cover.png",
       alt: "TactileLens preview: the headline “From printed algebra to Braille, in one photo” next to two phones showing a scan result with recognized text and its Braille",
     },
     hasDetails: true,
@@ -385,7 +385,7 @@ export const certifications: Certificate[] = [
     dateIso: "2026-11-15",
     tag: "Overall champion",
     certificatesPageOnly: true,
-    image: "/images/hackathon-champion.png",
+    image: "/images/certificates/hackathon-champion.png",
     credentialUrl:
       "https://www.facebook.com/dice.dvo/posts/pfbid0HyD3XXWBrFy1wdcjAfbk3CYLxqN5wrh3jsynQyuLZPpTfSoPB7BQTx43LwQ3Vyxjl",
     credentialLabel: "DICE announcement",
@@ -452,7 +452,7 @@ export const certifications: Certificate[] = [
     issuer: "CodeChum Academy",
     date: "May 18, 2025",
     dateIso: "2025-05-18",
-    image: "/images/Certificate1.png",
+    image: "/images/certificates/certificate-1.png",
     credentialUrl: "https://hcdc.codechum.com/certificates/11063",
     alt: "CodeChum Academy certificate",
     description:
@@ -481,7 +481,7 @@ export const certifications: Certificate[] = [
     date: "October 3, 2026",
     dateIso: "2026-10-03",
     finalProject: true,
-    image: "/images/Certificate 2.png",
+    image: "/images/certificates/certificate-2.png",
     credentialUrl: "https://certificates.cs50.io/f6099366-f074-40a8-9d1b-13bc8e4a362d.pdf?size=letter",
     alt: "CS50 certificate awarded to Aaron Seth Nagtalon for completing Introduction to Artificial Intelligence with Python, including twelve projects, in 2026",
     description:
@@ -535,7 +535,7 @@ export const certifications: Certificate[] = [
     date: "October 7, 2026",
     dateIso: "2026-10-07",
     finalProject: true,
-    image: "/images/Certificate3.png",
+    image: "/images/certificates/certificate-3.png",
     credentialUrl: "https://certificates.cs50.io/d68a6b9c-467a-496d-8ea1-4c2be6a093fc.pdf?size=letter",
     alt: "CS50 certificate awarded to Aaron Seth Nagtalon for completing Introduction to Programming with Python, including nine problem sets and one final project, in 2026",
     description:
