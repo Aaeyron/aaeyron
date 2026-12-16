@@ -746,8 +746,8 @@ export const techEvents = [
   { title: "DurianPy", org: "Davao Python User Group" },
 ];
 
+/** Navbar, phone menu and footer links. No "Home": the logo and the "← Home" links cover it. */
 export const navLinks = [
-  { href: "/", label: "Home" },
   { href: "/experience", label: "Experience" },
   { href: "/projects", label: "Projects" },
   { href: "/stack", label: "Stack" },

@@ -7,9 +7,6 @@ import { isActivePath, navLinks, profile } from "@/lib/content";
 import { Label } from "../ui/primitives";
 import { ContactButtonsCompact } from "../ui/ContactButtons";
 
-/** The menu's list: every page except Home (the "← Home" link in the menu's top-left covers it). */
-const menuLinks = navLinks.filter((link) => link.href !== "/");
-
 export default function MobileNav({ pathname }: { pathname: string }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -82,7 +79,7 @@ export default function MobileNav({ pathname }: { pathname: string }) {
 
           <nav aria-label="Mobile" className="mt-6">
             <ul className="stagger flex flex-col">
-              {menuLinks.map((link, i) => {
+              {navLinks.map((link, i) => {
                 const active = isActivePath(pathname, link.href);
                 return (
                   <li key={link.href} className="border-b border-line" style={{ "--i": i } as React.CSSProperties}>
@@ -107,7 +104,7 @@ export default function MobileNav({ pathname }: { pathname: string }) {
             <p className="mb-4">
               <Label index="//">Connect</Label>
             </p>
-            <ContactButtonsCompact startIndex={menuLinks.length} />
+            <ContactButtonsCompact startIndex={navLinks.length} />
             <p className="mt-6 flex items-center gap-2 text-sm text-muted">
               <span aria-hidden className="status-dot" />
               {profile.status}

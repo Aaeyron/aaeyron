@@ -21,8 +21,7 @@ export default function SiteHeader() {
 
         <nav aria-label="Main" className="hidden md:block">
           <ul className="flex items-center gap-0.5 lg:gap-1">
-            {/* "Home" is left out here: the logo is the home link. (The phone menu and footer keep it.) */}
-            {navLinks.filter((link) => link.href !== "/").map((link) => {
+            {navLinks.map((link) => {
               const active = isActivePath(pathname, link.href);
               return (
                 <li key={link.href}>
