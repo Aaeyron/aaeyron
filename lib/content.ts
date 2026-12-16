@@ -21,7 +21,7 @@ export const profile = {
   availability: "Open to opportunities & collaborations. Feel free to reach out.",
 };
 
-/** About text in Aaron's own wording. Not shown anywhere right now (the About page was removed). */
+/** About text in Aaron's own wording, shown on /about (the intro beside the photo). */
 export const aboutMe = {
   heading: "Hi, I’m Aaron.",
   paragraphs: [
@@ -30,6 +30,63 @@ export const aboutMe = {
     "I learn best by building. Every project teaches me something new, and I try to do better on the next one.",
   ],
 };
+
+/**
+ * /about "01 Focus": what I'm focused on. Facts come from the AI Career Copilot case study
+ * (Gemini API, prompt structure, versioned prompts); nothing here is a claim beyond that.
+ */
+export const aboutFocus = [
+  {
+    title: "Generative AI",
+    text: "Building apps on top of large language models. My latest is AI Career Copilot, an LLM resume analyzer that runs on the Gemini API.",
+  },
+  {
+    title: "Prompt engineering",
+    text: "Treating a prompt like a spec: a role, the task, a scoring rubric, an output format and rules. I version my prompts and measure them, and I reverted a v3 that did no better than v2.",
+  },
+  {
+    title: "Prompting",
+    text: "Day to day, I write clear, specific prompts with context and examples, and I check the output instead of trusting it.",
+  },
+];
+
+/**
+ * /about "02 How I work with AI": the tools I use, grouped by the stage of the work, with what
+ * I use each one for (Aaron's roles; Grok, GitHub Copilot and GitHub descriptions added).
+ */
+export type AiTool = { name: string; use: string };
+export const aiWorkflow: { stage: string; tools: AiTool[] }[] = [
+  {
+    stage: "Think",
+    tools: [
+      { name: "ChatGPT", use: "Brainstorming ideas and working out how to implement them." },
+      { name: "Grok", use: "Research on current topics, since it searches the web and X in real time, and step-by-step reasoning." },
+    ],
+  },
+  {
+    stage: "Design",
+    tools: [{ name: "Codex", use: "Designing, and gathering references before I build." }],
+  },
+  {
+    stage: "Build",
+    tools: [
+      { name: "Claude Code", use: "Execution: carrying out the work in the codebase and helping me make the decisions along the way." },
+      { name: "GitHub Copilot", use: "Inline code suggestions and quick help while I type in the editor." },
+      { name: "Antigravity", use: "Extra automated workflows: agents that carry out multi-step tasks across the editor, terminal and browser." },
+    ],
+  },
+  {
+    stage: "Research",
+    tools: [
+      { name: "Gemini", use: "Deep research: long, sourced write-ups on a topic." },
+      { name: "scite.ai", use: "Deep research on papers: how a study has been cited, and whether later work supports or contrasts it." },
+    ],
+  },
+  {
+    stage: "Ship",
+    tools: [{ name: "GitHub", use: "Where my code lives: version history, branches and pull requests, and the projects I share." }],
+  },
+];
 
 /** "Profile" box: two capability areas side by side. Not shown anywhere right now (the About page was removed). */
 export const profileCapabilities = [

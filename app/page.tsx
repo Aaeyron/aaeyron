@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { certifications, selectedProjects } from "@/lib/content";
+import { aiWorkflow, certifications, selectedProjects } from "@/lib/content";
 import BackgroundBoxes from "@/components/layout/BackgroundBoxes";
 import Hero from "@/components/home/Hero";
 import TechStack from "@/components/home/TechStack";
@@ -9,7 +9,7 @@ import GitHubContributions from "@/components/home/GitHubContributions";
 import ContactBlock from "@/components/home/ContactBlock";
 import SelectedProjectCard from "@/components/projects/SelectedProjectCard";
 import { CertificateList } from "@/components/certificates/CertificateCard";
-import { Highlight, SectionHeader } from "@/components/ui/primitives";
+import { Highlight, SectionHeader, Tag } from "@/components/ui/primitives";
 
 // Re-render hourly so the internship "incoming" → "currently" switch also reaches the HTML.
 export const revalidate = 3600;
@@ -77,6 +77,29 @@ export default function Home() {
       </section>
 
       <GitHubContributions />
+
+      {/* 05 About: a short teaser that links to /about (the page isn't in the navbar or footer). */}
+      <section id="about" aria-labelledby="about-title" className="section border-t border-line">
+        <div className="container-x">
+          <SectionHeader
+            id="about-title"
+            index="05"
+            label="About"
+            title={<>More about <Highlight>me</Highlight>.</>}
+            action={<MoreLink href="/about">Read more about me</MoreLink>}
+          >
+            <p>Who I am, what I focus on (generative AI and prompt engineering), and the AI tools I work with.</p>
+          </SectionHeader>
+          <ul className="flex flex-wrap gap-2" aria-label="AI tools I work with" data-reveal>
+            {aiWorkflow.flatMap((g) => g.tools).map((tool) => (
+              <li key={tool.name}>
+                <Tag>{tool.name}</Tag>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <ContactBlock />
     </>
   );
