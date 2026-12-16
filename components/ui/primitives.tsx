@@ -173,17 +173,18 @@ type SectionHeaderProps = {
 
 /**
  * Index + label box, heading, optional intro text and action link.
- * Page headers (as="h1") play the page-load entrance: label → heading → text → action.
+ * Page headers (as="h1") skip the label box and start at the heading, with the page-load
+ * entrance: heading → text → action. `label` still names the page in the code.
  * Section headers (h2) scroll-reveal: label + heading first, then the action.
  */
 export function SectionHeader({ index, label, title, children, action, id, as: H = "h2", rule = false }: SectionHeaderProps) {
   const isPage = H === "h1";
-  const enter = (i: number) => (isPage ? { className: "enter", style: enterStyle(i) } : {});
 
   return (
     <div className="mb-[var(--section-header-gap)] flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
       <div className="measure" {...(isPage ? {} : { "data-reveal": true })}>
-        <div {...enter(0)}>
+        {/* Page headers (h1) go straight to the heading: no label box above it. */}
+        {!isPage && <div>
           {rule ? (
             <LabelRule index={index} className="mb-5">
               {label}
@@ -193,7 +194,7 @@ export function SectionHeader({ index, label, title, children, action, id, as: H
               {label}
             </Label>
           )}
-        </div>
+        </div>}
         <H id={id} className={`${isPage ? "display enter" : "h2"}`} style={isPage ? enterStyle(1) : undefined}>
           {title}
         </H>
