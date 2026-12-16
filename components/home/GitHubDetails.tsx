@@ -1,7 +1,7 @@
 import { Suspense } from "react";
-import { ArrowUpRight, GitCommitHorizontal } from "lucide-react";
+import { ArrowUpRight, GitCommitHorizontal, Lock } from "lucide-react";
 import { githubUser } from "@/lib/content";
-import { getRecentCommits, getTopLanguages } from "@/lib/github-activity";
+import { getRecentCommits, getTopLanguages, type RecentCommit } from "@/lib/github-activity";
 import { CornerMarks } from "../ui/primitives";
 
 const commitDate = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "Asia/Manila" });
@@ -11,29 +11,58 @@ function Status({ children }: { children: React.ReactNode }) {
   return <p role="status" className="mt-6 text-sm leading-relaxed text-muted">{children}</p>;
 }
 
+/** Message, repository · short SHA, and date: shared by public (linked) and private rows. */
+function CommitText({ commit }: { commit: RecentCommit }) {
+  return (
+    <div className="min-w-0 flex-1">
+      <p className="line-clamp-2 break-words text-base font-medium leading-relaxed" title={commit.message}>{commit.message}</p>
+      <p className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 break-all font-mono text-[0.7rem] text-muted">
+        {commit.repository ?? (
+          <span className="chip py-0 text-[0.65rem] text-ink">
+            <Lock size={10} aria-hidden />
+            Private
+          </span>
+        )}
+        <span aria-hidden>·</span> {commit.sha.slice(0, 7)}
+      </p>
+      <time dateTime={commit.date} className="mt-1 block font-mono text-[0.7rem] text-muted">
+        {commitDate.format(new Date(commit.date))} · {commitTime.format(new Date(commit.date))} PHT
+      </time>
+    </div>
+  );
+}
+
+/**
+ * Recent commits. Public rows link to the commit on GitHub (the row reacts on hover). Private
+ * rows keep the same layout but aren't links (the page would 404 for visitors): a "Private" chip
+ * instead of the repository name, a lock where the arrow would be, and no hover effect.
+ */
 async function RecentCommits() {
   const commits = await getRecentCommits();
   if (!commits) return <Status>Recent commits are unavailable right now. Visit my GitHub profile for the latest activity.</Status>;
-  if (!commits.length) return <Status>No public commits to show yet.</Status>;
+  if (!commits.length) return <Status>No commits to show yet.</Status>;
   return (
     <ol className="mt-6">
       {commits.map(commit => (
-        <li key={`${commit.repository}-${commit.sha}`} className="border-t border-line first:border-t-0">
-          <a href={commit.url} target="_blank" rel="noopener noreferrer"
-            className="group/commit relative flex min-h-11 gap-3 py-5 sm:gap-4">
-            {/* Hover cue: a thin ink line draws down the row's left edge. */}
-            <span aria-hidden className="absolute -left-3 bottom-5 top-5 w-px origin-top scale-y-0 bg-ink transition-transform duration-300 group-hover/commit:scale-y-100 sm:-left-4" />
-            <GitCommitHorizontal size={18} aria-hidden className="mt-1 shrink-0 text-muted transition-colors duration-200 group-hover/commit:text-ink" />
-            <div className="min-w-0 flex-1">
-              <p className="line-clamp-2 break-words text-base font-medium leading-relaxed" title={commit.message}>{commit.message}</p>
-              <p className="mt-2 break-all font-mono text-[0.7rem] text-muted">{commit.repository} <span aria-hidden>·</span> {commit.sha.slice(0, 7)}</p>
-              <time dateTime={commit.date} className="mt-1 block font-mono text-[0.7rem] text-muted">
-                {commitDate.format(new Date(commit.date))} · {commitTime.format(new Date(commit.date))} PHT
-              </time>
+        <li key={commit.sha} className="border-t border-line first:border-t-0">
+          {commit.url ? (
+            <a href={commit.url} target="_blank" rel="noopener noreferrer"
+              className="group/commit relative flex min-h-11 gap-3 py-5 sm:gap-4">
+              {/* Hover cue: a thin ink line draws down the row's left edge. */}
+              <span aria-hidden className="absolute -left-3 bottom-5 top-5 w-px origin-top scale-y-0 bg-ink transition-transform duration-300 group-hover/commit:scale-y-100 sm:-left-4" />
+              <GitCommitHorizontal size={18} aria-hidden className="mt-1 shrink-0 text-muted transition-colors duration-200 group-hover/commit:text-ink" />
+              <CommitText commit={commit} />
               <span className="sr-only">View commit on GitHub (opens in a new tab)</span>
+              <ArrowUpRight size={16} aria-hidden className="mt-1 shrink-0 text-muted transition-transform duration-200 group-hover/commit:-translate-y-0.5 group-hover/commit:translate-x-0.5 group-hover/commit:text-ink" />
+            </a>
+          ) : (
+            <div className="flex min-h-11 gap-3 py-5 sm:gap-4">
+              <GitCommitHorizontal size={18} aria-hidden className="mt-1 shrink-0 text-muted" />
+              <CommitText commit={commit} />
+              {/* Same slot as the public rows' arrow, so every row lines up. */}
+              <Lock size={16} aria-hidden className="mt-1 shrink-0 text-muted" />
             </div>
-            <ArrowUpRight size={16} aria-hidden className="mt-1 shrink-0 text-muted transition-transform duration-200 group-hover/commit:-translate-y-0.5 group-hover/commit:translate-x-0.5 group-hover/commit:text-ink" />
-          </a>
+          )}
         </li>
       ))}
     </ol>
@@ -115,7 +144,7 @@ export default function GitHubDetails() {
           <div className="mt-6 grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             <div className="min-w-0 lg:pr-8">
               <h3 className="text-xl font-semibold tracking-[-0.02em] sm:text-2xl">Recent commits</h3>
-              <p className="mt-2 text-sm text-muted">My latest public commits, with links to the changes on GitHub.</p>
+              <p className="mt-2 text-sm text-muted">My latest commits. Public ones link to the change on GitHub; private work is labelled.</p>
               <Suspense fallback={<Status>Loading recent commits…</Status>}><RecentCommits /></Suspense>
             </div>
 

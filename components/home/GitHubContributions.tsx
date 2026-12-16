@@ -10,12 +10,13 @@ const step = cell + gap;
 const left = 36;
 const top = 28;
 const dayMs = 86_400_000;
+/** Contribution levels 0–4: empty days neutral, then four steps of the blue accent (also the legend). */
 const colors = [
   "var(--surface)",
-  "color-mix(in srgb, var(--ink) 25%, var(--bg))",
-  "color-mix(in srgb, var(--ink) 50%, var(--bg))",
-  "color-mix(in srgb, var(--ink) 75%, var(--bg))",
-  "var(--ink)",
+  "color-mix(in srgb, var(--accent) 25%, var(--bg))",
+  "color-mix(in srgb, var(--accent) 50%, var(--bg))",
+  "color-mix(in srgb, var(--accent) 75%, var(--bg))",
+  "var(--accent)",
 ];
 const dateFormat = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 const monthFormat = new Intl.DateTimeFormat("en", { month: "short", timeZone: "UTC" });

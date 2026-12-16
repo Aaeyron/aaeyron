@@ -2,16 +2,37 @@ import { githubUsername } from "./github-contributions";
 
 type Repository = { full_name: string; fork: boolean; owner: { login: string } };
 type LanguageBytes = Record<string, number>;
-export type RecentCommit = { sha: string; repository: string; message: string; date: string; url: string };
+/** A commit for the home panel. Private ones carry no repository name or link (see getRecentCommits). */
+export type RecentCommit = {
+  sha: string;
+  message: string;
+  date: string;
+  isPrivate: boolean;
+  /** Public commits only. */
+  repository: string | null;
+  /** Public commits only (a private commit's page would 404 for visitors). */
+  url: string | null;
+};
 export type LanguageShare = { name: string; percent: number };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-async function githubFetch(path: string, revalidate: number): Promise<unknown> {
+/**
+ * Optional server-only token (never NEXT_PUBLIC_, so it never reaches the browser). With it the
+ * commit list also covers private repositories; without it, public commits only.
+ * See .env.local.example for the permissions it needs.
+ */
+const githubToken = () => process.env.GITHUB_TOKEN?.trim() || null;
+
+async function githubFetch(path: string, revalidate: number, token: string | null = null): Promise<unknown> {
   const response = await fetch(`https://api.github.com${path}`, {
-    headers: { Accept: "application/vnd.github+json", "User-Agent": "Aaeyron-Portfolio" },
+    headers: {
+      Accept: "application/vnd.github+json",
+      "User-Agent": "Aaeyron-Portfolio",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
     next: { revalidate },
     signal: AbortSignal.timeout(8000),
   });
@@ -23,28 +44,81 @@ async function githubFetch(path: string, revalidate: number): Promise<unknown> {
 export const RECENT_COMMITS = 4;
 export const TOP_LANGUAGES = 4;
 
-/** Search authored public commits; push events do not reliably include commit details. */
+const isSha = (value: unknown): value is string => typeof value === "string" && /^[a-f0-9]{40}$/i.test(value);
+const isRepoName = (value: unknown): value is string => typeof value === "string" && /^[\w.-]+\/[\w.-]+$/.test(value);
+const firstLine = (message: string) => message.split(/\r?\n/)[0].trim() || "Untitled commit";
+const newestFirst = (a: RecentCommit, b: RecentCommit) => Date.parse(b.date) - Date.parse(a.date);
+
+/** How many recently pushed repositories to look through for the latest commits (token mode). */
+const RECENT_REPOS = 8;
+
+/**
+ * Latest commits across public and private repositories, using the token: the most recently
+ * pushed repositories I can access, then my commits in each, merged newest first. Private
+ * commits keep their message and date but drop the repository name and link.
+ */
+async function getCommitsWithToken(token: string): Promise<RecentCommit[] | null> {
+  const repos = await githubFetch(
+    `/user/repos?visibility=all&affiliation=owner,collaborator,organization_member&sort=pushed&per_page=${RECENT_REPOS}`,
+    3600,
+    token,
+  );
+  if (!Array.isArray(repos)) return null;
+  const valid = repos.filter((repo): repo is { full_name: string; private: boolean } =>
+    isRecord(repo) && isRepoName(repo.full_name) && typeof repo.private === "boolean");
+  const author = encodeURIComponent(githubUsername);
+  const lists = await Promise.all(valid.map(async (repo) => {
+    // An empty repository answers 409; skip it rather than failing the whole list.
+    const items = await githubFetch(`/repos/${repo.full_name}/commits?author=${author}&per_page=${RECENT_COMMITS}`, 3600, token).catch(() => []);
+    if (!Array.isArray(items)) return [];
+    const commits: RecentCommit[] = [];
+    for (const item of items) {
+      if (!isRecord(item) || !isSha(item.sha) || !isRecord(item.commit) || typeof item.commit.message !== "string" ||
+        !isRecord(item.commit.committer) || typeof item.commit.committer.date !== "string" ||
+        !Number.isFinite(Date.parse(item.commit.committer.date))) continue;
+      commits.push({
+        sha: item.sha,
+        message: firstLine(item.commit.message),
+        date: new Date(item.commit.committer.date).toISOString(),
+        isPrivate: repo.private,
+        repository: repo.private ? null : repo.full_name,
+        url: repo.private ? null : `https://github.com/${repo.full_name}/commit/${item.sha}`,
+      });
+    }
+    return commits;
+  }));
+  const seen = new Set<string>();
+  return lists.flat().sort(newestFirst).filter((c) => !seen.has(c.sha) && !!seen.add(c.sha)).slice(0, RECENT_COMMITS);
+}
+
+/**
+ * Recent commits for the home panel. With GITHUB_TOKEN: public and private repositories
+ * (private ones labelled, without name or link). Without it: authored public commits from
+ * search (push events do not reliably include commit details).
+ */
 export async function getRecentCommits(): Promise<RecentCommit[] | null> {
   try {
+    const token = githubToken();
+    if (token) return await getCommitsWithToken(token);
     const query = encodeURIComponent(`author:${githubUsername}`);
     const data = await githubFetch(`/search/commits?q=${query}&sort=committer-date&order=desc&per_page=${RECENT_COMMITS}`, 3600);
     if (!isRecord(data) || data.incomplete_results !== false || !Array.isArray(data.items)) return null;
     const commits: RecentCommit[] = [];
     for (const item of data.items) {
-      if (!isRecord(item) || typeof item.sha !== "string" || !/^[a-f0-9]{40}$/i.test(item.sha) ||
-        !isRecord(item.repository) || typeof item.repository.full_name !== "string" ||
-        !/^[\w.-]+\/[\w.-]+$/.test(item.repository.full_name) || !isRecord(item.commit) ||
+      if (!isRecord(item) || !isSha(item.sha) ||
+        !isRecord(item.repository) || !isRepoName(item.repository.full_name) || !isRecord(item.commit) ||
         typeof item.commit.message !== "string" || !isRecord(item.commit.committer) ||
         typeof item.commit.committer.date !== "string" || !Number.isFinite(Date.parse(item.commit.committer.date))) return null;
       commits.push({
         sha: item.sha,
-        repository: item.repository.full_name,
-        message: item.commit.message.split(/\r?\n/)[0].trim() || "Untitled commit",
+        message: firstLine(item.commit.message),
         date: new Date(item.commit.committer.date).toISOString(),
+        isPrivate: false,
+        repository: item.repository.full_name,
         url: `https://github.com/${item.repository.full_name}/commit/${item.sha}`,
       });
     }
-    return commits.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+    return commits.sort(newestFirst);
   } catch {
     return null;
   }

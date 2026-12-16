@@ -18,7 +18,8 @@
                                        fields), a touch lighter than the page.
      --ink --muted --line --surface    warm greys (both modes)
      --accent family                   electric blue, ONLY for the one
-         highlighted word in a page or section title and the logo dot.
+         highlighted word in a page or section title, the logo dot and the
+         GitHub contribution graph squares.
          Everything else (numbers, tags, badges, ticks, lines, focus,
          selection) is ink or muted.
    Contrast (AA) on the page / cards: light #F5F4F0 / #FBFBF9: --ink 16.3 / 17.3:1,
