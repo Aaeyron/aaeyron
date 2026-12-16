@@ -29,11 +29,7 @@ export default function About() {
     <div className="container-x section pt-[var(--section-header-gap)]">
       <HomeLink />
 
-      <SectionHeader as="h1" rule label="About" title={<>More about <Highlight>me</Highlight>.</>}>
-        <p>
-          {profile.role} in {profile.location}.
-        </p>
-      </SectionHeader>
+      <SectionHeader as="h1" rule label="About" title={<>More about <Highlight>me</Highlight>.</>} />
 
       {/* Intro: the photo on the left (sticky from 1024px), my own words and what I can do on the right. */}
       <section aria-labelledby="intro-title" className="grid-12 gap-y-10" data-reveal>
