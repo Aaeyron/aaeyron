@@ -6,7 +6,7 @@ import aboutPhoto from "@/public/images/profile/about.jpg";
 import HomeLink from "@/components/ui/HomeLink";
 import PhotoFrame from "@/components/ui/PhotoFrame";
 import { Highlight, LabelRule, SectionHeader } from "@/components/ui/primitives";
-import { body, caption, ExternalLink, textLink } from "@/components/ui/Article";
+import { body, caption, textLink } from "@/components/ui/Article";
 
 export const metadata: Metadata = {
   title: "About",
@@ -139,13 +139,19 @@ export default function About() {
             <span className="h-px flex-1 bg-line" />
           </div>
           <h3 className={`${caption} mt-4`}>My own workflow</h3>
-          <p className="mt-4 text-lg font-semibold text-ink">{aaronIntelligence.name}</p>
+          {/* The name is the link to the repo: blue and underlined on hover or keyboard focus. */}
+          <p className="mt-4 text-lg font-semibold">
+            <a
+              href={aaronIntelligence.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-ink underline-offset-4 transition-colors duration-200 hover:text-accent-text hover:underline focus-visible:text-accent-text focus-visible:underline"
+            >
+              {aaronIntelligence.name}
+              <span className="sr-only"> on GitHub (opens in a new tab)</span>
+            </a>
+          </p>
           <p className={`${body} mt-2 text-muted`}>{aaronIntelligence.text}</p>
-          <div className="mt-3">
-            <ExternalLink href={aaronIntelligence.href} context={aaronIntelligence.name}>
-              View on GitHub
-            </ExternalLink>
-          </div>
         </div>
       </section>
 
