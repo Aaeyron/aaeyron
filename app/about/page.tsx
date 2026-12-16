@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, MessageSquareText, ScrollText, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { aboutCapabilities, aboutFocus, aboutMe, aiWorkflow, profile } from "@/lib/content";
 import aboutPhoto from "@/public/images/profile/about.jpg";
 import HomeLink from "@/components/ui/HomeLink";
 import PhotoFrame from "@/components/ui/PhotoFrame";
-import { CornerMarks, Highlight, LabelRule, SectionHeader } from "@/components/ui/primitives";
+import { Highlight, LabelRule, SectionHeader } from "@/components/ui/primitives";
 import { body, caption, textLink } from "@/components/ui/Article";
 
 export const metadata: Metadata = {
@@ -14,17 +14,15 @@ export const metadata: Metadata = {
   description: `More about ${profile.name}: a focus on generative AI and prompt engineering, and the AI tools behind the work.`,
 };
 
-/** Focus icons, in the order of aboutFocus: Generative AI, Prompt engineering, Prompting. */
-const focusIcons = [Sparkles, ScrollText, MessageSquareText];
 
 
 
 /**
  * /about: more about me, mostly text. Linked from the home page's "05 About" section only (not in
  * the navbar or footer). Open layout like the detail pages (no cards; the photo is the one framed
- * element), with line details: line labels (number + rule), three centred columns between tick-ended rules in Focus, and
- * a vertical rail with ticks for the AI workflow. Laid out a little freely: the photo sits on the left
- * and stays in view beside the intro, and Focus balances left and right across the full width.
+ * element), with line details: line labels (number + rule), the same vertical rail (marker, connector line, bracket) for
+ * Focus and the AI workflow. Laid out a little freely: the photo sits on the left
+ * and stays in view beside the intro, and the rails keep each item beside its label.
  */
 export default function About() {
   return (
@@ -76,61 +74,30 @@ export default function About() {
         </div>
       </section>
 
-      {/* 01 Focus: balanced across the full width. The header splits left (label and heading) and
-          right (a short line, right-aligned from 768px). Below, a tick-ended band holds three centred
-          columns split by hairlines, each led by an icon in a small framed square (no numbers). */}
+      {/* 01 Focus: the same layout as "How I work with AI" below: a vertical rail with a square marker
+          per area, the area's name running into a connector line, and its text in a bracket (left hairline). */}
       <section aria-labelledby="focus-title" className="mt-[var(--section-pad)]">
-        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4" data-reveal>
-          <div>
-            <LabelRule as="h2" id="focus-title" index="01" className="max-w-xs">
-              Focus
-            </LabelRule>
-            <p className="mt-6 text-2xl font-semibold leading-[1.2] tracking-[-0.02em] text-ink sm:text-3xl">
-              Where my attention <Highlight>goes</Highlight>.
-            </p>
-          </div>
-          <p className={`${body} max-w-xs text-muted md:text-right`}>
+        <div data-reveal>
+          <LabelRule as="h2" id="focus-title" index="01" className="mb-4 max-w-md">
+            Focus
+          </LabelRule>
+          <p className={`${body} mb-10 text-muted`}>
             What I spend most of my time learning and building with right now.
           </p>
         </div>
-
-        <div className="mt-10" data-reveal>
-          {/* Top rule with tick ends, plus a tick above each column split (from 768px). */}
-          <div aria-hidden className="relative flex items-center">
-            <span className="h-2 w-px bg-line-strong" />
-            <span className="h-px flex-1 bg-line" />
-            <span className="h-2 w-px bg-line-strong" />
-            <span className="absolute left-1/3 top-1/2 hidden h-2 w-px -translate-y-1/2 bg-line-strong md:block" />
-            <span className="absolute left-2/3 top-1/2 hidden h-2 w-px -translate-y-1/2 bg-line-strong md:block" />
-          </div>
-          <ul className="grid md:grid-cols-3">
-            {aboutFocus.map((f, i) => {
-              const Icon = focusIcons[i] ?? Sparkles;
-              return (
-                <li
-                  key={f.title}
-                  className={`flex flex-col items-center px-2 py-10 text-center md:px-8 ${
-                    i > 0 ? "border-t border-line md:border-l md:border-t-0" : ""
-                  }`}
-                >
-                  <span className="relative grid size-12 place-items-center border border-line bg-bg">
-                    <CornerMarks inset="-4px" />
-                    <Icon size={20} strokeWidth={1.6} aria-hidden className="text-ink" />
-                  </span>
-                  <h3 className="mt-5 text-xl font-semibold tracking-[-0.02em] text-ink">{f.title}</h3>
-                  <span aria-hidden className="mt-3 h-px w-8 bg-line-strong" />
-                  <p className="mt-3 max-w-[34ch] text-[0.9375rem] leading-[1.7] text-muted">{f.text}</p>
-                </li>
-              );
-            })}
-          </ul>
-          {/* Bottom rule, mirrored. */}
-          <div aria-hidden className="flex items-center">
-            <span className="h-2 w-px bg-line-strong" />
-            <span className="h-px flex-1 bg-line" />
-            <span className="h-2 w-px bg-line-strong" />
-          </div>
-        </div>
+        <ol className="relative max-w-4xl">
+          <span aria-hidden className="absolute bottom-2 left-[5px] top-2 w-px bg-line-strong" />
+          {aboutFocus.map((f) => (
+            <li key={f.title} className="relative grid gap-y-3 pb-10 pl-8 last:pb-0 md:grid-cols-[11.5rem_minmax(0,1fr)]" data-reveal>
+              <span aria-hidden className="absolute left-0 top-1.5 size-[11px] border border-ink bg-page" />
+              <h3 className={`${caption} flex items-center gap-3 pt-0.5 text-ink md:h-[1.1rem]`}>
+                {f.title}
+                <span aria-hidden className="hidden h-px flex-1 bg-line-strong md:block" />
+              </h3>
+              <p className="border-l border-line pl-5 text-[0.9375rem] leading-[1.65] text-muted">{f.text}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       {/* 02 How I work with AI: stages down a vertical rail. Each stage label runs into a short
@@ -149,7 +116,7 @@ export default function About() {
           {/* The rail: one hairline down the stage column. */}
           <span aria-hidden className="absolute bottom-2 left-[5px] top-2 w-px bg-line-strong" />
           {aiWorkflow.map((group) => (
-            <li key={group.stage} className="relative grid gap-y-3 pb-10 pl-8 last:pb-0 md:grid-cols-[7.5rem_minmax(0,1fr)]" data-reveal>
+            <li key={group.stage} className="relative grid gap-y-3 pb-10 pl-8 last:pb-0 md:grid-cols-[11.5rem_minmax(0,1fr)]" data-reveal>
               {/* Stage marker: a small square on the rail. */}
               <span aria-hidden className="absolute left-0 top-1.5 size-[11px] border border-ink bg-page" />
               {/* Stage label, then a connector line to the bracket (from 768px). */}
