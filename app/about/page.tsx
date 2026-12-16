@@ -139,13 +139,13 @@ export default function About() {
             <span className="h-px flex-1 bg-line" />
           </div>
           <h3 className={`${caption} mt-4`}>My own workflow</h3>
-          {/* The name is the link to the repo: blue and underlined on hover or keyboard focus. */}
+          {/* The name is the link to the repo: always underlined, blue on hover or keyboard focus. */}
           <p className="mt-4 text-lg font-semibold">
             <a
               href={aaronIntelligence.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-ink underline-offset-4 transition-colors duration-200 hover:text-accent-text hover:underline focus-visible:text-accent-text focus-visible:underline"
+              className="text-ink underline underline-offset-4 transition-colors duration-200 hover:text-accent-text focus-visible:text-accent-text"
             >
               {aaronIntelligence.name}
               <span className="sr-only"> on GitHub (opens in a new tab)</span>
