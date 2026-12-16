@@ -86,7 +86,7 @@ export default function Home() {
             title={<>More about <Highlight>me</Highlight>.</>}
             action={<MoreLink href="/about">Read more about me</MoreLink>}
           >
-            <p>Who I am, what I focus on (generative AI and prompt engineering), and the AI tools I work with.</p>
+            <p>Who I am, what I focus on, and the AI tools I work with.</p>
           </SectionHeader>
           <ul className="flex flex-wrap gap-2" aria-label="AI tools I work with" data-reveal>
             {aiWorkflow.flatMap((g) => g.tools).map((tool) => (

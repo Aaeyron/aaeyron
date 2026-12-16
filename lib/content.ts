@@ -190,7 +190,7 @@ export const selectedProjects: SelectedProject[] = [
     category: "AI-assisted Android app / Accessibility",
     description:
       "An Android app that helps Braille teachers turn printed lessons into Braille. It reads English text with Unified English Braille (UEB) and general-algebra math with the Nemeth Code, online with a large vision-language model or fully offline with fine-tuned models on the phone.",
-    badges: ["Capstone", "Completed"],
+    badges: ["Completed"],
     repo: "https://github.com/Aaeyron/TactileLens",
     live: "https://tactile-lens-website.vercel.app/",
     image: {

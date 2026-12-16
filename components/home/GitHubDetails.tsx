@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { ArrowUpRight, GitCommitHorizontal, Lock } from "lucide-react";
-import { githubUser } from "@/lib/content";
 import { getRecentCommits, getTopLanguages, includesPrivateRepos, type RecentCommit } from "@/lib/github-activity";
 import { CornerMarks } from "../ui/primitives";
 
@@ -113,12 +112,12 @@ function TickRule({ className = "" }: { className?: string }) {
 }
 
 /**
- * One GitHub activity panel (the panel itself is static; only the commit rows and the profile
- * link inside react on hover). Frame: 1px border, corner marks,
+ * One GitHub activity panel (the panel itself is static; only the commit rows
+ * react on hover). Frame: 1px border, corner marks,
  * a faint diagonal texture fading in from the top-right, and an ink tick on the left
- * border. Inside: a full-width "GitHub activity" caption with a tick-ended rule; Recent
+ * border. Inside (no caption: the section header names it): Recent
  * commits (left, ~60%) and Top languages (right, ~40%) split by a vertical hairline; and a
- * footer row (source note + profile link) closing the panel.
+ * footer row (source note) closing the panel.
  * Black and white throughout.
  */
 export default function GitHubDetails() {
@@ -132,15 +131,10 @@ export default function GitHubDetails() {
         />
 
         <div className="relative">
-          {/* Header caption. */}
-          <div className="flex items-center gap-4">
-            <span className="text-[0.9375rem] font-semibold tracking-[-0.01em] text-ink">GitHub activity</span>
-            <TickRule />
-          </div>
 
           {/* Two columns from 1024px (about 60/40), split by a vertical hairline; stacked
               below that with a horizontal hairline. */}
-          <div className="mt-6 grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          <div className="grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             <div className="min-w-0 lg:pr-8">
               <h3 className="text-xl font-semibold tracking-[-0.02em] sm:text-2xl">Recent commits</h3>
               <p className="mt-2 text-sm text-muted">
@@ -159,7 +153,7 @@ export default function GitHubDetails() {
             </div>
           </div>
 
-          {/* Footer: closes the panel with a tick-ended rule, the data note and a profile link. */}
+          {/* Footer: closes the panel with a tick-ended rule and the data note (the section header already links to GitHub). */}
           <div className="mt-8">
             <div className="flex">
               <TickRule />
@@ -170,16 +164,6 @@ export default function GitHubDetails() {
                 {/* Only with the token that reads private repositories (see includesPrivateRepos). */}
                 {includesPrivateRepos() && <> · Includes private repositories</>} · refreshed every six hours
               </span>
-              <a
-                href={`https://github.com/${githubUser}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group/gh inline-flex min-h-11 items-center gap-1 text-ink sm:min-h-0"
-              >
-                github.com/{githubUser}
-                <span className="sr-only"> (opens in a new tab)</span>
-                <ArrowUpRight size={12} aria-hidden className="transition-transform duration-200 group-hover/gh:-translate-y-0.5 group-hover/gh:translate-x-0.5" />
-              </a>
             </div>
           </div>
         </div>

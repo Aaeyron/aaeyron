@@ -61,7 +61,7 @@ export default function Hero() {
           />
           <p className="enter measure mt-6 text-lg text-muted" style={enterStyle(2)}>
             Aspiring Software &amp; AI/ML Engineer based in Davao City, Philippines, building web, mobile, and AI-powered
-            projects. Open to opportunities and collaborations.
+            projects.
           </p>
 
           {/* Focus line under the bio: one size down and muted, so the bio stays the main paragraph. */}
