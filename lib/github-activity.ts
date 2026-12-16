@@ -26,6 +26,9 @@ function isRecord(value: unknown): value is Record<string, unknown> {
  */
 const githubToken = () => process.env.GITHUB_TOKEN?.trim() || null;
 
+/** Whether the commit list covers private repositories (a token is set), for the panel's intro. */
+export const includesPrivateRepos = () => githubToken() !== null;
+
 async function githubFetch(path: string, revalidate: number, token: string | null = null): Promise<unknown> {
   const response = await fetch(`https://api.github.com${path}`, {
     headers: {

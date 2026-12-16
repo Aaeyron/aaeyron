@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { ArrowUpRight, GitCommitHorizontal, Lock } from "lucide-react";
 import { githubUser } from "@/lib/content";
-import { getRecentCommits, getTopLanguages, type RecentCommit } from "@/lib/github-activity";
+import { getRecentCommits, getTopLanguages, includesPrivateRepos, type RecentCommit } from "@/lib/github-activity";
 import { CornerMarks } from "../ui/primitives";
 
 const commitDate = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "Asia/Manila" });
@@ -144,7 +144,12 @@ export default function GitHubDetails() {
           <div className="mt-6 grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             <div className="min-w-0 lg:pr-8">
               <h3 className="text-xl font-semibold tracking-[-0.02em] sm:text-2xl">Recent commits</h3>
-              <p className="mt-2 text-sm text-muted">My latest commits. Public ones link to the change on GitHub; private work is labelled.</p>
+              <p className="mt-2 text-sm text-muted">
+                {/* Only claim private repositories when the token that reads them is set. */}
+                {includesPrivateRepos()
+                  ? "My latest commits across public and private repositories. Private ones are labelled and aren't linked."
+                  : "My latest public commits, with links to the changes on GitHub."}
+              </p>
               <Suspense fallback={<Status>Loading recent commits…</Status>}><RecentCommits /></Suspense>
             </div>
 
@@ -161,7 +166,11 @@ export default function GitHubDetails() {
               <TickRule />
             </div>
             <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 font-mono text-[0.65rem] uppercase tracking-[0.08em] text-muted">
-              <span>Data from GitHub · refreshed every six hours</span>
+              <span>
+                Data from GitHub
+                {/* Only with the token that reads private repositories (see includesPrivateRepos). */}
+                {includesPrivateRepos() && <> · Includes private repositories</>} · refreshed every six hours
+              </span>
               <a
                 href={`https://github.com/${githubUser}`}
                 target="_blank"
