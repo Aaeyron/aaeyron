@@ -137,7 +137,9 @@ export default function About() {
         </div>
       </section>
 
-      {/* 02 How I work with AI: stages down a vertical rail, a tick per tool, name then its use. */}
+      {/* 02 How I work with AI: stages down a vertical rail. Each stage label runs into a short
+          connector line that meets a bracket (left hairline) holding that stage's tools, so the tools sit
+          right next to their stage. Kept to a readable width on large screens. */}
       <section aria-labelledby="workflow-title" className="mt-[var(--section-pad)]">
         <div data-reveal>
           <LabelRule as="h2" id="workflow-title" index="02" className="mb-4 max-w-md">
@@ -147,15 +149,19 @@ export default function About() {
             The tools I use for each part of the work, from the first idea to shipping it.
           </p>
         </div>
-        <ol className="relative">
+        <ol className="relative max-w-4xl">
           {/* The rail: one hairline down the stage column. */}
           <span aria-hidden className="absolute bottom-2 left-[5px] top-2 w-px bg-line-strong" />
           {aiWorkflow.map((group, gi) => (
-            <li key={group.stage} className="relative grid gap-y-3 pb-10 pl-8 last:pb-0 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-x-10" data-reveal>
+            <li key={group.stage} className="relative grid gap-y-3 pb-10 pl-8 last:pb-0 md:grid-cols-[7.5rem_minmax(0,1fr)]" data-reveal>
               {/* Stage marker: a small square on the rail. */}
               <span aria-hidden className="absolute left-0 top-1.5 size-[11px] border border-ink bg-page" />
-              <h3 className={`${caption} pt-0.5 text-ink`}>{group.stage}</h3>
-              <ul className="space-y-4">
+              {/* Stage label, then a connector line to the bracket (from 768px). */}
+              <h3 className={`${caption} flex items-center gap-3 pt-0.5 text-ink md:h-[1.1rem]`}>
+                {group.stage}
+                <span aria-hidden className="hidden h-px flex-1 bg-line-strong md:block" />
+              </h3>
+              <ul className="space-y-4 border-l border-line pl-5">
                 {group.tools.map((tool, ti) => (
                   <li key={tool.name} className="grid gap-x-4 gap-y-1 sm:grid-cols-[9.5rem_minmax(0,1fr)]">
                     <p className="flex items-baseline gap-3">
