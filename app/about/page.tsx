@@ -40,7 +40,7 @@ export default function About() {
               alt={`Photo of ${profile.name}`}
               sizes="(min-width: 1024px) 30vw, 320px"
               position="object-center"
-              label={profile.locationShort}
+              label="Aaeyron"
               fig="Fig. 02"
             />
           </div>
