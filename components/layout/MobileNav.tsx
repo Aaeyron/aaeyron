@@ -4,7 +4,7 @@ import { useRef } from "react";
 import Link from "next/link";
 import { ArrowLeft, Menu, X } from "lucide-react";
 import { isActivePath, navLinks, profile } from "@/lib/content";
-import { Label } from "../ui/primitives";
+import { LabelRule } from "../ui/primitives";
 import { ContactButtonsCompact } from "../ui/ContactButtons";
 
 export default function MobileNav({ pathname }: { pathname: string }) {
@@ -101,9 +101,7 @@ export default function MobileNav({ pathname }: { pathname: string }) {
           </nav>
 
           <div className="mt-auto pt-8">
-            <p className="mb-4">
-              <Label index="//">Connect</Label>
-            </p>
+            <LabelRule className="mb-4">Connect</LabelRule>
             <ContactButtonsCompact startIndex={navLinks.length} />
             <p className="mt-6 flex items-center gap-2 text-sm text-muted">
               <span aria-hidden className="status-dot" />

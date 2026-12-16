@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { contactLinks, navLinks, profile, resumeAriaLabel, resumeUrl } from "@/lib/content";
-import { Label } from "../ui/primitives";
+import { Label, LabelRule } from "../ui/primitives";
 import BackgroundBoxes from "./BackgroundBoxes";
 import SocialIcons from "./SocialIcons";
 
@@ -18,7 +18,7 @@ export default function SiteFooter() {
         </div>
 
         <nav aria-label="Footer" className="col-span-2 sm:col-span-3 lg:col-span-2 lg:col-start-7">
-          <p className="mb-3"><Label>Site</Label></p>
+          <LabelRule className="mb-3">Site</LabelRule>
           <ul>
             {navLinks.map((l) => (
               <li key={l.href}>
@@ -31,7 +31,7 @@ export default function SiteFooter() {
         </nav>
 
         <div className="col-span-2 sm:col-span-3 lg:col-span-3">
-          <p className="mb-3"><Label>Elsewhere</Label></p>
+          <LabelRule className="mb-3">Elsewhere</LabelRule>
           <ul>
             {contactLinks.map((l) => (
               <li key={l.id}>

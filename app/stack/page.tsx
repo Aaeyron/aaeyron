@@ -11,7 +11,6 @@ export const metadata: Metadata = {
     "The languages, frameworks, databases, AI and data libraries, tools and design apps Aaron Seth Nagtalon builds with.",
 };
 
-const pad = (n: number) => String(n).padStart(2, "0");
 
 /** One-line description per category (same categories and items as the home Tech Stack). */
 const blurbs: Record<string, string> = {
@@ -39,17 +38,14 @@ export default function Stack() {
       </SectionHeader>
 
       <div className="space-y-[var(--block-gap)]">
-        {techStack.map((group, gi) => {
+        {techStack.map((group) => {
           const id = group.group.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-");
           return (
             <section key={group.group} id={id} aria-labelledby={`${id}-title`}>
               <div data-reveal>
-                <LabelRule index={pad(gi + 1)} className="mb-5">
+                <LabelRule as="h2" id={`${id}-title`} size="lg">
                   {group.group}
                 </LabelRule>
-                <h2 id={`${id}-title`} className="text-2xl font-semibold tracking-[-0.02em] sm:text-[1.75rem]">
-                  {group.group}
-                </h2>
                 {blurbs[group.group] && <p className="mt-2 text-muted">{blurbs[group.group]}</p>}
               </div>
 

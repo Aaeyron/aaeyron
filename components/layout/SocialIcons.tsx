@@ -2,7 +2,7 @@ import type { ComponentType } from "react";
 import { FaFacebookF, FaInstagram, FaTiktok } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { profile, socialLinks, type SocialLink } from "@/lib/content";
-import { CornerMarks, Label } from "../ui/primitives";
+import { CornerMarks, LabelRule } from "../ui/primitives";
 
 const icons: Record<SocialLink["id"], ComponentType<{ size?: number; "aria-hidden"?: boolean; className?: string }>> = {
   facebook: FaFacebookF,
@@ -21,7 +21,7 @@ const firstName = profile.shortName.split(" ")[0];
 export default function SocialIcons({ className = "" }: { className?: string }) {
   return (
     <div className={className} data-reveal>
-      <Label index="//">Socials</Label>
+      <LabelRule>Socials</LabelRule>
       <ul className="mt-4 flex flex-wrap gap-3">
         {socialLinks.map((s) => {
           const Icon = icons[s.id];

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { techStack } from "@/lib/content";
 import TechChip from "../stack/TechChip";
-import { Highlight, Label, SectionHeader } from "../ui/primitives";
+import { Highlight, LabelRule, SectionHeader } from "../ui/primitives";
 
 /**
  * Details, matching the other sections (blue only on the numbers):
@@ -35,13 +35,11 @@ export default function TechStack() {
         </SectionHeader>
 
         <div className="grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
-          {techStack.map((group, g) => (
+          {techStack.map((group) => (
             <div key={group.group}>
-              <h3 className="mb-4 flex items-center gap-3" data-reveal>
-                <span aria-hidden className="h-4 w-0.5 shrink-0 bg-ink" />
-                <Label index={String(g + 1).padStart(2, "0")}>{group.group}</Label>
-                <span aria-hidden className="h-px min-w-6 flex-1 bg-line" />
-              </h3>
+              <div data-reveal>
+                <LabelRule as="h3" className="mb-4">{group.group}</LabelRule>
+              </div>
               <ul className="flex flex-wrap gap-2">
                 {group.items.map((item) => (
                   <li key={item.name} data-reveal>

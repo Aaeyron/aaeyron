@@ -13,17 +13,15 @@ type Props = {
 };
 
 /**
- * One project, open layout (no card). A line label (number, label and a rule) heads it; the
+ * One project, open layout (no card). A line label (bold label and a rule) heads it; the
  * screenshot, when set, is the only framed box (left in the wide layout, on top otherwise).
  * Text: status line, title, category, description, then "View details" (when the project has
  * its own page), "View live site" and "View on GitHub" as text links with arrows.
  */
-export default function SelectedProjectCard({ project, index, wide = false }: Props) {
-  const num = String(index + 1).padStart(2, "0");
-
+export default function SelectedProjectCard({ project, wide = false }: Props) {
   return (
     <article id={project.slug} aria-labelledby={`sp-${project.slug}`} className="flex w-full flex-col">
-      <LabelRule index={num} className="mb-8">
+      <LabelRule className="mb-8">
         {project.label ?? "Project"}
       </LabelRule>
 

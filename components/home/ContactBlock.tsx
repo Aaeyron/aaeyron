@@ -1,15 +1,13 @@
 import { profile } from "@/lib/content";
 import ContactButtons from "../ui/ContactButtons";
-import { Highlight, Label } from "../ui/primitives";
+import { Highlight, LabelRule } from "../ui/primitives";
 
 export default function ContactBlock() {
   return (
     <section aria-labelledby="contact-title" className="section border-t border-line">
       <div className="container-x">
         <div data-reveal>
-          <Label index="06" className="mb-5">
-            Contact
-          </Label>
+          <LabelRule className="mb-5 max-w-[65ch]">Contact</LabelRule>
           <h2 id="contact-title" className="display max-w-[16ch]">
             Let’s build something <Highlight>useful</Highlight> together.
           </h2>

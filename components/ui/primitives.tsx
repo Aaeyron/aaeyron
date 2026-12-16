@@ -63,33 +63,34 @@ export function CornerMarks({ hover = false, inset = "-5px" }: { hover?: boolean
 }
 
 /**
- * Section label box followed by a thin grey rule that draws in.
- * Decorative rule is aria-hidden.
+ * Section label: plain bold text followed by a thin grey rule that draws in (no box, no number).
+ * `size="lg"` when the label is the section's only title (e.g. About's "Focus"); the default is a
+ * smaller label above a heading or a group. Decorative rule is aria-hidden.
  */
 export function LabelRule({
-  index,
   children,
   className = "",
   as: Tag = "div",
   id,
+  size = "sm",
 }: {
+  /** No longer shown (labels have no numbers); kept so older call sites still type-check. */
   index?: string;
   children: ReactNode;
   className?: string;
   /** Render the label row as a heading (e.g. "h2") when it is the section's only title. */
   as?: "div" | "h2" | "h3";
   id?: string;
+  size?: "sm" | "lg";
 }) {
+  const text =
+    size === "lg"
+      ? "text-2xl tracking-[-0.02em] sm:text-[1.75rem]"
+      : "text-[0.9375rem] tracking-[-0.01em]";
   return (
-    <Tag id={id} className={`flex items-center gap-3 ${className}`}>
-      {/* wrap: a long label breaks onto a second line on narrow phones instead of overflowing. */}
-      <Label index={index} wrap section>
-        {children}
-      </Label>
-      <span
-        aria-hidden
-        className="draw-x h-px min-w-8 flex-1 bg-line-strong"
-      />
+    <Tag id={id} className={`flex items-center gap-4 font-semibold text-ink ${text} ${className}`}>
+      <span className="min-w-0">{children}</span>
+      <span aria-hidden className="draw-x h-px min-w-8 flex-1 bg-line-strong" />
     </Tag>
   );
 }
@@ -172,29 +173,21 @@ type SectionHeaderProps = {
 };
 
 /**
- * Index + label box, heading, optional intro text and action link.
+ * Label (bold text + rule), heading, optional intro text and action link. `index` and `rule` are
+ * no longer shown; kept so older call sites still type-check.
  * Page headers (as="h1") skip the label box and start at the heading, with the page-load
  * entrance: heading → text → action. `label` still names the page in the code.
  * Section headers (h2) scroll-reveal: label + heading first, then the action.
  */
-export function SectionHeader({ index, label, title, children, action, id, as: H = "h2", rule = false }: SectionHeaderProps) {
+export function SectionHeader({ label, title, children, action, id, as: H = "h2" }: SectionHeaderProps) {
   const isPage = H === "h1";
 
   return (
     <div className="mb-[var(--section-header-gap)] flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
       <div className="measure" {...(isPage ? {} : { "data-reveal": true })}>
-        {/* Page headers (h1) go straight to the heading: no label box above it. */}
-        {!isPage && <div>
-          {rule ? (
-            <LabelRule index={index} className="mb-5">
-              {label}
-            </LabelRule>
-          ) : (
-            <Label index={index} wrap section className="mb-5">
-              {label}
-            </Label>
-          )}
-        </div>}
+        {/* Page headers (h1) go straight to the heading. Section headers (h2) get a bold label
+            with a rule above the heading (no box, no number). */}
+        {!isPage && <LabelRule className="mb-5">{label}</LabelRule>}
         <H id={id} className={`${isPage ? "display enter" : "h2"}`} style={isPage ? enterStyle(1) : undefined}>
           {title}
         </H>

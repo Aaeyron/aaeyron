@@ -133,9 +133,8 @@ export default function GitHubDetails() {
 
         <div className="relative">
           {/* Header caption. */}
-          <div className="flex items-center gap-3">
-            <span aria-hidden className="h-3 w-0.5 bg-ink" />
-            <span className="font-mono text-[0.65rem] font-medium uppercase tracking-[0.1em] text-ink">GitHub activity</span>
+          <div className="flex items-center gap-4">
+            <span className="text-[0.9375rem] font-semibold tracking-[-0.01em] text-ink">GitHub activity</span>
             <TickRule />
           </div>
 

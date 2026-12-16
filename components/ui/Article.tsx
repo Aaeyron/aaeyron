@@ -2,7 +2,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 import type { ProductBullet } from "@/lib/content";
-import { CornerMarks, LabelRule } from "./primitives";
+import { CornerMarks } from "./primitives";
 
 /**
  * Open (unboxed) building blocks for the detail pages: AI Career Copilot, TactileLens and each
@@ -17,7 +17,6 @@ export const body = "max-w-[65ch] text-base leading-[1.7] sm:text-[1.0625rem]";
 /** Text link with an arrow (no box): "View details →", "Back to …", "View on GitHub ↗". */
 export const textLink = "group inline-flex min-h-11 items-center gap-1.5 font-medium text-ink";
 
-const pad = (n: number) => String(n).padStart(2, "0");
 
 /** External text link with an up-right arrow; opens in a new tab. `context` names the item for screen readers. */
 export function ExternalLink({ href, children, context }: { href: string; children: ReactNode; context?: string }) {
@@ -124,10 +123,9 @@ export function StackLine({ items, title = "Stack" }: { items: string[]; title?:
   );
 }
 
-/** One numbered section: line label, then title on the left and the bullets on the right (from 1024px). */
+/** One section: a rule, then title on the left and the bullets on the right (from 1024px). */
 export function NumberedSection({
   id,
-  index,
   title,
   intro,
   items,
@@ -141,9 +139,7 @@ export function NumberedSection({
   const titleId = `${id}-title`;
   return (
     <section id={id} aria-labelledby={titleId} className="scroll-mt-28" data-reveal>
-      <LabelRule index={pad(index)} className="mb-6">
-        Section
-      </LabelRule>
+      <div aria-hidden className="draw-x mb-6 h-px bg-line-strong" />
       <div className="grid gap-5 lg:grid-cols-12 lg:gap-10">
         <h2 id={titleId} className="text-2xl font-semibold leading-tight tracking-[-0.025em] text-ink sm:text-[1.75rem] lg:col-span-4">
           {title}

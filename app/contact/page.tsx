@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ContactForm from "@/components/contact/ContactForm";
 import WhatsAppCard from "@/components/contact/WhatsAppCard";
 import ContactButtons from "@/components/ui/ContactButtons";
-import { Highlight, Label, SectionHeader } from "@/components/ui/primitives";
+import { Highlight, LabelRule, SectionHeader } from "@/components/ui/primitives";
 import HomeLink from "@/components/ui/HomeLink";
 
 export const metadata: Metadata = {
@@ -25,9 +25,7 @@ export default function Contact() {
       {/* 02: form + WhatsApp side by side from 1024px, stacked below. */}
       <section aria-label="Send a message">
         <div data-reveal>
-          <Label index="02" className="mb-5">
-            Send a message
-          </Label>
+          <LabelRule className="mb-5">Send a message</LabelRule>
         </div>
         <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
           <ContactForm />
@@ -36,9 +34,9 @@ export default function Contact() {
       </section>
       <section aria-labelledby="reach-directly" className="mt-[var(--section-pad)]">
         <div data-reveal>
-          <Label index="03" className="mb-5">
+          <LabelRule className="mb-5">
             <span id="reach-directly">Or reach me directly</span>
-          </Label>
+          </LabelRule>
         </div>
         {/* Same buttons as the home page contact section; each reveals on its own. */}
         <ContactButtons className="mt-8" />

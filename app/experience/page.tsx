@@ -41,7 +41,7 @@ export default function Experience() {
           title is its number + label, rendered as the h2 itself (no hidden duplicate heading). */}
       <section id="internship" aria-labelledby="internship-title" className="border-t border-line pb-[var(--section-pad)] pt-[var(--section-header-gap)]">
         <div className="container-x">
-          <LabelRule as="h2" id="internship-title" index="01" className="mb-10 max-w-md">
+          <LabelRule as="h2" id="internship-title" size="lg" className="mb-10">
             Internship
           </LabelRule>
 
