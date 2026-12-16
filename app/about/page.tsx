@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MessageSquareText, ScrollText, Sparkles } from "lucide-react";
 import { aboutCapabilities, aboutFocus, aboutMe, aiWorkflow, profile } from "@/lib/content";
 import aboutPhoto from "@/public/images/profile/about.jpg";
 import HomeLink from "@/components/ui/HomeLink";
 import PhotoFrame from "@/components/ui/PhotoFrame";
-import { Highlight, LabelRule, SectionHeader } from "@/components/ui/primitives";
+import { CornerMarks, Highlight, LabelRule, SectionHeader } from "@/components/ui/primitives";
 import { body, caption, textLink } from "@/components/ui/Article";
 
 export const metadata: Metadata = {
@@ -16,6 +16,9 @@ export const metadata: Metadata = {
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
+/** Focus icons, in the order of aboutFocus: Generative AI, Prompt engineering, Prompting. */
+const focusIcons = [Sparkles, ScrollText, MessageSquareText];
+
 
 /** Running number for each tool across all stages (01, 02, …). */
 const toolStart = aiWorkflow.map((_, gi) => aiWorkflow.slice(0, gi).reduce((n, g) => n + g.tools.length, 0));
@@ -23,9 +26,9 @@ const toolStart = aiWorkflow.map((_, gi) => aiWorkflow.slice(0, gi).reduce((n, g
 /**
  * /about: more about me, mostly text. Linked from the home page's "05 About" section only (not in
  * the navbar or footer). Open layout like the detail pages (no cards; the photo is the one framed
- * element), with line details: line labels (number + rule), hairline column splits in Focus, and
+ * element), with line details: line labels (number + rule), three centred columns between tick-ended rules in Focus, and
  * a vertical rail with ticks for the AI workflow. Laid out a little freely: the photo sits on the left
- * and stays in view beside the intro, and the Focus columns step down.
+ * and stays in view beside the intro, and Focus balances left and right across the full width.
  */
 export default function About() {
   return (
@@ -77,28 +80,61 @@ export default function About() {
         </div>
       </section>
 
-      {/* 01 Focus: three columns split by hairlines from 768px, each stepping down a little. */}
+      {/* 01 Focus: balanced across the full width. The header splits left (label and heading) and
+          right (a short line, right-aligned from 768px). Below, a tick-ended band holds three centred
+          columns split by hairlines, each led by an icon in a small framed square (no numbers). */}
       <section aria-labelledby="focus-title" className="mt-[var(--section-pad)]">
-        <div data-reveal>
-          <LabelRule as="h2" id="focus-title" index="01" className="mb-8 max-w-md">
-            Focus
-          </LabelRule>
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4" data-reveal>
+          <div>
+            <LabelRule as="h2" id="focus-title" index="01" className="max-w-xs">
+              Focus
+            </LabelRule>
+            <p className="mt-6 text-2xl font-semibold leading-[1.2] tracking-[-0.02em] text-ink sm:text-3xl">
+              Where my attention <Highlight>goes</Highlight>.
+            </p>
+          </div>
+          <p className={`${body} max-w-xs text-muted md:text-right`}>
+            What I spend most of my time learning and building with right now.
+          </p>
         </div>
-        <ol className="grid gap-y-8 md:grid-cols-3">
-          {aboutFocus.map((f, i) => (
-            <li
-              key={f.title}
-              data-reveal
-              className={`border-t border-line pt-5 md:border-t-0 md:pt-0 ${i > 0 ? "md:border-l md:pl-6" : ""} ${
-                i < aboutFocus.length - 1 ? "md:pr-6" : ""
-              } ${["", "md:mt-8", "md:mt-16"][i] ?? ""}`}
-            >
-              <p className={caption}>{pad(i + 1)}</p>
-              <h3 className="mt-2 text-xl font-semibold tracking-[-0.02em]">{f.title}</h3>
-              <p className="mt-3 text-[0.9375rem] leading-[1.7] text-muted">{f.text}</p>
-            </li>
-          ))}
-        </ol>
+
+        <div className="mt-10" data-reveal>
+          {/* Top rule with tick ends, plus a tick above each column split (from 768px). */}
+          <div aria-hidden className="relative flex items-center">
+            <span className="h-2 w-px bg-line-strong" />
+            <span className="h-px flex-1 bg-line" />
+            <span className="h-2 w-px bg-line-strong" />
+            <span className="absolute left-1/3 top-1/2 hidden h-2 w-px -translate-y-1/2 bg-line-strong md:block" />
+            <span className="absolute left-2/3 top-1/2 hidden h-2 w-px -translate-y-1/2 bg-line-strong md:block" />
+          </div>
+          <ul className="grid md:grid-cols-3">
+            {aboutFocus.map((f, i) => {
+              const Icon = focusIcons[i] ?? Sparkles;
+              return (
+                <li
+                  key={f.title}
+                  className={`flex flex-col items-center px-2 py-10 text-center md:px-8 ${
+                    i > 0 ? "border-t border-line md:border-l md:border-t-0" : ""
+                  }`}
+                >
+                  <span className="relative grid size-12 place-items-center border border-line bg-bg">
+                    <CornerMarks inset="-4px" />
+                    <Icon size={20} strokeWidth={1.6} aria-hidden className="text-ink" />
+                  </span>
+                  <h3 className="mt-5 text-xl font-semibold tracking-[-0.02em] text-ink">{f.title}</h3>
+                  <span aria-hidden className="mt-3 h-px w-8 bg-line-strong" />
+                  <p className="mt-3 max-w-[34ch] text-[0.9375rem] leading-[1.7] text-muted">{f.text}</p>
+                </li>
+              );
+            })}
+          </ul>
+          {/* Bottom rule, mirrored. */}
+          <div aria-hidden className="flex items-center">
+            <span className="h-2 w-px bg-line-strong" />
+            <span className="h-px flex-1 bg-line" />
+            <span className="h-2 w-px bg-line-strong" />
+          </div>
+        </div>
       </section>
 
       {/* 02 How I work with AI: stages down a vertical rail, a tick per tool, name then its use. */}
