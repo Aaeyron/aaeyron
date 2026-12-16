@@ -45,9 +45,7 @@ export default function Home() {
             label="Projects"
             title={<>What I’ve <Highlight>built</Highlight> this year.</>}
             action={<MoreLink href="/projects">All projects</MoreLink>}
-          >
-            <p>My capstone project.</p>
-          </SectionHeader>
+          />
 
           <ul className={`grid gap-8 ${selectedProjects.length > 1 ? "md:grid-cols-2 lg:grid-cols-3" : ""}`}>
             {selectedProjects.map((p, i) => (

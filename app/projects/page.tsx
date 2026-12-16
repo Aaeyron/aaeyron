@@ -20,9 +20,7 @@ export default function Projects() {
         index="01"
         label="Projects"
         title={<>What I’ve <Highlight>built</Highlight> this year.</>}
-      >
-        <p>My capstone project.</p>
-      </SectionHeader>
+      />
 
       <ul className={`grid gap-8 ${selectedProjects.length > 1 ? "md:grid-cols-2 lg:grid-cols-3" : ""}`}>
         {selectedProjects.map((p, i) => (
