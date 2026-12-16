@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { techStack } from "@/lib/content";
 import TechChip from "@/components/stack/TechChip";
 import { CornerMarks, Highlight, LabelRule, SectionHeader } from "@/components/ui/primitives";
+import HomeLink from "@/components/ui/HomeLink";
 
 export const metadata: Metadata = {
   title: "Stack",
@@ -31,7 +32,8 @@ const blurbs: Record<string, string> = {
  */
 export default function Stack() {
   return (
-    <div className="container-x section">
+    <div className="container-x section pt-[var(--section-header-gap)]">
+      <HomeLink />
       <SectionHeader as="h1" rule label="Stack" title={<>What I <Highlight>work</Highlight> with.</>}>
         <p>Languages, frameworks and tools I build with.</p>
       </SectionHeader>

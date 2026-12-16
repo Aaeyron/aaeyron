@@ -3,6 +3,7 @@ import ContactForm from "@/components/contact/ContactForm";
 import WhatsAppCard from "@/components/contact/WhatsAppCard";
 import ContactButtons from "@/components/ui/ContactButtons";
 import { Highlight, Label, SectionHeader } from "@/components/ui/primitives";
+import HomeLink from "@/components/ui/HomeLink";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -13,7 +14,8 @@ export const metadata: Metadata = {
 // The rest of this page (location, phone, secondary socials) is built in Phase 4.
 export default function Contact() {
   return (
-    <div className="container-x section">
+    <div className="container-x section pt-[var(--section-header-gap)]">
+      <HomeLink />
       <SectionHeader as="h1" index="01" label="Contact" title={<>Let’s <Highlight>talk</Highlight>.</>}>
         <p>
           Have a project, opportunity, or idea you want to discuss? Send me a message and tell me what you’re working on.

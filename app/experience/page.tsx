@@ -6,6 +6,7 @@ import Link from "next/link";
 import InternshipText from "@/components/ui/InternshipText";
 import { Highlight, LabelRule, SectionHeader } from "@/components/ui/primitives";
 import { textLink } from "@/components/ui/Article";
+import HomeLink from "@/components/ui/HomeLink";
 
 // Re-render hourly so the internship "incoming" → "currently" switch also reaches the HTML and meta tags.
 export const revalidate = 3600;
@@ -29,7 +30,8 @@ export default function Experience() {
 
   return (
     <>
-      <div className="container-x pt-[var(--section-pad)]">
+      <div className="container-x pt-[var(--section-header-gap)]">
+        <HomeLink />
         <SectionHeader as="h1" rule label="Experience" title={<>Where I’ve <Highlight>worked</Highlight>.</>}>
           <p>My experience as an Aspiring AI/ML Engineer intern.</p>
         </SectionHeader>
