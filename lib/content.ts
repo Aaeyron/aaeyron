@@ -60,7 +60,7 @@ export const aboutCapabilities =
 /** Aaron's own published workflow, shown under "How I work with AI" on /about. */
 export const aaronIntelligence = {
   name: "Aaron Intelligence (AI)",
-  text: "A set of agent skills I made that takes a one-line idea to a ship-ready web, mobile or AI app: it picks the simplest stack, uses the least AI that works, blocks over-engineering and checks the work before launch. Built for Claude Code and any Agent Skills agent.",
+  text: "A set of agent skills I made that takes a one-line idea to a ship-ready web, mobile or AI app: it picks the simplest stack, uses the least AI that works, blocks over-engineering and checks the work before launch. I use it in Claude Code and Antigravity, and it works with any agentic AI tool that supports agent skills.",
   href: "https://github.com/Aaeyron/Aaron-Intelligence",
 };
 
