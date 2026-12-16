@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { aboutFocus, aboutMe, aiWorkflow, experience, profile } from "@/lib/content";
+import { aboutCapabilities, aboutFocus, aboutMe, aiWorkflow, profile } from "@/lib/content";
 import aboutPhoto from "@/public/images/profile/about.jpg";
 import HomeLink from "@/components/ui/HomeLink";
 import PhotoFrame from "@/components/ui/PhotoFrame";
@@ -16,14 +16,6 @@ export const metadata: Metadata = {
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-const internship = experience[0];
-/** Quick facts under the intro, all from lib/content.ts. */
-const facts = [
-  { k: "Studying", v: "Information Technology, 4th year · Holy Cross of Davao College" },
-  { k: "Internship", v: `${internship.role} · ${internship.company}, since ${internship.start.label}` },
-  { k: "Based in", v: profile.location },
-  { k: "Status", v: profile.status },
-];
 
 /** Running number for each tool across all stages (01, 02, …). */
 const toolStart = aiWorkflow.map((_, gi) => aiWorkflow.slice(0, gi).reduce((n, g) => n + g.tools.length, 0));
@@ -32,8 +24,8 @@ const toolStart = aiWorkflow.map((_, gi) => aiWorkflow.slice(0, gi).reduce((n, g
  * /about: more about me, mostly text. Linked from the home page's "05 About" section only (not in
  * the navbar or footer). Open layout like the detail pages (no cards; the photo is the one framed
  * element), with line details: line labels (number + rule), hairline column splits in Focus, and
- * a vertical rail with ticks for the AI workflow. Laid out a little freely: the photo sits lower
- * than the intro beside it, and the Focus columns step down.
+ * a vertical rail with ticks for the AI workflow. Laid out a little freely: the photo sits on the left
+ * and stays in view beside the intro, and the Focus columns step down.
  */
 export default function About() {
   return (
@@ -46,9 +38,22 @@ export default function About() {
         </p>
       </SectionHeader>
 
-      {/* Intro: my own words on the left, the photo on the right and set lower (from 1024px). */}
+      {/* Intro: the photo on the left (sticky from 1024px), my own words and what I can do on the right. */}
       <section aria-labelledby="intro-title" className="grid-12 gap-y-10" data-reveal>
-        <div className="col-span-4 sm:col-span-8 lg:col-span-7">
+        <div className="col-span-4 mx-auto w-[min(100%,320px)] sm:col-span-8 lg:col-span-4 lg:mx-0 lg:w-full">
+          <div className="lg:sticky lg:top-28">
+            <PhotoFrame
+              src={aboutPhoto}
+              alt={`Photo of ${profile.name}`}
+              sizes="(min-width: 1024px) 30vw, 320px"
+              position="object-center"
+              label={profile.locationShort}
+              fig="Fig. 02"
+            />
+          </div>
+        </div>
+
+        <div className="col-span-4 sm:col-span-8 lg:col-span-7 lg:col-start-6">
           <h2 id="intro-title" className="text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">
             {aboutMe.heading}
           </h2>
@@ -59,25 +64,16 @@ export default function About() {
               </p>
             ))}
           </div>
-          {/* Quick facts: a plain list split by hairlines. */}
-          <dl className="mt-10 max-w-[65ch]">
-            {facts.map((f) => (
-              <div key={f.k} className="grid gap-x-6 gap-y-0.5 border-t border-line py-3 last:border-b sm:grid-cols-[8rem_minmax(0,1fr)]">
-                <dt className={caption}>{f.k}</dt>
-                <dd className="text-[0.9375rem] text-ink">{f.v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-        <div className="col-span-4 mx-auto w-[min(100%,320px)] sm:col-span-8 lg:col-span-4 lg:col-start-9 lg:mx-0 lg:mt-16 lg:w-full">
-          <PhotoFrame
-            src={aboutPhoto}
-            alt={`Photo of ${profile.name}`}
-            sizes="(min-width: 1024px) 30vw, 320px"
-            position="object-center"
-            label={profile.locationShort}
-            fig="Fig. 02"
-          />
+
+          {/* What I can do: one paragraph, under a tick-ended rule. */}
+          <div className="mt-12">
+            <div aria-hidden className="flex items-center">
+              <span className="h-2 w-px bg-line-strong" />
+              <span className="h-px flex-1 bg-line" />
+            </div>
+            <h3 className={`${caption} mt-4`}>What I can do</h3>
+            <p className={`${body} mt-4 text-ink`}>{aboutCapabilities}</p>
+          </div>
         </div>
       </section>
 

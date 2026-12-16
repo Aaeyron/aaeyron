@@ -51,6 +51,13 @@ export const aboutFocus = [
 ];
 
 /**
+ * /about intro "What I can do": one paragraph on my capabilities, beside the photo. Facts come
+ * from the TactileLens and AI Career Copilot case studies and the tech stack.
+ */
+export const aboutCapabilities =
+  "I can take an idea from the first prompt to a working app. I build for web and mobile (React, Next.js and Flutter) with backends in Python, Node.js and PostgreSQL, and I bring AI into them: on-device models in TactileLens, my capstone, where five AI models read algebra offline on the phone, and LLMs in AI Career Copilot, built on the Gemini API. I write prompts like specs, with a role, a rubric, examples and structured output, guard them against prompt injection, and test each version against expected results before I keep it.";
+
+/**
  * /about "02 How I work with AI": the tools I use, grouped by the stage of the work, with what
  * I use each one for (Aaron's roles; Grok, GitHub Copilot and GitHub descriptions added).
  */
