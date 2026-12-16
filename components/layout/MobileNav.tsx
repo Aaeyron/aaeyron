@@ -2,10 +2,13 @@
 
 import { useRef } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { ArrowLeft, Menu, X } from "lucide-react";
 import { isActivePath, navLinks, profile } from "@/lib/content";
 import { Label } from "../ui/primitives";
 import { ContactButtonsCompact } from "../ui/ContactButtons";
+
+/** The menu's list: every page except Home (the "← Home" link in the menu's top-left covers it). */
+const menuLinks = navLinks.filter((link) => link.href !== "/");
 
 export default function MobileNav({ pathname }: { pathname: string }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -57,7 +60,16 @@ export default function MobileNav({ pathname }: { pathname: string }) {
       >
         <div className="flex min-h-full flex-col px-[var(--gutter)] pb-8">
           <div className="flex h-16 items-center justify-between">
-            <Label>Menu</Label>
+            {/* Back home: plain text link with a back arrow (nudges left on hover), top-left. */}
+            <Link
+              href="/"
+              onClick={close}
+              aria-current={pathname === "/" ? "page" : undefined}
+              className="group -ml-1 inline-flex min-h-11 items-center gap-1.5 px-1 text-[0.9375rem] font-medium text-ink"
+            >
+              <ArrowLeft size={16} aria-hidden className="transition-transform duration-200 group-hover:-translate-x-0.5" />
+              Home
+            </Link>
             <button
               type="button"
               onClick={close}
@@ -70,7 +82,7 @@ export default function MobileNav({ pathname }: { pathname: string }) {
 
           <nav aria-label="Mobile" className="mt-6">
             <ul className="stagger flex flex-col">
-              {navLinks.map((link, i) => {
+              {menuLinks.map((link, i) => {
                 const active = isActivePath(pathname, link.href);
                 return (
                   <li key={link.href} className="border-b border-line" style={{ "--i": i } as React.CSSProperties}>
@@ -95,7 +107,7 @@ export default function MobileNav({ pathname }: { pathname: string }) {
             <p className="mb-4">
               <Label index="//">Connect</Label>
             </p>
-            <ContactButtonsCompact startIndex={navLinks.length} />
+            <ContactButtonsCompact startIndex={menuLinks.length} />
             <p className="mt-6 flex items-center gap-2 text-sm text-muted">
               <span aria-hidden className="status-dot" />
               {profile.status}
