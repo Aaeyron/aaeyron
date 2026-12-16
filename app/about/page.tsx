@@ -18,8 +18,8 @@ export const metadata: Metadata = {
 
 
 /**
- * /about: more about me, mostly text. Linked from the home page's "05 About" section only (not in
- * the navbar or footer). Open layout like the detail pages (no cards; the photo is the one framed
+ * /about: more about me, mostly text. In the navbar, phone menu and footer, and linked from the home page's "05 About"
+ * section. Open layout like the detail pages (no cards; the photo is the one framed
  * element), with line details: line labels (number + rule), the same vertical rail (marker, connector line, bracket) for
  * Focus and the AI workflow. Laid out a little freely: the photo sits on the left
  * and stays in view beside the intro, and the rails keep each item beside its label.

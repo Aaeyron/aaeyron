@@ -812,6 +812,7 @@ export const techEvents = [
 
 /** Navbar, phone menu and footer links. No "Home": the logo and the "← Home" links cover it. */
 export const navLinks = [
+  { href: "/about", label: "About" },
   { href: "/experience", label: "Experience" },
   { href: "/projects", label: "Projects" },
   { href: "/stack", label: "Stack" },

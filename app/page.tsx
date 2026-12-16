@@ -78,7 +78,7 @@ export default function Home() {
 
       <GitHubContributions />
 
-      {/* 05 About: a short teaser that links to /about (the page isn't in the navbar or footer). */}
+      {/* 05 About: a short teaser that links to /about. */}
       <section id="about" aria-labelledby="about-title" className="section border-t border-line">
         <div className="container-x">
           <SectionHeader
