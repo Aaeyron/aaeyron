@@ -5,7 +5,7 @@ import { aboutCapabilities, aboutFocus, aboutMe, aiWorkflow, profile } from "@/l
 import aboutPhoto from "@/public/images/profile/about.jpg";
 import HomeLink from "@/components/ui/HomeLink";
 import PhotoFrame from "@/components/ui/PhotoFrame";
-import { Highlight, LabelRule, SectionHeader } from "@/components/ui/primitives";
+import { Highlight, SectionHeader } from "@/components/ui/primitives";
 import { body, caption, textLink } from "@/components/ui/Article";
 
 export const metadata: Metadata = {
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 /**
  * /about: more about me, mostly text. In the navbar, phone menu and footer, and linked from the home page's "05 About"
  * section. Open layout like the detail pages (no cards; the photo is the one framed
- * element), with line details: line labels (number + rule), the same vertical rail (marker, connector line, bracket) for
+ * element), with line details: bold section headings with a rule, the same vertical rail (marker, connector line, bracket) for
  * Focus and the AI workflow. Laid out a little freely: the photo sits on the left
  * and stays in view beside the intro, and the rails keep each item beside its label.
  */
@@ -74,9 +74,10 @@ export default function About() {
           per area, the area's name running into a connector line, and its text in a bracket (left hairline). */}
       <section aria-labelledby="focus-title" className="mt-[var(--section-pad)]">
         <div data-reveal>
-          <LabelRule as="h2" id="focus-title" index="01" className="mb-4 max-w-md">
-            Focus
-          </LabelRule>
+          <h2 id="focus-title" className="mb-4 flex items-center gap-4 text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-[1.75rem]">
+            <span className="shrink-0">Focus</span>
+            <span aria-hidden className="h-px flex-1 bg-line-strong" />
+          </h2>
           <p className={`${body} mb-10 text-muted`}>
             What I spend most of my time learning and building with right now.
           </p>
@@ -101,9 +102,10 @@ export default function About() {
           right next to their stage. Kept to a readable width on large screens. */}
       <section aria-labelledby="workflow-title" className="mt-[var(--section-pad)]">
         <div data-reveal>
-          <LabelRule as="h2" id="workflow-title" index="02" className="mb-4 max-w-md">
-            How I work with AI
-          </LabelRule>
+          <h2 id="workflow-title" className="mb-4 flex items-center gap-4 text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-[1.75rem]">
+            <span className="shrink-0">How I work with AI</span>
+            <span aria-hidden className="h-px flex-1 bg-line-strong" />
+          </h2>
           <p className={`${body} mb-10 text-muted`}>
             The tools I use for each part of the work, from the first idea to shipping it.
           </p>
