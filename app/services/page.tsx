@@ -1,75 +1,85 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { profile, services } from "@/lib/content";
 import HomeLink from "@/components/ui/HomeLink";
-import { CornerMarks, Highlight, SectionHeader } from "@/components/ui/primitives";
-import { body, caption, textLink } from "@/components/ui/Article";
+import { Highlight, LabelRule, SectionHeader } from "@/components/ui/primitives";
+import { body, textLink } from "@/components/ui/Article";
 
 export const metadata: Metadata = {
   title: "Services",
   alternates: { canonical: "/services" },
-  description: `What ${profile.name} can help with: AI and LLM features, full-stack web apps, document processing, mobile apps with AI, AI testing and planning, each backed by work on this site.`,
+  description: `What ${profile.name} can help with: AI and LLM features, full-stack web apps, document processing, mobile apps with AI, AI testing, and specs and planning.`,
 };
 
+const slug = (t: string) => t.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
 /**
- * /services: what I can help with (lib/content.ts `services`). Two columns of framed panels (corner
- * marks, like the Stack panels). Each panel: the service, one line on it, what it includes on a
- * short bracket list, and a "Proof" strip with links to the work on this site that backs it up.
- * Closes with the same tick-ended rule and contact line as About.
+ * /services: what I can help with (lib/content.ts `services`). Open layout, no cards, same line
+ * details as About:
+ * - intro: a short line on the left, and a jump list of every service on the right.
+ * - each service: a hairline row; the title and one line on the left, "What's included" with a
+ *   bold label + rule and hairline-split items on the right (from 1024px; stacked below).
+ * - close: the status line, then the tick-ended rule and contact line used on About.
  */
 export default function Services() {
   return (
     <div className="container-x section pt-[var(--section-header-gap)]">
       <HomeLink />
 
-      <SectionHeader as="h1" rule label="Services" title={<>What I can <Highlight>help</Highlight> with.</>}>
-        <p>Each one is something I’ve already built, with the proof linked below it.</p>
-      </SectionHeader>
+      <SectionHeader as="h1" rule label="Services" title={<>What I can <Highlight>help</Highlight> with.</>} />
 
-      <ul className="grid gap-x-10 gap-y-10 md:grid-cols-2">
+      {/* Intro + jump list */}
+      <div className="grid-12 gap-y-8" data-reveal>
+        <p className={`${body} col-span-4 text-ink sm:col-span-8 lg:col-span-5`}>
+          The kinds of work I’ve already done in my projects, internship and hackathon, from planning a system to building,
+          testing and documenting it.
+        </p>
+        <nav aria-label="Services on this page" className="col-span-4 sm:col-span-8 lg:col-span-6 lg:col-start-7">
+          <LabelRule className="mb-2">On this page</LabelRule>
+          <ul className="grid sm:grid-cols-2 sm:gap-x-8">
+            {services.map((s) => (
+              <li key={s.title} className="border-b border-line">
+                <a href={`#${slug(s.title)}`} className="group flex min-h-11 items-center justify-between gap-3 py-2 text-[0.9375rem] text-ink">
+                  {s.title}
+                  <ArrowDown size={14} aria-hidden className="shrink-0 text-muted transition-transform duration-200 group-hover:translate-y-0.5" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+
+      {/* The services */}
+      <div className="mt-[var(--section-pad)] border-b border-line">
         {services.map((s) => (
-          <li key={s.title} className="relative flex flex-col border border-line bg-bg p-6 sm:p-8" data-reveal>
-            <CornerMarks />
-            <h2 className="text-xl font-semibold tracking-[-0.02em] text-ink sm:text-2xl">{s.title}</h2>
-            <p className="mt-2 text-[0.9375rem] leading-[1.7] text-muted">{s.text}</p>
-
-            <ul className="mt-5 space-y-2 border-l border-line">
-              {s.includes.map((item) => (
-                <li key={item} className="relative pl-5 text-[0.9375rem] leading-[1.6] text-ink">
-                  <span aria-hidden className="absolute left-0 top-[0.8rem] h-px w-3 bg-line-strong" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-
-            {/* Proof: the work on this site behind the service. */}
-            <div className="mt-auto pt-7">
-              <div className="flex items-center gap-3">
-                <p className={caption}>Proof</p>
-                <span aria-hidden className="h-px flex-1 bg-line" />
-              </div>
-              <ul className="mt-1">
-                {s.proof.map((p) => (
-                  <li key={p.label} className="border-b border-line last:border-b-0">
-                    <Link href={p.href} className="group flex min-h-11 items-center justify-between gap-4 py-2">
-                      <span className="min-w-0">
-                        <span className="font-medium text-ink">{p.label}</span>
-                        <span className="text-sm text-muted"> · {p.note}</span>
-                      </span>
-                      <ArrowRight
-                        size={16}
-                        aria-hidden
-                        className="shrink-0 text-ink transition-transform duration-200 group-hover:translate-x-0.5"
-                      />
-                    </Link>
+          <section
+            key={s.title}
+            id={slug(s.title)}
+            aria-labelledby={`${slug(s.title)}-title`}
+            className="grid-12 scroll-mt-28 gap-y-6 border-t border-line py-10 sm:py-12"
+            data-reveal
+          >
+            <div className="col-span-4 sm:col-span-8 lg:col-span-5">
+              <h2 id={`${slug(s.title)}-title`} className="text-2xl font-semibold leading-tight tracking-[-0.02em] text-ink sm:text-[1.75rem]">
+                {s.title}
+              </h2>
+              <p className="mt-3 max-w-[40ch] text-[0.9375rem] leading-[1.7] text-muted">{s.text}</p>
+            </div>
+            <div className="col-span-4 sm:col-span-8 lg:col-span-6 lg:col-start-7">
+              <LabelRule as="h3" className="mb-1">What’s included</LabelRule>
+              <ul>
+                {s.includes.map((item) => (
+                  <li key={item} className="flex gap-4 border-b border-line py-3 text-[0.9375rem] leading-[1.6] text-ink last:border-b-0">
+                    <span aria-hidden className="mt-[0.7rem] h-px w-3 shrink-0 bg-line-strong" />
+                    {item}
                   </li>
                 ))}
               </ul>
             </div>
-          </li>
+          </section>
         ))}
-      </ul>
+      </div>
 
       <p className={`${body} mt-10 max-w-[65ch] text-muted`}>
         I’m a 4th-year IT student and an AI/ML intern, open to internships, collaborations and projects where these fit.

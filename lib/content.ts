@@ -811,14 +811,13 @@ export const techEvents = [
 ];
 
 /**
- * /services: what I can help with. Every service is backed by work already on this site (the
- * "proof" links), with facts taken from those case studies; no clients, rates or results beyond them.
+ * /services: what I can help with. Every service is something already shown on this site (the case
+ * studies, the DS4 certificate, the stack); no clients, rates or results beyond them.
  */
 export type Service = {
   title: string;
   text: string;
   includes: string[];
-  proof: { label: string; href: string; note: string }[];
 };
 
 export const services: Service[] = [
@@ -830,10 +829,6 @@ export const services: Service[] = [
       "API keys kept on the server, user text treated as data",
       "A fallback model and caching for when the main one fails or hits limits",
     ],
-    proof: [
-      { label: "AI Career Copilot", href: "/experience/ai-career-copilot", note: "LLM resume analyzer on the Gemini API" },
-      { label: "PlanTrace", href: "/certificates/ds4-hackathon", note: "the LLM layer, with an OpenRouter fallback" },
-    ],
   },
   {
     title: "Full-stack web apps",
@@ -842,10 +837,6 @@ export const services: Service[] = [
       "Next.js and React frontends",
       "APIs in FastAPI or Node.js",
       "PostgreSQL data models and real database writes",
-    ],
-    proof: [
-      { label: "PlanTrace", href: "/certificates/ds4-hackathon", note: "Next.js, FastAPI and PostgreSQL; Overall Champion at DS4" },
-      { label: "AI Career Copilot", href: "/experience/ai-career-copilot", note: "serverless Node.js on Vercel" },
     ],
   },
   {
@@ -856,10 +847,6 @@ export const services: Service[] = [
       "OCR for screenshots and images",
       "Friendly errors for scanned, locked or oversized files, and retry when extraction fails",
     ],
-    proof: [
-      { label: "AI Career Copilot", href: "/experience/ai-career-copilot", note: "pdf.js uploads and Tesseract.js OCR" },
-      { label: "PlanTrace", href: "/certificates/ds4-hackathon", note: "plan PDF upload and extraction with retry" },
-    ],
   },
   {
     title: "Mobile apps with AI",
@@ -868,9 +855,6 @@ export const services: Service[] = [
       "Flutter apps with native Kotlin where needed",
       "On-device models that work offline",
       "Holding unsure results for a person to check instead of guessing",
-    ],
-    proof: [
-      { label: "TactileLens", href: "/projects/tactilelens", note: "my capstone: five AI models running offline on the phone" },
     ],
   },
   {
@@ -881,9 +865,6 @@ export const services: Service[] = [
       "Versioned prompts, kept only when they measure better",
       "Edge cases such as prompt injection and off-topic input",
     ],
-    proof: [
-      { label: "AI Career Copilot", href: "/experience/ai-career-copilot", note: "7 of 7 test pairings in range, 26 API and 77 UI checks" },
-    ],
   },
   {
     title: "Specs, documentation and planning",
@@ -892,9 +873,6 @@ export const services: Service[] = [
       "Written specs and a roadmap, kept up to date as the work closes",
       "System design, data model and API contract",
       "Presenting the result",
-    ],
-    proof: [
-      { label: "PlanTrace", href: "/certificates/ds4-hackathon", note: "documentation, architecture and pitching for the team" },
     ],
   },
 ];
