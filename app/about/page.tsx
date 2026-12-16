@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { aboutCapabilities, aboutFocus, aboutMe, aiWorkflow, profile } from "@/lib/content";
+import { aaronIntelligence, aboutCapabilities, aboutFocus, aboutMe, aiWorkflow, profile } from "@/lib/content";
 import aboutPhoto from "@/public/images/profile/about.jpg";
 import HomeLink from "@/components/ui/HomeLink";
 import PhotoFrame from "@/components/ui/PhotoFrame";
 import { Highlight, LabelRule, SectionHeader } from "@/components/ui/primitives";
-import { body, caption, textLink } from "@/components/ui/Article";
+import { body, caption, ExternalLink, textLink } from "@/components/ui/Article";
 
 export const metadata: Metadata = {
   title: "About",
@@ -131,6 +131,22 @@ export default function About() {
             </li>
           ))}
         </ol>
+
+        {/* My own workflow, published as agent skills: under a tick-ended rule, like "What I can do". */}
+        <div className="mt-14 max-w-4xl" data-reveal>
+          <div aria-hidden className="flex items-center">
+            <span className="h-2 w-px bg-line-strong" />
+            <span className="h-px flex-1 bg-line" />
+          </div>
+          <h3 className={`${caption} mt-4`}>My own workflow</h3>
+          <p className="mt-4 text-lg font-semibold text-ink">{aaronIntelligence.name}</p>
+          <p className={`${body} mt-2 text-muted`}>{aaronIntelligence.text}</p>
+          <div className="mt-3">
+            <ExternalLink href={aaronIntelligence.href} context={aaronIntelligence.name}>
+              View on GitHub
+            </ExternalLink>
+          </div>
+        </div>
       </section>
 
       {/* Close: a tick-ended rule and a way to get in touch. */}

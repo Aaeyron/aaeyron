@@ -57,6 +57,13 @@ export const aboutFocus = [
 export const aboutCapabilities =
   "I start by planning the system: what it needs to do, how the pieces fit together, and what could go wrong, before any code is written. Then I execute in small, clear steps, making the decisions along the way and keeping the work easy to check and change. I treat prompts like specs, with a clear role, a defined task, examples and a strict output format, and I refine them until the results are consistent. And I test everything, prompts included: I set expected results first, try the edge cases, and only keep a change when it measurably does better.";
 
+/** Aaron's own published workflow, shown under "How I work with AI" on /about. */
+export const aaronIntelligence = {
+  name: "Aaron Intelligence (AI)",
+  text: "A set of agent skills I made that takes a one-line idea to a ship-ready web, mobile or AI app: it picks the simplest stack, uses the least AI that works, blocks over-engineering and checks the work before launch. Built for Claude Code and any Agent Skills agent.",
+  href: "https://github.com/Aaeyron/Aaron-Intelligence",
+};
+
 /**
  * /about "02 How I work with AI": the tools I use, grouped by the stage of the work, with what
  * I use each one for (Aaron's roles; Grok, GitHub Copilot and GitHub descriptions added).
