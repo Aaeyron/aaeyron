@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { Check, Send } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { profile } from "@/lib/content";
-import { buttonClass } from "../ui/ButtonLink";
 import { LabelRule } from "../ui/primitives";
 
 const MESSAGE_MIN = 10;
@@ -59,12 +58,10 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   );
 }
 
-// Plain outlined button: no fill, no pattern, just a light tint on hover. While sending/cooling
-// down (aria-disabled) it stays dimmed and doesn't react.
-const sendBtn = buttonClass(
-  "secondary",
-  "shrink-0 border-ink! bg-transparent! hover:bg-surface! aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:hover:bg-transparent! aria-disabled:active:translate-y-0",
-);
+// Plain text with an arrow, the same as the site's other links ("Let's talk →"). While sending or
+// cooling down (aria-disabled) it stays dimmed and the arrow is hidden.
+const sendBtn =
+  "group inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 font-medium text-ink aria-disabled:cursor-not-allowed aria-disabled:opacity-50";
 
 /** "Send Me a Message" form for the Contact page. Sends through Web3Forms. */
 export default function ContactForm() {
@@ -248,7 +245,7 @@ export default function ContactForm() {
               ) : (
                 <>
                   Send message
-                  <Send size={16} aria-hidden />
+                  <ArrowRight size={16} aria-hidden className="transition-transform duration-200 group-hover:translate-x-0.5" />
                 </>
               )}
             </button>
