@@ -818,8 +818,9 @@ export const techEvents = [
 ];
 
 /**
- * /services: what I can help with. Every service is something already shown on this site (the case
- * studies, the DS4 certificate, the stack); no clients, rates or results beyond them.
+ * /services: what I can help with. The first six come from work shown on this site (the case
+ * studies, the DS4 certificate, the stack). The last four (video demos, graphic design, Excel, IT
+ * support) are skills Aaron listed, so they only say what's offered: no clients, rates or results.
  */
 export type Service = {
   title: string;
@@ -880,6 +881,42 @@ export const services: Service[] = [
       "Written specs and a roadmap, kept up to date as the work closes",
       "System design, data model and API contract",
       "Presenting the result",
+    ],
+  },
+  {
+    title: "Demo and presentation videos",
+    text: "Product demos that show what an app or website does in a short, clear video.",
+    includes: [
+      "Screen-recorded walkthroughs of an app or website",
+      "A simple script, so the demo follows a clear order",
+      "Editing with captions, titles and callouts",
+    ],
+  },
+  {
+    title: "Graphic design",
+    text: "Clean visuals that match the product or event they’re for.",
+    includes: [
+      "Posters, banners and social media graphics in Canva",
+      "Presentation slides",
+      "Screen designs and layouts in Figma",
+    ],
+  },
+  {
+    title: "Excel and spreadsheets",
+    text: "Turning messy data into a sheet that’s easy to read and update.",
+    includes: [
+      "Data entry, cleanup and formatting",
+      "Formulas, sorting and filtering",
+      "Charts and summary tables",
+    ],
+  },
+  {
+    title: "IT and tech support",
+    text: "Helping people get their devices and software working again.",
+    includes: [
+      "Software installation, setup and updates",
+      "Basic troubleshooting for computers, accounts and connections",
+      "Step-by-step help in plain language",
     ],
   },
 ];

@@ -9,7 +9,7 @@ import { body, textLink } from "@/components/ui/Article";
 export const metadata: Metadata = {
   title: "Services",
   alternates: { canonical: "/services" },
-  description: `What ${profile.name} can help with: AI and LLM features, full-stack web apps, document processing, mobile apps with AI, AI testing, and specs and planning.`,
+  description: `What ${profile.name} can help with: AI and LLM features, full-stack web apps, document processing, mobile apps with AI, AI testing, planning, demo videos, graphic design, Excel and IT support.`,
 };
 
 const slug = (t: string) => t.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -32,8 +32,8 @@ export default function Services() {
       {/* Intro + jump list */}
       <div className="grid-12 gap-y-8" data-reveal>
         <p className={`${body} col-span-4 text-ink sm:col-span-8 lg:col-span-5`}>
-          The kinds of work I’ve already done in my projects, internship and hackathon, from planning a system to building,
-          testing and documenting it.
+          From planning and building a system to testing, documenting and presenting it, plus design, spreadsheets and
+          everyday tech support.
         </p>
         <nav aria-label="Services on this page" className="col-span-4 sm:col-span-8 lg:col-span-6 lg:col-start-7">
           <LabelRule className="mb-2">On this page</LabelRule>
