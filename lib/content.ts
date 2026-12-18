@@ -145,7 +145,7 @@ export const contactLinks: ContactLink[] = [
     id: "linkedin",
     label: "LinkedIn",
     handle: "Aaron Seth Nagtalon",
-    href: "https://www.linkedin.com/in/aaron-seth-nagtalon-289769437/",
+    href: "https://www.linkedin.com/in/aaeyron/",
     external: true,
     ariaLabel: "Open my LinkedIn profile (opens in a new tab)",
   },
