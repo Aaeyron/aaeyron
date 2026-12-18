@@ -1,0 +1,69 @@
+AARON SETH NAGTALON
+Aspiring Software & AI/ML Engineer
+
+Davao City, Philippines
++63 915 660 4726
+aaronseth041@gmail.com
+aaeyron.tech
+github.com/Aaeyron
+linkedin.com/in/aaeyron
+
+
+EXPERIENCE
+--------------------------------------------------------------------------------
+AI/ML Engineer Intern, Apno AI
+Oct 2026 - Present
+- Built, secured, and deployed AI Career Copilot, a Gemini-powered resume
+  analyzer backed by 103 automated checks.
+
+Overall Champion, DICE Hackathon (Davao Student Startup Summit 4)
+Nov 2026
+- Won with a team of three by building an AI-assisted tool that checks local
+  government plans for conflicts.
+
+Participant, Meta AI Global Hackathon 2026
+Oct 2026 - Nov 2026
+- Developed Alchemia solo, an AI web app that turns photos of available items
+  into project ideas within a set budget and time.
+
+Full-Stack Web Development Training, Jairosoft (TESDA)
+4 days, On-site
+- Completed a 4-day on-site training in full-stack web development.
+
+
+PROJECTS
+--------------------------------------------------------------------------------
+TactileLens: An AI-Assisted Mobile Application for Printed Text and Mathematical
+Expression Recognition with UEB and Nemeth Braille Translation for General
+Algebra Materials
+2026
+- Capstone project: an Android app that helps teachers turn photos of printed
+  algebra lessons into Braille, online or offline.
+- Built with Flutter, Kotlin, Python, FastAPI, Node.js, and PostgreSQL.
+
+
+SKILLS
+--------------------------------------------------------------------------------
+Languages: Python, TypeScript, JavaScript, PHP, Dart, Kotlin, C++, SQL, HTML,
+  CSS
+Web and Mobile: React, Next.js, Tailwind CSS, Flutter, Node.js, FastAPI, Django,
+  REST APIs
+AI and Machine Learning: Gemini API, LangChain, prompt engineering, TensorFlow,
+  scikit-learn, Hugging Face
+Databases and Tools: PostgreSQL, MySQL, Supabase, Git, GitHub, Vercel, Postman,
+  pytest, Figma, Canva
+
+
+EDUCATION
+--------------------------------------------------------------------------------
+BS Information Technology, Holy Cross of Davao College
+2023 - Present
+Fourth-year student, Davao City, Philippines
+
+
+CERTIFICATIONS
+--------------------------------------------------------------------------------
+- CS50's Introduction to Programming with Python, Harvard University, Oct 2026
+- CS50's Introduction to Artificial Intelligence with Python, Harvard
+  University, Oct 2026
+- Information Management (MySQL), CodeChum Academy, score 1069/1130, May 2025
