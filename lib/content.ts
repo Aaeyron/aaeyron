@@ -809,6 +809,36 @@ export const experience = [
   },
 ];
 
+/** Trainings shown under the internship on Experience. Only details Aaron provided (no date given yet). */
+export type Training = {
+  id: string;
+  title: string;
+  org: string;
+  type: string;
+  duration: string;
+  summary: string;
+  /** What was made during the training. */
+  work: { lead: string; text: string }[];
+};
+
+export const trainings: Training[] = [
+  {
+    id: "jairosoft",
+    title: "Full-Stack Web Development Training",
+    org: "Jairosoft",
+    type: "TESDA training",
+    duration: "4 days · On-site",
+    summary:
+      "A hands-on training where I designed and built web projects, finishing with a full-stack build that I presented to Jairosoft.",
+    work: [
+      { lead: "E-commerce platform:", text: "engineered an online store." },
+      { lead: "Quiz game:", text: "built a simple game inspired by Kahoot." },
+      { lead: "UI/UX design:", text: "designed the interface and user experience for the e-commerce platform." },
+      { lead: "Day 4, full-stack development:", text: "worked on both the frontend and the backend, then presented the result to Jairosoft." },
+    ],
+  },
+];
+
 /** Tech events and community meetups (plain text — no certificates shown). */
 export const techEvents = [
   { title: "Build With AI: Davao", org: "GDG Davao" },

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ArrowRight, CalendarDays } from "lucide-react";
-import { experience } from "@/lib/content";
+import { experience, trainings } from "@/lib/content";
 import { hasInternshipStarted, internshipCopy } from "@/lib/internship";
 import Link from "next/link";
 import InternshipText from "@/components/ui/InternshipText";
@@ -16,12 +16,12 @@ export function generateMetadata(): Metadata {
   return {
     title: "Experience",
     alternates: { canonical: "/experience" },
-    description: `Aaron Seth Nagtalon's experience: ${internship}, including AI Career Copilot, an LLM resume analyzer built during the internship.`,
+    description: `Aaron Seth Nagtalon's experience: ${internship}, including AI Career Copilot, an LLM resume analyzer built during the internship, and a 4-day full-stack web development training at Jairosoft.`,
   };
 }
 
 /**
- * Experience: internship experience only. Everything personal (profile, early projects, tech
+ * Experience: the internship, then trainings. Everything personal (profile, early projects, tech
  * events) lives on /about. The internship section keeps the #internship anchor, which the
  * AI Career Copilot case study's Back buttons link to.
  */
@@ -33,7 +33,7 @@ export default function Experience() {
       <div className="container-x pt-[var(--section-header-gap)]">
         <HomeLink />
         <SectionHeader as="h1" rule label="Experience" title={<>Where I’ve <Highlight>worked</Highlight>.</>}>
-          <p>My experience as an Aspiring AI/ML Engineer intern.</p>
+          <p>My AI/ML engineering internship and hands-on training.</p>
         </SectionHeader>
       </div>
 
@@ -96,6 +96,52 @@ export default function Experience() {
                     </Link>
                   </article>
                 ))}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 02 · Training. Same open two-column layout as the internship. */}
+      <section id="training" aria-labelledby="training-title" className="border-t border-line pb-[var(--section-pad)] pt-[var(--section-header-gap)]">
+        <div className="container-x">
+          <LabelRule as="h2" id="training-title" size="lg" className="mb-10">
+            Training
+          </LabelRule>
+
+          <ol className="grid gap-16">
+            {trainings.map((training) => (
+              <li key={training.id} data-reveal>
+                <article aria-labelledby={`training-${training.id}`} className="grid gap-10 lg:grid-cols-2 lg:gap-0">
+                  <div className="lg:border-r lg:border-line lg:pr-14">
+                    <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-muted">
+                      <CalendarDays size={13} aria-hidden />
+                      {training.duration}
+                    </p>
+                    <h3
+                      id={`training-${training.id}`}
+                      className="mt-4 text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-ink sm:text-4xl"
+                    >
+                      {training.title}
+                    </h3>
+                    <p className="mt-3 text-lg font-semibold text-ink">
+                      {training.org} <span aria-hidden className="text-line-strong">/</span>{" "}
+                      <span className="font-normal text-muted">{training.type}</span>
+                    </p>
+                    <p className="mt-4 max-w-[48ch] text-base leading-[1.7] text-muted">{training.summary}</p>
+                  </div>
+
+                  <div className="border-t border-line pt-10 lg:border-t-0 lg:pl-14 lg:pt-0">
+                    <p className="font-mono text-xs uppercase tracking-[0.08em] text-muted">What I worked on</p>
+                    <ul className="mt-4 grid max-w-[60ch] gap-4 text-base leading-[1.7] text-muted sm:text-[1.0625rem]">
+                      {training.work.map((item) => (
+                        <li key={item.lead}>
+                          <span className="font-semibold text-ink">{item.lead}</span> {item.text}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
               </li>
             ))}
           </ol>
