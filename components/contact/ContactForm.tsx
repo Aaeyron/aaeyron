@@ -59,11 +59,11 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   );
 }
 
-// The black/white primary button; while sending/cooling down (aria-disabled) it stays dimmed
-// and doesn't invert on hover.
+// Plain outlined button: no fill, no pattern, just a light tint on hover. While sending/cooling
+// down (aria-disabled) it stays dimmed and doesn't react.
 const sendBtn = buttonClass(
-  "primary",
-  "shrink-0 rounded-none! aria-disabled:opacity-50 aria-disabled:hover:bg-ink aria-disabled:hover:text-bg aria-disabled:active:translate-y-0",
+  "secondary",
+  "shrink-0 border-ink! bg-transparent! hover:bg-surface! aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:hover:bg-transparent! aria-disabled:active:translate-y-0",
 );
 
 /** "Send Me a Message" form for the Contact page. Sends through Web3Forms. */
