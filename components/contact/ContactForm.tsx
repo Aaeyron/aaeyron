@@ -42,7 +42,7 @@ const subjectFor = (v: Values) => `New message from aaeyron.tech: ${v.subject.tr
 
 function FieldLabel({ htmlFor, optional, children }: { htmlFor: string; optional?: boolean; children: ReactNode }) {
   return (
-    <label htmlFor={htmlFor} className="flex items-baseline gap-2 text-[0.9375rem] font-semibold text-ink">
+    <label htmlFor={htmlFor} className="mb-2 flex items-baseline gap-2 text-[0.9375rem] font-semibold text-ink">
       {children}
       {optional && <span className="text-sm font-normal text-muted">(optional)</span>}
     </label>
@@ -153,7 +153,7 @@ export default function ContactForm() {
 
   const describedBy = (...ids: (string | false | undefined)[]) => ids.filter(Boolean).join(" ") || undefined;
 
-  /** A single-line text input with a bold label, one line under it and an inline error. */
+  /** A single-line text input with a bold label and an inline error. */
   const textField = (
     f: Field,
     label: string,
@@ -189,19 +189,19 @@ export default function ContactForm() {
   return (
     <div data-reveal className="min-w-0">
       {/* One plain rectangle holds the whole form (no corner marks, tags or shadow); inside, the
-          fields are just a line to write on. */}
+          each field is one plain rectangle too. */}
       <div className="contact-form border border-line-strong bg-bg p-5 sm:p-8">
         <LabelRule as="h2" size="lg">
           Send a message
         </LabelRule>
         <p className="mt-3 text-muted">Fill out the form below and I’ll get back to you within 24 hours.</p>
 
-        <form noValidate onSubmit={onSubmit} className="mt-8 grid gap-8">
-          <div className="grid gap-8 sm:grid-cols-2">
+        <form noValidate onSubmit={onSubmit} className="mt-8 grid gap-6">
+          <div className="grid gap-6 sm:grid-cols-2">
             {textField("firstName", "First name", { autoComplete: "given-name", placeholder: "Your first name" })}
             {textField("lastName", "Last name", { autoComplete: "family-name", placeholder: "Your last name" })}
           </div>
-          <div className="grid gap-8 sm:grid-cols-2">
+          <div className="grid gap-6 sm:grid-cols-2">
             {textField("email", "Email", { type: "email", inputMode: "email", autoComplete: "email", placeholder: "you@example.com" })}
             {textField("phone", "Phone", { type: "tel", inputMode: "tel", autoComplete: "tel", placeholder: "Your phone number", optional: true })}
           </div>
