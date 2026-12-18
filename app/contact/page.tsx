@@ -23,7 +23,7 @@ export default function Contact() {
       </SectionHeader>
 
       {/* Form (wider) + WhatsApp side by side from 1024px, stacked below. Each has its own heading. */}
-      <div className="grid gap-x-16 gap-y-[var(--section-pad)] lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:items-start">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start">
         <ContactForm />
         <WhatsAppCard />
       </div>
