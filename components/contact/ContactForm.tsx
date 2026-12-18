@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } fr
 import { Check, Send } from "lucide-react";
 import { profile } from "@/lib/content";
 import { buttonClass } from "../ui/ButtonLink";
-import { CornerMarks, Label, Panel } from "../ui/primitives";
+import { LabelRule } from "../ui/primitives";
 
 const MESSAGE_MIN = 10;
 const MESSAGE_MAX = 1000;
@@ -42,20 +42,10 @@ const subjectFor = (v: Values) => `New message from aaeyron.tech: ${v.subject.tr
 
 function FieldLabel({ htmlFor, optional, children }: { htmlFor: string; optional?: boolean; children: ReactNode }) {
   return (
-    <label htmlFor={htmlFor} className="mb-2 flex items-center gap-2">
-      <Label className="field-label">{children}</Label>
-      {optional && <span className="font-mono text-xs text-muted">Optional</span>}
-    </label>
-  );
-}
-
-/** Small corner marks just outside a field's border. Decorative, never in the way of taps. */
-function FieldFrame({ children }: { children: ReactNode }) {
-  return (
-    <div className="field-frame">
-      <CornerMarks inset="-4px" />
+    <label htmlFor={htmlFor} className="flex items-baseline gap-2 text-[0.9375rem] font-semibold text-ink">
       {children}
-    </div>
+      {optional && <span className="text-sm font-normal text-muted">(optional)</span>}
+    </label>
   );
 }
 
@@ -163,7 +153,7 @@ export default function ContactForm() {
 
   const describedBy = (...ids: (string | false | undefined)[]) => ids.filter(Boolean).join(" ") || undefined;
 
-  /** A single-line text input with label, corner marks and inline error. */
+  /** A single-line text input with a bold label, one line under it and an inline error. */
   const textField = (
     f: Field,
     label: string,
@@ -173,48 +163,44 @@ export default function ContactForm() {
       <FieldLabel htmlFor={id(f)} optional={props.optional}>
         {label}
       </FieldLabel>
-      <FieldFrame>
-        <input
-          id={id(f)}
-          type={props.type ?? "text"}
-          inputMode={props.inputMode}
-          autoComplete={props.autoComplete}
-          placeholder={props.placeholder}
-          maxLength={200}
-          className="field"
-          value={values[f]}
-          onChange={set(f)}
-          {...(props.optional
-            ? {}
-            : {
-                onBlur: touch(f),
-                "aria-required": true,
-                "aria-invalid": !!shown(f),
-                "aria-describedby": describedBy(shown(f) && id(`${f}-error`)),
-              })}
-        />
-      </FieldFrame>
+      <input
+        id={id(f)}
+        type={props.type ?? "text"}
+        inputMode={props.inputMode}
+        autoComplete={props.autoComplete}
+        placeholder={props.placeholder}
+        maxLength={200}
+        className="field"
+        value={values[f]}
+        onChange={set(f)}
+        {...(props.optional
+          ? {}
+          : {
+              onBlur: touch(f),
+              "aria-required": true,
+              "aria-invalid": !!shown(f),
+              "aria-describedby": describedBy(shown(f) && id(`${f}-error`)),
+            })}
+      />
       {!props.optional && <FieldError id={id(`${f}-error`)} message={shown(f)} />}
     </div>
   );
 
   return (
     <div data-reveal className="min-w-0">
-      {/* Big form panel: card shadow only (no lift while typing), corner marks, and a
-          technical annotation on the top border. */}
-      <Panel className="contact-form card p-5 sm:p-7">
-        <span aria-hidden className="annot right-5 top-0 -translate-y-1/2 sm:right-7">
-          Form · Ref 02
-        </span>
-        <h2 className="h3">Send Me a Message</h2>
-        <p className="mt-2 text-muted">Fill out the form below and I’ll get back to you within 24 hours.</p>
+      {/* Open layout, no card: the section label, then fields that are just a line to write on. */}
+      <div className="contact-form">
+        <LabelRule as="h2" size="lg">
+          Send a message
+        </LabelRule>
+        <p className="mt-3 text-muted">Fill out the form below and I’ll get back to you within 24 hours.</p>
 
-        <form noValidate onSubmit={onSubmit} className="mt-7 grid gap-5">
-          <div className="grid gap-5 sm:grid-cols-2">
+        <form noValidate onSubmit={onSubmit} className="mt-8 grid gap-8">
+          <div className="grid gap-8 sm:grid-cols-2">
             {textField("firstName", "First name", { autoComplete: "given-name", placeholder: "Your first name" })}
             {textField("lastName", "Last name", { autoComplete: "family-name", placeholder: "Your last name" })}
           </div>
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-8 sm:grid-cols-2">
             {textField("email", "Email", { type: "email", inputMode: "email", autoComplete: "email", placeholder: "you@example.com" })}
             {textField("phone", "Phone", { type: "tel", inputMode: "tel", autoComplete: "tel", placeholder: "Your phone number", optional: true })}
           </div>
@@ -222,21 +208,19 @@ export default function ContactForm() {
 
           <div className="min-w-0">
             <FieldLabel htmlFor={id("message")}>Message</FieldLabel>
-            <FieldFrame>
-              <textarea
-                id={id("message")}
-                rows={6}
-                maxLength={MESSAGE_MAX}
-                placeholder="Tell me what you need and any details I should know."
-                className="field"
-                value={values.message}
-                onChange={set("message")}
-                onBlur={touch("message")}
-                aria-required="true"
-                aria-invalid={!!shown("message")}
-                aria-describedby={describedBy(shown("message") && id("message-error"), id("message-count"))}
-              />
-            </FieldFrame>
+            <textarea
+              id={id("message")}
+              rows={5}
+              maxLength={MESSAGE_MAX}
+              placeholder="Tell me what you need and any details I should know."
+              className="field"
+              value={values.message}
+              onChange={set("message")}
+              onBlur={touch("message")}
+              aria-required="true"
+              aria-invalid={!!shown("message")}
+              aria-describedby={describedBy(shown("message") && id("message-error"), id("message-count"))}
+            />
             <div className="flex items-start justify-between gap-4">
               <FieldError id={id("message-error")} message={shown("message")} />
               <p id={id("message-count")} className="mt-2 ml-auto shrink-0 font-mono text-xs text-muted tabular-nums">
@@ -254,9 +238,8 @@ export default function ContactForm() {
 
           {/* Send button, with the "sent" note beside it (stacked under 640px). aria-disabled
               (not disabled) during sending/cooldown, so keyboard focus stays on the button. */}
-          <div className="mt-5 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+          <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
             <button type="submit" aria-disabled={busy} className={sendBtn}>
-              <CornerMarks inset="-4px" />
               {status === "sending" ? (
                 "Sending..."
               ) : cooldown > 0 ? (
@@ -285,7 +268,7 @@ export default function ContactForm() {
             the visitor can choose; nothing ever opens their mail app automatically. */}
         <div role="status" aria-live="polite">
           {status === "error" && (
-            <p className="mt-8 border border-ink p-4 text-sm">
+            <p className="mt-8 border-l-2 border-ink pl-4 text-sm">
               Couldn’t send your message. Please try again.{" "}
               <span className="text-muted">
                 Or{" "}
@@ -297,7 +280,7 @@ export default function ContactForm() {
             </p>
           )}
         </div>
-      </Panel>
+      </div>
     </div>
   );
 }

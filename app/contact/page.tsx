@@ -22,20 +22,15 @@ export default function Contact() {
         </p>
       </SectionHeader>
 
-      {/* 02: form + WhatsApp side by side from 1024px, stacked below. */}
-      <section aria-label="Send a message">
-        <div data-reveal>
-          <LabelRule className="mb-5">Send a message</LabelRule>
-        </div>
-        <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
-          <ContactForm />
-          <WhatsAppCard />
-        </div>
-      </section>
+      {/* Form (wider) + WhatsApp side by side from 1024px, stacked below. Each has its own heading. */}
+      <div className="grid gap-x-16 gap-y-[var(--section-pad)] lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:items-start">
+        <ContactForm />
+        <WhatsAppCard />
+      </div>
       <section aria-labelledby="reach-directly" className="mt-[var(--section-pad)]">
         <div data-reveal>
-          <LabelRule className="mb-5">
-            <span id="reach-directly">Or reach me directly</span>
+          <LabelRule as="h2" id="reach-directly" size="lg">
+            Or reach me directly
           </LabelRule>
         </div>
         {/* Same buttons as the home page contact section; each reveals on its own. */}

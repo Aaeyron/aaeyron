@@ -484,23 +484,19 @@ html:has(dialog[open]) {
     border-color: var(--ink);
   }
 
-  /* Text inputs for the contact form: 1px border (black in light, grey in
-     dark), sharp corners, body-size text (also stops iOS zooming on focus). */
-  .field,
-  .field-label,
+  /* Border colour for framed images (.field-frame): black in light, grey in dark. */
   .field-frame {
     --field-line: var(--ink);
   }
-  :root[data-theme="dark"] :is(.field, .field-label, .field-frame) {
+  :root[data-theme="dark"] .field-frame {
     --field-line: var(--line-strong);
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme]) :is(.field, .field-label, .field-frame) {
+    :root:not([data-theme]) .field-frame {
       --field-line: var(--line-strong);
     }
   }
-  /* Wrapper that puts small corner marks (<CornerMarks>) around a field,
-     in the field's border colour. They stay put on focus. */
+  /* Frame around an image, with small corner marks (<CornerMarks>) in its border colour. */
   .field-frame {
     position: relative;
   }
@@ -509,38 +505,34 @@ html:has(dialog[open]) {
     height: 7px;
     border-color: var(--field-line);
   }
+  /* Contact form inputs: no box, just a line to write on (--muted, so it keeps 3:1 contrast in
+     both modes). Body-size text also stops iOS zooming on focus. */
   .field {
     display: block;
     width: 100%;
     min-height: 3rem;
-    border: 1px solid var(--field-line);
+    border: 0;
+    border-bottom: 1px solid var(--muted);
     border-radius: 0;
-    background: var(--bg);
+    background: transparent;
     color: var(--ink);
-    padding: 10px 12px;
+    padding: 10px 0;
     font: inherit;
     font-size: 1.0625rem;
     line-height: 1.5;
   }
-  /* Field label tag (on top of .chip): same border as its input, semibold ink text. */
-  .field-label {
-    border-color: var(--field-line);
-    padding: 4px 6px;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  /* A step lighter than --muted, still AA on --bg in both modes. */
+  /* A step lighter than --muted, still AA on the page in both modes. */
   .field::placeholder {
-    color: color-mix(in srgb, var(--muted) 85%, var(--bg));
+    color: color-mix(in srgb, var(--muted) 90%, var(--page));
     opacity: 1;
   }
-  /* Invalid: a thicker ink edge, so it differs from the normal black border. */
+  /* Invalid: a thicker ink line, so it differs from the normal one. */
   .field[aria-invalid="true"] {
     border-color: var(--ink);
-    box-shadow: inset 0 0 0 1px var(--ink);
+    box-shadow: 0 1px 0 var(--ink);
   }
   textarea.field {
-    min-height: 9rem;
+    min-height: 8rem;
     resize: vertical;
   }
 
@@ -642,11 +634,11 @@ html:has(dialog[open]) {
 .sharp:focus-visible {
   border-radius: 0;
 }
-/* Field focus: ink border plus a 1px ink ring inside it (≥14:1 on the page and cards). */
+/* Field focus: the line turns ink and doubles in weight (≥14:1 on the page). */
 .contact-form .field:focus-visible {
   outline: none;
   border-color: var(--ink);
-  box-shadow: inset 0 0 0 1px var(--ink);
+  box-shadow: 0 1px 0 var(--ink);
 }
 .contact-form [tabindex="-1"]:focus-visible {
   outline: none;
