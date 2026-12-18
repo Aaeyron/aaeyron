@@ -76,7 +76,7 @@ const sections: LegalSection[] = [
           </li>
         </ul>
         <p>
-          Links to GitHub, LinkedIn, WhatsApp, and my résumé on Google Drive take you to those services, and their own
+          Links to GitHub, LinkedIn, and WhatsApp take you to those services, and their own
           privacy policies apply there.
         </p>
       </>

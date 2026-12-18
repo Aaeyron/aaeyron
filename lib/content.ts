@@ -3,8 +3,8 @@
 /** Production URL, used for metadataBase, Open Graph and canonical URLs. */
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://aaeyron.vercel.app";
 
-/** Résumé on Google Drive — every "View résumé" link uses this. Opens in a new tab. */
-export const resumeUrl = "https://drive.google.com/file/d/1C_EQw1ex8rhdYWN659CmFdgUbX9H-Qrs/view?usp=sharing";
+/** Résumé PDF in /public: every "View résumé" link uses this. Replace that file to update it. Opens in a new tab. */
+export const resumeUrl = "/Aaron-Seth-Nagtalon-Resume.pdf";
 export const resumeAriaLabel = "View my résumé (opens in a new tab)";
 
 export const profile = {

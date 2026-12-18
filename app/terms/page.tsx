@@ -92,7 +92,7 @@ const sections: LegalSection[] = [
     title: "External links",
     body: (
       <p>
-        This site links to other services, like GitHub, LinkedIn, WhatsApp, and my résumé on Google Drive. I don’t
+        This site links to other services, like GitHub, LinkedIn, and WhatsApp. I don’t
         control those sites and I’m not responsible for their content or practices. Their own terms apply when you use
         them.
       </p>
