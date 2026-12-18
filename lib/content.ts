@@ -819,8 +819,8 @@ export const techEvents = [
 
 /**
  * /services: what I can help with. The first six come from work shown on this site (the case
- * studies, the DS4 certificate, the stack). The last four (video demos, graphic design, Excel, IT
- * support) are skills Aaron listed, so they only say what's offered: no clients, rates or results.
+ * studies, the DS4 certificate, the stack). The rest (capstone support, video demos, graphic design,
+ * Excel, IT support) are ones Aaron listed, so they only say what's offered: no clients, rates or results.
  */
 export type Service = {
   title: string;
@@ -881,6 +881,16 @@ export const services: Service[] = [
       "Written specs and a roadmap, kept up to date as the work closes",
       "System design, data model and API contract",
       "Presenting the result",
+    ],
+  },
+  {
+    title: "Capstone and thesis support",
+    text: "Guidance for students and teams, from choosing a title to defending the finished project.",
+    includes: [
+      "Title and topic ideas, with the problem, scope and objectives defined",
+      "System or product planning, development and testing",
+      "Research paper support: structure, related literature, documentation, editing and formatting",
+      "Presentation slides and defense preparation",
     ],
   },
   {
