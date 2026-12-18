@@ -2,10 +2,11 @@ import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { profile } from "@/lib/content";
 import { LabelRule } from "../ui/primitives";
 
-/** "Chat with me directly": WhatsApp quick contact beside the form, as one hairline row (no card). */
+/** "Chat with me directly": WhatsApp quick contact beside the form, as one hairline row (no card).
+ * From 1024px the top padding lines its heading up with the one inside the form. */
 export default function WhatsAppCard() {
   return (
-    <div data-reveal className="min-w-0">
+    <div data-reveal className="min-w-0 lg:pt-[33px]">
       <LabelRule as="h2" size="lg">
         Chat with me directly
       </LabelRule>

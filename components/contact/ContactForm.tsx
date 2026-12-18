@@ -188,8 +188,9 @@ export default function ContactForm() {
 
   return (
     <div data-reveal className="min-w-0">
-      {/* Open layout, no card: the section label, then fields that are just a line to write on. */}
-      <div className="contact-form">
+      {/* One plain rectangle holds the whole form (no corner marks, tags or shadow); inside, the
+          fields are just a line to write on. */}
+      <div className="contact-form border border-line-strong bg-bg p-5 sm:p-8">
         <LabelRule as="h2" size="lg">
           Send a message
         </LabelRule>
