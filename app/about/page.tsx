@@ -187,6 +187,17 @@ export default function About() {
         </div>
       </section>
 
+      {/* Community: why I go to tech events and workshops. */}
+      <section aria-labelledby="community-title" className="mt-[var(--section-pad)]" data-reveal>
+        <LabelRule as="h2" id="community-title" size="lg" className="mb-4">
+          Community and events
+        </LabelRule>
+        <p className={`${body} text-muted`}>
+          I love going to tech events and workshops, often while hanging out with friends. It’s where I meet people,
+          share ideas, find people to collaborate with and learn from what others know.
+        </p>
+      </section>
+
       {/* Close: a tick-ended rule and a way to get in touch. */}
       <div className="mt-[var(--section-pad)]" data-reveal>
         <div aria-hidden className="flex items-center">

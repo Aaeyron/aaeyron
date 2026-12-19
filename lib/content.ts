@@ -28,6 +28,7 @@ export const aboutMe = {
     "I’m a 4th-year Information Technology student at Holy Cross of Davao College in Davao City, Philippines. I like building websites and apps that solve real problems.",
     "I work on web apps, mobile apps, backends, and databases. I care about making software that is simple and easy to use.",
     "I wrote my first “Hello, World!” on August 11, 2023, and I’ve learned best by building ever since. Every project teaches me something new, and I try to do better on the next one.",
+    "Right now, I’m looking for internships, collaborations and other opportunities where I can contribute and keep learning.",
   ],
 };
 
@@ -918,12 +919,14 @@ export const trainings: Training[] = [
   },
 ];
 
-/** Tech events and community meetups (plain text — no certificates shown). */
+/** Tech events and community meetups (plain text — no certificates shown). Not shown anywhere right now. */
 export const techEvents = [
-  { title: "Build With AI: Davao", org: "GDG Davao" },
   { title: "AWS Community Day", org: "AWS User Group Davao" },
-  { title: "Cyber Hygiene Training", org: "Holy Cross of Davao College · IAES" },
   { title: "DurianPy", org: "Davao Python User Group" },
+  { title: "DevFest Davao", org: "GDG Davao" },
+  { title: "Build With AI: Davao", org: "GDG Davao" },
+  { title: "DEVCON", org: "Developers Connect Philippines" },
+  { title: "Cyber Hygiene Training", org: "Holy Cross of Davao College · IAES" },
 ];
 
 /**
