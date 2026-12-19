@@ -50,6 +50,22 @@ export const aboutFocus = [
   },
 ];
 
+/** /about "Also exploring": areas Aaron is still learning, so the copy claims interest, not experience. */
+export const aboutExploring = [
+  {
+    title: "Cloud engineering",
+    text: "How apps are hosted, scaled and kept secure in the cloud, so I understand what happens to my code after I deploy it.",
+  },
+  {
+    title: "Networking",
+    text: "How devices and servers connect and talk to each other: IP addressing, routing, switching and finding out why a connection fails.",
+  },
+  {
+    title: "Hands-on IT",
+    text: "The physical side of the job: assembling and repairing computers, cabling, setting up network equipment and supporting the people who use it.",
+  },
+];
+
 /**
  * /about intro "What I can do": one paragraph on my capabilities (system planning, execution,
  * prompting and testing), with no stack or project names.

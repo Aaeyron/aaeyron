@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { aaronIntelligence, aboutCapabilities, aboutFocus, aboutMe, aiWorkflow, contactLinks, profile, resumeUrl } from "@/lib/content";
+import { aaronIntelligence, aboutCapabilities, aboutExploring, aboutFocus, aboutMe, aiWorkflow, contactLinks, profile, resumeUrl } from "@/lib/content";
 import aboutPhoto from "@/public/images/profile/about.jpg";
 import HomeLink from "@/components/ui/HomeLink";
 import PhotoFrame from "@/components/ui/PhotoFrame";
@@ -20,6 +20,25 @@ const introLinks = [
   { label: "Résumé", href: resumeUrl },
   ...contactLinks.filter((link) => link.id === "github" || link.id === "linkedin"),
 ];
+
+/** Titles down a vertical rail, each running into a connector line and a bracket with its text. */
+function RailList({ items }: { items: { title: string; text: string }[] }) {
+  return (
+    <ol className="relative max-w-4xl">
+      <span aria-hidden className="absolute bottom-2 left-[5px] top-2 w-px bg-line-strong" />
+      {items.map((item) => (
+        <li key={item.title} className="relative grid gap-y-3 pb-10 pl-8 last:pb-0 md:grid-cols-[11.5rem_minmax(0,1fr)]" data-reveal>
+          <span aria-hidden className="absolute left-0 top-1.5 size-[11px] border border-ink bg-page" />
+          <h3 className={`${caption} flex items-center gap-3 pt-0.5 text-ink md:h-[1.1rem]`}>
+            {item.title}
+            <span aria-hidden className="hidden h-px flex-1 bg-line-strong md:block" />
+          </h3>
+          <p className="border-l border-line pl-5 text-[0.9375rem] leading-[1.65] text-muted">{item.text}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 /**
  * /about: more about me, mostly text. In the navbar, phone menu and footer, and linked from the home page's "05 About"
@@ -93,19 +112,20 @@ export default function About() {
             What I spend most of my time learning and building with right now.
           </p>
         </div>
-        <ol className="relative max-w-4xl">
-          <span aria-hidden className="absolute bottom-2 left-[5px] top-2 w-px bg-line-strong" />
-          {aboutFocus.map((f) => (
-            <li key={f.title} className="relative grid gap-y-3 pb-10 pl-8 last:pb-0 md:grid-cols-[11.5rem_minmax(0,1fr)]" data-reveal>
-              <span aria-hidden className="absolute left-0 top-1.5 size-[11px] border border-ink bg-page" />
-              <h3 className={`${caption} flex items-center gap-3 pt-0.5 text-ink md:h-[1.1rem]`}>
-                {f.title}
-                <span aria-hidden className="hidden h-px flex-1 bg-line-strong md:block" />
-              </h3>
-              <p className="border-l border-line pl-5 text-[0.9375rem] leading-[1.65] text-muted">{f.text}</p>
-            </li>
-          ))}
-        </ol>
+        <RailList items={aboutFocus} />
+      </section>
+
+      {/* Also exploring: what I'm learning next to software, in the same layout as Focus. */}
+      <section aria-labelledby="exploring-title" className="mt-[var(--section-pad)]">
+        <div data-reveal>
+          <LabelRule as="h2" id="exploring-title" size="lg" className="mb-4">
+            Also exploring
+          </LabelRule>
+          <p className={`${body} mb-10 text-muted`}>
+            Right now I’m also learning about the systems that software runs on, from the cloud down to the cables.
+          </p>
+        </div>
+        <RailList items={aboutExploring} />
       </section>
 
       {/* 02 How I work with AI: stages down a vertical rail. Each stage label runs into a short
