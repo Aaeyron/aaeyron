@@ -33,7 +33,7 @@ export const aboutMe = {
 
 /**
  * /about "01 Focus": what I'm focused on. Facts come from the AI Career Copilot case study
- * (Gemini API, prompt structure, versioned prompts); nothing here is a claim beyond that.
+ * (Gemini API, prompt structure, versioned prompts) and from aaronIntelligence / aiWorkflow below (agents and skills).
  */
 export const aboutFocus = [
   {
@@ -45,8 +45,8 @@ export const aboutFocus = [
     text: "Treating a prompt like a spec: a role, the task, a scoring rubric, an output format and rules. I version my prompts and measure them, and I reverted a v3 that did no better than v2.",
   },
   {
-    title: "Prompting",
-    text: "Day to day, I write clear, specific prompts with context and examples, and I check the output instead of trusting it.",
+    title: "Agentic workflow",
+    text: "Working with AI agents that plan, build and test in steps, not just answer a single prompt. I use Claude Code and Antigravity with agent skills I made myself, and I make the key decisions and check the work before it ships.",
   },
 ];
 
