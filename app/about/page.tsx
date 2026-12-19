@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { aaronIntelligence, aboutCapabilities, aboutFocus, aboutMe, aiWorkflow, profile } from "@/lib/content";
+import { aaronIntelligence, aboutCapabilities, aboutFocus, aboutMe, aiWorkflow, contactLinks, profile, resumeUrl } from "@/lib/content";
 import aboutPhoto from "@/public/images/profile/about.jpg";
 import HomeLink from "@/components/ui/HomeLink";
 import PhotoFrame from "@/components/ui/PhotoFrame";
 import { Highlight, LabelRule, SectionHeader } from "@/components/ui/primitives";
-import { body, caption, textLink } from "@/components/ui/Article";
+import { ExternalLink, body, caption, textLink } from "@/components/ui/Article";
 
 export const metadata: Metadata = {
   title: "About",
@@ -15,7 +15,11 @@ export const metadata: Metadata = {
 };
 
 
-
+/** Plain text links under the intro: résumé, then GitHub and LinkedIn from the shared contact links. */
+const introLinks = [
+  { label: "Résumé", href: resumeUrl },
+  ...contactLinks.filter((link) => link.id === "github" || link.id === "linkedin"),
+];
 
 /**
  * /about: more about me, mostly text. In the navbar, phone menu and footer, and linked from the home page's "05 About"
@@ -55,6 +59,14 @@ export default function About() {
               <p key={p} className={`${body} text-ink`}>
                 {p}
               </p>
+            ))}
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center gap-x-8">
+            {introLinks.map((link) => (
+              <ExternalLink key={link.label} href={link.href}>
+                {link.label}
+              </ExternalLink>
             ))}
           </div>
 
