@@ -694,6 +694,8 @@ export type InternshipProduct = {
   /** Short version for the Experience card: two-line overview and four chips. */
   summary: string;
   summaryStack: string[];
+  /** Short points for the Experience page. */
+  points: string[];
   links: { live: string; code: string };
   overview: string;
   startingPoint: string;
@@ -717,6 +719,11 @@ export const aiCareerCopilot: InternshipProduct = {
   summary:
     "A web app that compares a resume against a job description and returns an ATS-style match score, matched and missing keywords, strengths, specific rewrite suggestions, and projects to close skill gaps.",
   summaryStack: ["Gemini API", "Vercel Serverless", "Prompt Engineering", "pdf.js"],
+  points: [
+    "Scores a resume against a job description and suggests specific rewrites",
+    "API key kept on the server, with defenses against prompt injection and XSS",
+    "Covered by 26 automated API checks and 77 UI checks",
+  ],
   links: {
     live: "https://ai-career-copilot-aaeyron.vercel.app",
     code: "https://github.com/Aaeyron/AI-Career-Copilot",
@@ -825,6 +832,62 @@ export const experience = [
   },
 ];
 
+/**
+ * Hackathons on Experience, in Aaron's order. The 20,000 participants figure is Aaron's; the Alchemia
+ * details come from its README.
+ */
+export type Hackathon = {
+  id: string;
+  title: string;
+  /** For the jump list on Experience. */
+  shortTitle: string;
+  result: string;
+  date: string;
+  summary: string;
+  project: { name: string; points: string[]; stack: string[] };
+  /** Internal links open in place; external ones in a new tab. */
+  link: { label: string; href: string; external: boolean };
+};
+
+export const hackathons: Hackathon[] = [
+  {
+    id: "dice",
+    title: "Davao Student Startup Summit 4: Hackathon Edition",
+    shortTitle: "DICE hackathon",
+    result: "Overall Champion",
+    date: "November 15, 2026",
+    summary: "Organized by DICE (Davao Interschool Computer Enthusiasts). I competed in a team of three.",
+    project: {
+      name: "PlanTrace",
+      points: [
+        "Helps local governments find duplicate and conflicting projects across their plans",
+        "I worked on the LLM layer, PDF upload and extraction, and the review table",
+        "Helped pitch it to the judges",
+      ],
+      stack: ["Next.js", "FastAPI", "PostgreSQL", "Gemini"],
+    },
+    link: { label: "View hackathon details", href: "/certificates/ds4-hackathon", external: false },
+  },
+  {
+    id: "meta",
+    title: "Meta AI Global Hackathon 2026",
+    shortTitle: "Meta AI Global Hackathon",
+    result: "Participant",
+    date: "Oct – Nov 2026",
+    summary: "A global hackathon with 20,000 participants from around the world. I joined with a solo entry.",
+    project: {
+      name: "Alchemia",
+      points: [
+        "Turns photos of things you already have into projects you can make",
+        "Checks every idea against your items, budget and time",
+        "Uses Meta’s AI models to recognize objects, write ideas and paint a concept picture",
+      ],
+      stack: ["Next.js", "React", "TypeScript", "Meta Model API"],
+    },
+    link: { label: "View on GitHub", href: "https://github.com/Aaeyron/alchemia", external: true },
+  },
+];
+
 /** Trainings shown under the internship on Experience. Only details Aaron provided (no date given yet). */
 export type Training = {
   id: string;
@@ -842,15 +905,15 @@ export const trainings: Training[] = [
     id: "jairosoft",
     title: "Full-Stack Web Development Training",
     org: "Jairosoft",
-    type: "TESDA training",
+    type: "TESDA",
     duration: "4 days · On-site",
     summary:
       "A hands-on training where I designed and built web projects, finishing with a full-stack build that I presented to Jairosoft.",
     work: [
-      { lead: "E-commerce platform:", text: "engineered an online store." },
-      { lead: "Quiz game:", text: "built a simple game inspired by Kahoot." },
-      { lead: "UI/UX design:", text: "designed the interface and user experience for the e-commerce platform." },
-      { lead: "Day 4, full-stack development:", text: "worked on both the frontend and the backend, then presented the result to Jairosoft." },
+      { lead: "E-commerce platform:", text: "engineered an online store" },
+      { lead: "Quiz game:", text: "built a simple game inspired by Kahoot" },
+      { lead: "UI/UX design:", text: "designed the interface and user experience for the online store" },
+      { lead: "Day 4, full-stack development:", text: "built the frontend and backend, then presented it to Jairosoft" },
     ],
   },
 ];
