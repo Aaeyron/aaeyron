@@ -1050,7 +1050,7 @@ export const navLinks = [
   { href: "/experience", label: "Experience" },
   { href: "/projects", label: "Projects" },
   { href: "/stack", label: "Stack" },
-  { href: "/certificates", label: "Certificates" },
+  { href: "/certificates", label: "Certifications" },
   { href: "/contact", label: "Contact" },
 ];
 
