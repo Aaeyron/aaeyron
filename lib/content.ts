@@ -483,8 +483,8 @@ export const certifications: Certificate[] = [
     ],
     alt: "Overall Champion certificate from DICE for the Davao Student Startup Summit 4: Hackathon Edition, 2026 Davao Startup Week",
     description:
-      "Our team of three fourth-year BSIT students from Holy Cross of Davao College won Overall Champion at DS4 with PlanTrace, an AI-assisted plan consistency checker that helps local government units find inconsistencies, spot potential project conflicts, and improve coordination across development plans. On the build, I worked on the LLM layer (Gemini with an OpenRouter fallback and caching), PDF upload and extraction with retry, the editable PPA review table with a source panel that highlights each PPA in the page text, and the seed data and planted-findings answer key we tested against.",
-    role: "Co-developer · Documentation · Project pitching · Research and architecture",
+      "Our team of three fourth-year BSIT students from Holy Cross of Davao College won Overall Champion at DS4 with PlanTrace, an AI-assisted plan consistency checker that helps local government units find inconsistencies, spot potential project conflicts, and improve coordination across development plans. My teammates were Hans Amoguis (Developer) and Catherine Arnado (Pitching), and I handled video demonstration and documentation.",
+    role: "Documentation · Video demo presentation",
     details: {
       stats: [
         { value: "Overall", label: "Champion of DS4: Hackathon Edition" },
@@ -511,24 +511,18 @@ export const certifications: Certificate[] = [
           ],
         },
         {
-          title: "What I built",
+          title: "The team",
           items: [
-            { lead: "Seed data:", text: "a fictional city source, its plan PDFs and a seed command, plus planted findings and an answer key to test the checks against." },
-            { lead: "LLM layer:", text: "Gemini with an OpenRouter fallback and a response cache." },
-            { lead: "Upload and extraction:", text: "the upload form, plan status page, and a retry endpoint with its Retry UI, with the endpoint tests written first." },
-            { lead: "API:", text: "GET /plans from the database with CI and smoke-test wiring, and the GET /barangays and GET /pages/{id} contract." },
-            { lead: "PPA review:", text: "editable cells, add row, delete with confirmation, and confirm plan, backed by real database writes." },
-            { lead: "Source panel:", text: "shows the plan page next to the table and highlights the selected PPA in the page text." },
-            { lead: "UI polish:", text: "readability fixes and clearer guidance for first-time users." },
+            { lead: "Hans Amoguis:", text: "Developer." },
+            { lead: "Catherine Arnado:", text: "Pitching." },
+            { lead: "Aaron Seth Nagtalon:", text: "Video demonstration and documentation." },
           ],
         },
         {
           title: "My role",
           items: [
-            { lead: "Co-developer:", text: "built features alongside my teammates across the API and the web app, listed under What I built." },
-            { lead: "Documentation:", text: "the written specs and roadmap the team built from, kept up to date as each build slice closed." },
-            { lead: "Research and architecture:", text: "shaping the problem research into the system design, the data model and the API contract." },
-            { lead: "Project pitching:", text: "presenting PlanTrace to the judges." },
+            { lead: "Documentation:", text: "prepared the written documentation for PlanTrace." },
+            { lead: "Video demo presentation:", text: "created and presented the video demonstration of PlanTrace." },
           ],
         },
       ],
@@ -857,13 +851,14 @@ export const hackathons: Hackathon[] = [
     shortTitle: "DICE hackathon",
     result: "Overall Champion",
     date: "November 15, 2026",
-    summary: "Organized by DICE (Davao Interschool Computer Enthusiasts). I competed in a team of three.",
+    summary:
+      "Organized by DICE (Davao Interschool Computer Enthusiasts). I competed in a team of three with Hans Amoguis (Developer) and Catherine Arnado (Pitching).",
     project: {
       name: "PlanTrace",
       points: [
         "Helps local governments find duplicate and conflicting projects across their plans",
-        "I worked on the LLM layer, PDF upload and extraction, and the review table",
-        "Helped pitch it to the judges",
+        "Team: Hans Amoguis (Developer), Catherine Arnado (Pitching), and Aaron Seth Nagtalon (Video demonstration and documentation)",
+        "My role: documentation and video demo presentation",
       ],
       stack: ["Next.js", "FastAPI", "PostgreSQL", "Gemini"],
     },
