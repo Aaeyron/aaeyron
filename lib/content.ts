@@ -1073,6 +1073,92 @@ export const services: Service[] = [
   },
 ];
 
+export type BlogPost = {
+  slug: string;
+  tag: string;
+  date: string;
+  dateIso: string;
+  readTime: string;
+  title: string;
+  /** Short label for the "On this page" jump list. */
+  shortTitle: string;
+  summary: string;
+  paragraphs: string[];
+  takeaway: string;
+  relatedLink?: { label: string; href: string };
+};
+
+/** /blog: Aaron's journal entries, in order from his first line of code in 2023 to his AI focus in 2026. */
+export const blogPosts: BlogPost[] = [
+  {
+    slug: "first-hello-world",
+    tag: "Milestone",
+    date: "August 11, 2023",
+    dateIso: "2023-08-11",
+    readTime: "2 min read",
+    title: "My first “Hello, World!”",
+    shortTitle: "First “Hello, World!”",
+    summary: "Writing my first line of code in Java and realizing it was only the beginning.",
+    paragraphs: [
+      "I wrote my first “Hello, World!” on August 11, 2023, using Java. When it ran, I didn’t feel some huge rush of excitement or instantly know where it would take me. What stayed with me was a quieter thought: this is just the beginning of the journey.",
+      "My instructor reminded us that we wouldn’t be stopping there — that we have to keep on learning, step by step. Even though it was only a simple line printed on a screen, I’ve tried to stay grateful for taking that very first step ever since.",
+      "Looking back now, every web app, mobile project, and AI system I’ve worked on traces back to that moment. Starting small still matters more than feeling ready.",
+    ],
+    takeaway: "Be grateful for the first step, and remember that “Hello, World!” is the start of the habit, not the destination.",
+    relatedLink: { label: "Read more on About", href: "/about" },
+  },
+  {
+    slug: "coding-without-a-laptop",
+    tag: "Student life",
+    date: "August 2023 – Present",
+    dateIso: "2023-08-11",
+    readTime: "3 min read",
+    title: "Learning to code without a laptop",
+    shortTitle: "Coding without a laptop",
+    summary: "From coding on a phone and internet shops to reaching my graduating 4th year.",
+    paragraphs: [
+      "I enrolled at Holy Cross of Davao College on August 11, 2023, and before I had a laptop of my own, learning to code was genuinely hard. Even simple assignments took extra effort just to write, test, and turn in on time.",
+      "To submit coursework, I coded on my phone whenever I could, or went to an internet shop just to get things done. For group work, I often hoped to be paired with classmates who had a laptop — honestly, just to survive the semester and keep up with the requirements.",
+      "It wasn’t the ideal setup, and it forced me to be patient and resourceful when the tools weren’t easy to reach. Today, I’m a graduating 4th-year BSIT student. Getting this far from writing code on a phone screen makes every finished project feel earned.",
+    ],
+    takeaway: "Not having the ideal setup makes the path slower, not closed. Consistency carried me from my first semester to my graduating year.",
+  },
+  {
+    slug: "first-hackathon-dice",
+    tag: "Hackathon",
+    date: "November 15, 2026",
+    dateIso: "2026-11-15",
+    readTime: "3 min read",
+    title: "My first hackathon ever: DICE DS4",
+    shortTitle: "First hackathon (DICE)",
+    summary: "Joining unsure and unprepared while juggling capstone — and leaving as Overall Champion.",
+    paragraphs: [
+      "The Davao Student Startup Summit 4: Hackathon Edition (organized by DICE) was my first hackathon ever. Going into it, I wasn’t confident at all. I had no hackathon experience, I didn’t feel prepared, and our team also had to balance our capstone thesis as a final requirement before we could graduate.",
+      "Instead of trying to do everything, we leaned on clear roles across our team of three from Holy Cross of Davao College: Hans Amoguis worked as the Developer, Catherine Arnado handled the pitching, and I focused on the documentation and the video demo presentation for PlanTrace.",
+      "PlanTrace helps local government units spot duplicate and conflicting projects across their development plans. Showing up even when I felt underprepared taught me that you don’t need to feel 100% ready before you try — clear teamwork and following through matter more. We walked away as Overall Champion.",
+    ],
+    takeaway: "Confidence usually shows up after you start. Even while balancing capstone, taking the leap with a good team was worth it.",
+    relatedLink: { label: "View hackathon details", href: "/certificates/ds4-hackathon" },
+  },
+  {
+    slug: "ai-focus-2026",
+    tag: "Focus",
+    date: "2026",
+    dateIso: "2026-01-01",
+    readTime: "3 min read",
+    title: "Focusing on GenAI, prompt engineering, and agentic workflows",
+    shortTitle: "My 2026 AI focus",
+    summary: "Building with LLMs, treating prompts like specs, and working step by step with AI agents.",
+    paragraphs: [
+      "This year, most of my learning and building has centered on three connected areas: Generative AI, prompt engineering, and agentic workflows. On the Generative AI side, I’ve been building apps on top of large language models — like AI Career Copilot, an LLM resume analyzer powered by the Gemini API from my internship at Apno AI.",
+      "With prompt engineering, I stopped treating prompts like casual guesses and started treating them like specs: a clear role, a defined task, a scoring rubric, a strict output format, and rules. I version my prompts and measure changes, even reverting a v3 prompt when it didn’t do better than v2.",
+      "With agentic workflows, I work with AI agents that plan, build, and test in steps rather than answering one prompt at a time. The tools I mainly use are Codex, Antigravity, and Claude Code — along with scite.ai for research and checking papers — plus my own published set of agent skills, Aaron Intelligence (AI). I still make the key decisions and review everything before it ships.",
+    ],
+    takeaway: "Use AI as a structured tool, not a shortcut: write clear specs, measure the results, and stay responsible for the final decisions.",
+    relatedLink: { label: "See my AI workflow on About", href: "/about#workflow-title" },
+  },
+];
+
 /** Navbar, phone menu and footer links. No "Home": the logo and the "← Home" links cover it. */
 export const navLinks = [
   { href: "/about", label: "About" },
@@ -1081,6 +1167,7 @@ export const navLinks = [
   { href: "/projects", label: "Projects" },
   { href: "/stack", label: "Stack" },
   { href: "/certificates", label: "Certifications" },
+  { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];
 
