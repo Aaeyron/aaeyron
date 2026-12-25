@@ -69,10 +69,10 @@ export const aboutExploring = [
 
 /**
  * /about intro "What I can do": one paragraph on my capabilities (system planning, execution,
- * prompting and testing), with no stack or project names.
+ * prompting and testing) and the main tools I use.
  */
 export const aboutCapabilities =
-  "I start by planning the system: what it needs to do, how the pieces fit together, and what could go wrong, before any code is written. Then I execute in small, clear steps, making the decisions along the way and keeping the work easy to check and change. I treat prompts like specs, with a clear role, a defined task, examples and a strict output format, and I refine them until the results are consistent. And I test everything, prompts included: I set expected results first, try the edge cases, and only keep a change when it measurably does better.";
+  "I start by planning the system: what it needs to do, how the pieces fit together, and what could go wrong, before any code is written. Then I execute in small, clear steps, making the decisions along the way and keeping the work easy to check and change. I treat prompts like specs, with a clear role, a defined task, examples and a strict output format, and I refine them until the results are consistent. And I test everything, prompts included: I set expected results first, try the edge cases, and only keep a change when it measurably does better. The tools I mainly use are Codex, Antigravity, and Claude Code, along with scite.ai for research and checking papers.";
 
 /** Aaron's own published workflow, shown under "How I work with AI" on /about. */
 export const aaronIntelligence = {
