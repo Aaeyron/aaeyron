@@ -176,7 +176,22 @@ export default function About() {
               <ul className="space-y-4 border-l border-line pl-5">
                 {group.tools.map((tool) => (
                   <li key={tool.name} className="grid gap-x-4 gap-y-1 sm:grid-cols-[9.5rem_minmax(0,1fr)]">
-                    <p className="font-semibold text-ink">{tool.name}</p>
+                    <p className="font-semibold text-ink">
+                      <a
+                        href={tool.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex items-center gap-1 text-ink underline underline-offset-4 transition-colors duration-200 hover:text-accent-text focus-visible:text-accent-text"
+                      >
+                        {tool.name}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                        <ArrowUpRight
+                          size={13}
+                          aria-hidden
+                          className="shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        />
+                      </a>
+                    </p>
                     <p className="text-[0.9375rem] leading-[1.65] text-muted">{tool.use}</p>
                   </li>
                 ))}

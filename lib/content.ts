@@ -93,37 +93,37 @@ export const aaronIntelligence = {
  * /about "02 How I work with AI": the tools I use, grouped by the stage of the work, with what
  * I use each one for (Aaron's roles; Grok, GitHub Copilot and GitHub descriptions added).
  */
-export type AiTool = { name: string; use: string };
+export type AiTool = { name: string; use: string; href: string };
 export const aiWorkflow: { stage: string; tools: AiTool[] }[] = [
   {
     stage: "Think",
     tools: [
-      { name: "ChatGPT", use: "Brainstorming ideas and working out how to implement them." },
-      { name: "Grok", use: "Research on current topics, since it searches the web and X in real time, and step-by-step reasoning." },
+      { name: "ChatGPT", use: "Brainstorming ideas and working out how to implement them.", href: "https://chatgpt.com" },
+      { name: "Grok", use: "Research on current topics, since it searches the web and X in real time, and step-by-step reasoning.", href: "https://grok.com" },
     ],
   },
   {
     stage: "Design",
-    tools: [{ name: "Codex", use: "Designing, and gathering references before I build." }],
+    tools: [{ name: "Codex", use: "Designing, and gathering references before I build.", href: "https://openai.com/index/codex" }],
   },
   {
     stage: "Build",
     tools: [
-      { name: "Claude Code", use: "Execution: carrying out the work in the codebase and helping me make the decisions along the way." },
-      { name: "GitHub Copilot", use: "Inline code suggestions and quick help while I type in the editor." },
-      { name: "Antigravity", use: "Extra automated workflows: agents that carry out multi-step tasks across the editor, terminal and browser." },
+      { name: "Claude Code", use: "Execution: carrying out the work in the codebase and helping me make the decisions along the way.", href: "https://claude.com/code" },
+      { name: "GitHub Copilot", use: "Inline code suggestions and quick help while I type in the editor.", href: "https://github.com/features/copilot" },
+      { name: "Antigravity", use: "Extra automated workflows: agents that carry out multi-step tasks across the editor, terminal and browser.", href: "https://antigravity.google" },
     ],
   },
   {
     stage: "Research",
     tools: [
-      { name: "Gemini", use: "Deep research: long, sourced write-ups on a topic." },
-      { name: "scite.ai", use: "Deep research on papers: how a study has been cited, and whether later work supports or contrasts it." },
+      { name: "Gemini", use: "Deep research: long, sourced write-ups on a topic.", href: "https://gemini.google.com" },
+      { name: "scite.ai", use: "Deep research on papers: how a study has been cited, and whether later work supports or contrasts it.", href: "https://scite.ai" },
     ],
   },
   {
     stage: "Ship",
-    tools: [{ name: "GitHub", use: "Where my code lives: version history, branches and pull requests, and the projects I share." }],
+    tools: [{ name: "GitHub", use: "Where my code lives: version history, branches and pull requests, and the projects I share.", href: "https://github.com" }],
   },
 ];
 
