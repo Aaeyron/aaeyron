@@ -9,7 +9,7 @@ import { body, textLink } from "@/components/ui/Article";
 export const metadata: Metadata = {
   title: "Services",
   alternates: { canonical: "/services" },
-  description: `What ${profile.name} can help with: AI and LLM features, full-stack web apps, document processing, mobile apps with AI, AI testing, planning, capstone and thesis support, demo videos, graphic design, Excel and IT support.`,
+  description: `What ${profile.name} can help with: AI and LLM features, full-stack web apps, frontend and backend development, UI/UX design, document processing, mobile apps with AI, AI testing, planning, capstone and thesis support, demo videos, graphic design, Excel and IT support.`,
 };
 
 const slug = (t: string) => t.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");

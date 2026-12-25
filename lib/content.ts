@@ -955,6 +955,33 @@ export const services: Service[] = [
     ],
   },
   {
+    title: "Frontend development",
+    text: "Responsive, easy-to-use web interfaces built to work across desktop and mobile.",
+    includes: [
+      "Pages and reusable components in React, Next.js and Tailwind CSS",
+      "Responsive layouts with HTML, CSS, JavaScript and TypeScript",
+      "Connecting screens to APIs with clear loading and error states",
+    ],
+  },
+  {
+    title: "Backend development",
+    text: "APIs, server logic and databases that keep an app reliable behind the scenes.",
+    includes: [
+      "REST APIs built with FastAPI, Node.js or Django",
+      "Database design and queries with PostgreSQL, MySQL or Supabase",
+      "Input validation, error handling and keeping API keys on the server",
+    ],
+  },
+  {
+    title: "UI/UX design",
+    text: "Clear layouts and user flows designed before any code is written.",
+    includes: [
+      "Wireframes, screen designs and layouts in Figma",
+      "Simple, consistent navigation and user flows",
+      "Mobile-friendly layouts designed for readability and ease of use",
+    ],
+  },
+  {
     title: "PDF and document processing",
     text: "Getting clean text out of the files people actually upload.",
     includes: [
