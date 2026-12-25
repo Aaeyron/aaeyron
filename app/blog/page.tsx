@@ -13,12 +13,8 @@ export const metadata: Metadata = {
 };
 
 /**
- * /blog: short journal entries (lib/content.ts `blogPosts`). Same open, unboxed layout and
- * hairline rows as /services, adjusted for reading:
- * - intro: a short line on the left, and a jump list of every post on the right.
- * - each post: metadata, title and summary on the left (sticky on large screens); full reading
- *   paragraphs and a left-bordered takeaway on the right.
- * - close: the tick-ended rule and contact line used on About and Services.
+ * /blog: preview list of journal entries (lib/content.ts `blogPosts`). Same open, unboxed layout
+ * and hairline rows as /services, with each entry opening its full page at /blog/[slug].
  */
 export default function Blog() {
   return (
@@ -55,58 +51,46 @@ export default function Blog() {
         </nav>
       </div>
 
-      {/* Blog entries: sticky meta/title column on the left, prose on the right */}
+      {/* Blog preview rows */}
       <div className="mt-[var(--section-pad)] border-b border-line">
         {blogPosts.map((post, i) => (
           <article
             key={post.slug}
             id={post.slug}
             aria-labelledby={`${post.slug}-title`}
-            className="grid-12 scroll-mt-28 gap-y-6 border-t border-line py-10 sm:py-14"
+            className="grid-12 scroll-mt-28 gap-y-6 border-t border-line py-10 sm:py-12"
             data-reveal
           >
-            <div className="col-span-4 sm:col-span-8 lg:col-span-4">
-              <div className="lg:sticky lg:top-28">
-                <p className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
-                  <span className="text-ink">{post.tag}</span>{" "}
-                  <span aria-hidden className="text-line-strong">/</span>{" "}
-                  <time dateTime={post.dateIso}>{post.date}</time>
-                </p>
-                <h2
-                  id={`${post.slug}-title`}
-                  className="mt-3 text-2xl font-semibold leading-tight tracking-[-0.02em] text-ink sm:text-[1.75rem]"
-                >
-                  {post.title}
-                </h2>
-                <p className="mt-3 max-w-[36ch] text-[0.9375rem] leading-[1.65] text-muted">{post.summary}</p>
-                <p className={`${caption} mt-4`}>{post.readTime}</p>
-                {post.relatedLink && (
-                  <div className="mt-3">
-                    <Link href={post.relatedLink.href} className={textLink}>
-                      {post.relatedLink.label}
-                      <ArrowRight
-                        size={16}
-                        aria-hidden
-                        className="transition-transform duration-200 group-hover:translate-x-0.5"
-                      />
-                    </Link>
-                  </div>
-                )}
-              </div>
+            <div className="col-span-4 sm:col-span-8 lg:col-span-5">
+              <p className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
+                <span className="text-ink">{post.tag}</span>{" "}
+                <span aria-hidden className="text-line-strong">/</span>{" "}
+                <time dateTime={post.dateIso}>{post.date}</time>
+              </p>
+              <h2
+                id={`${post.slug}-title`}
+                className="mt-3 text-2xl font-semibold leading-tight tracking-[-0.02em] text-ink sm:text-[1.75rem]"
+              >
+                {post.title}
+              </h2>
+              <p className={`${caption} mt-3`}>{post.readTime}</p>
             </div>
 
-            <div className="col-span-4 sm:col-span-8 lg:col-span-7 lg:col-start-6">
-              <LabelRule className="mb-5">Entry 0{i + 1}</LabelRule>
-              <div className="space-y-5">
-                {post.paragraphs.map((paragraph) => (
-                  <p key={paragraph} className={`${body} leading-[1.75] text-ink`}>
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-              <div className="mt-7 border-l border-line-strong pl-5">
-                <p className={caption}>Takeaway</p>
-                <p className="mt-2 max-w-[60ch] text-[0.9375rem] leading-[1.65] text-muted">{post.takeaway}</p>
+            <div className="col-span-4 sm:col-span-8 lg:col-span-6 lg:col-start-7">
+              <LabelRule className="mb-3">Entry 0{i + 1}</LabelRule>
+              <p className="max-w-[60ch] text-[0.9375rem] font-medium leading-[1.65] text-ink">{post.summary}</p>
+              <p className="mt-2 line-clamp-3 max-w-[60ch] text-[0.9375rem] leading-[1.65] text-muted">
+                {post.paragraphs[0]}
+              </p>
+              <div className="mt-4">
+                <Link href={`/blog/${post.slug}`} className={textLink}>
+                  View details <span className="sr-only">: {post.title}</span>
+                  <ArrowRight
+                    size={16}
+                    aria-hidden
+                    className="transition-transform duration-200 group-hover:translate-x-0.5"
+                  />
+                </Link>
               </div>
             </div>
           </article>
