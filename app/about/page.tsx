@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { aaronIntelligence, aboutCapabilities, aboutExploring, aboutFocus, aboutMe, aiWorkflow, contactLinks, profile, resumeUrl } from "@/lib/content";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { aaronIntelligence, aboutCapabilities, aboutExploring, aboutFocus, aboutMe, aiWorkflow, contactLinks, profile, resumeUrl, type FocusItem } from "@/lib/content";
 import aboutPhoto from "@/public/images/profile/about.jpg";
 import HomeLink from "@/components/ui/HomeLink";
 import PhotoFrame from "@/components/ui/PhotoFrame";
@@ -22,7 +22,7 @@ const introLinks = [
 ];
 
 /** Titles down a vertical rail, each running into a connector line and a bracket with its text. */
-function RailList({ items }: { items: { title: string; text: string }[] }) {
+function RailList({ items }: { items: FocusItem[] }) {
   return (
     <ol className="relative max-w-4xl">
       <span aria-hidden className="absolute bottom-2 left-[5px] top-2 w-px bg-line-strong" />
@@ -33,7 +33,28 @@ function RailList({ items }: { items: { title: string; text: string }[] }) {
             {item.title}
             <span aria-hidden className="hidden h-px flex-1 bg-line-strong md:block" />
           </h3>
-          <p className="border-l border-line pl-5 text-[0.9375rem] leading-[1.65] text-muted">{item.text}</p>
+          <div className="border-l border-line pl-5">
+            <p className="text-[0.9375rem] leading-[1.65] text-muted">{item.text}</p>
+            {item.source && (
+              <p className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span className={caption}>Source:</span>
+                <a
+                  href={item.source.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-1 text-[0.875rem] font-medium text-ink underline underline-offset-4 transition-colors duration-200 hover:text-accent-text focus-visible:text-accent-text"
+                >
+                  {item.source.label}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                  <ArrowUpRight
+                    size={13}
+                    aria-hidden
+                    className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
+                </a>
+              </p>
+            )}
+          </div>
         </li>
       ))}
     </ol>

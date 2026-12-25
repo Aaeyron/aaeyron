@@ -32,22 +32,30 @@ export const aboutMe = {
   ],
 };
 
+export type FocusItem = { title: string; text: string; source?: { label: string; href: string } };
+
 /**
  * /about "01 Focus": what I'm focused on. Facts come from the AI Career Copilot case study
  * (Gemini API, prompt structure, versioned prompts) and from aaronIntelligence / aiWorkflow below (agents and skills).
  */
-export const aboutFocus = [
+export const aboutFocus: FocusItem[] = [
   {
     title: "Generative AI",
     text: "Building apps on top of large language models. My latest is AI Career Copilot, an LLM resume analyzer that runs on the Gemini API.",
+    source: { label: "IBM Think", href: "https://www.ibm.com/think/topics/generative-ai" },
   },
   {
     title: "Prompt engineering",
     text: "Treating a prompt like a spec: a role, the task, a scoring rubric, an output format and rules. I version my prompts and measure them, and I reverted a v3 that did no better than v2.",
+    source: {
+      label: "OpenAI API Docs",
+      href: "https://developers.openai.com/api/docs/guides/prompt-engineering?api-mode=responses",
+    },
   },
   {
     title: "Agentic workflow",
     text: "Working with AI agents that plan, build and test in steps, not just answer a single prompt. I use Claude Code and Antigravity with agent skills I made myself, and I make the key decisions and check the work before it ships.",
+    source: { label: "IBM Think", href: "https://www.ibm.com/think/topics/agentic-workflows" },
   },
 ];
 
