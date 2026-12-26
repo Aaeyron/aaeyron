@@ -1,5 +1,5 @@
 import Image, { type StaticImageData } from "next/image";
-import { CornerMarks } from "./primitives";
+import { CornerMarks, FrameBorderDraw } from "./primitives";
 
 /**
  * Shared frame for profile photos (home hero, 05 Focus, Experience): an outer 1px frame with
@@ -34,7 +34,8 @@ export default function PhotoFrame({
   return (
     <figure className={`group relative ${className}`}>
       <CornerMarks />
-      <div className="field-frame card relative border border-line bg-bg p-3 transition-colors duration-200 hover:border-line-strong">
+      <div className="frame-reveal field-frame card relative border border-line bg-bg p-3 transition-colors duration-200 hover:border-line-strong">
+        <FrameBorderDraw />
         <span
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(135deg,var(--lines)_0_1px,transparent_1px_6px)]"

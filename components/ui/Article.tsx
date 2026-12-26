@@ -2,7 +2,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 import type { ProductBullet } from "@/lib/content";
-import { CornerMarks } from "./primitives";
+import { CornerMarks, FrameBorderDraw } from "./primitives";
 
 /**
  * Open (unboxed) building blocks for the detail pages: AI Career Copilot, TactileLens and each
@@ -61,6 +61,7 @@ export function ImageFrame({
   fit = "object-cover object-top",
   priority = false,
   label,
+  fig,
   className = "",
 }: {
   src: string;
@@ -71,6 +72,8 @@ export function ImageFrame({
   priority?: boolean;
   /** Optional minimalist caption bar at the bottom of the frame (matching PhotoFrame). */
   label?: string;
+  /** Optional technical-drawing annotation on the top border, e.g. "PRJ. 01" or "CERT. 01". */
+  fig?: string;
   className?: string;
 }) {
   const isContained = fit.includes("object-contain");
@@ -78,12 +81,18 @@ export function ImageFrame({
   return (
     <figure className={`group relative ${className}`}>
       <CornerMarks inset="-5px" />
-      <div className="field-frame card relative border border-line bg-bg p-3 transition-colors duration-200 hover:border-line-strong">
+      <div className="frame-reveal field-frame card relative border border-line bg-bg p-3 transition-colors duration-200 hover:border-line-strong">
+        <FrameBorderDraw />
         {/* Fine diagonal drafting pattern in the outer mat ring (matches PhotoFrame). */}
         <span
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(135deg,var(--lines)_0_1px,transparent_1px_6px)]"
         />
+        {fig && (
+          <span aria-hidden className="annot right-4 top-0 -translate-y-1/2">
+            {fig}
+          </span>
+        )}
 
         <div
           className={`relative ${aspect} overflow-hidden border border-[var(--field-line)] bg-surface ${
@@ -111,7 +120,7 @@ export function ImageFrame({
         </div>
 
         {label && (
-          <figcaption className="relative mt-2.5 flex items-center gap-3 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-muted">
+          <figcaption className="relative mt-3 flex items-center gap-3 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-muted">
             <span className="truncate">{label}</span>
             <span aria-hidden className="h-px flex-1 bg-line" />
             <span aria-hidden className="size-1.5 shrink-0 bg-ink" />

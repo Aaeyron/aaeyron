@@ -12,9 +12,11 @@ import { ExternalLink, ImageFrame, textLink } from "../ui/Article";
  */
 export default function CertificateCard({
   cert,
+  index,
   headingLevel = "h3",
 }: {
   cert: Certificate;
+  index?: number;
   /** h2 on /certificates (directly under the page h1), h3 inside the home section. */
   headingLevel?: "h2" | "h3";
 }) {
@@ -33,6 +35,7 @@ export default function CertificateCard({
           aspect="aspect-[1.3]"
           fit="object-contain"
           label={cert.date}
+          fig={index !== undefined ? `Cert. ${String(index + 1).padStart(2, "0")}` : "Cert."}
           sizes="(min-width: 1024px) 310px, 310px"
           className="w-full max-w-[310px] self-start"
         />
@@ -70,9 +73,9 @@ export default function CertificateCard({
 export function CertificateList({ certs, headingLevel }: { certs: Certificate[]; headingLevel?: "h2" | "h3" }) {
   return (
     <ol className="grid gap-[var(--block-gap)]">
-      {certs.map((cert) => (
+      {certs.map((cert, i) => (
         <li key={cert.id} data-reveal>
-          <CertificateCard cert={cert} headingLevel={headingLevel} />
+          <CertificateCard cert={cert} index={i} headingLevel={headingLevel} />
         </li>
       ))}
     </ol>

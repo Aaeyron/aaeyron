@@ -18,7 +18,7 @@ type Props = {
  * Text: status line, title, category, description, then "View details" (when the project has
  * its own page), "View live site" and "View on GitHub" as text links with arrows.
  */
-export default function SelectedProjectCard({ project, wide = false }: Props) {
+export default function SelectedProjectCard({ project, index, wide = false }: Props) {
   return (
     <article id={project.slug} aria-labelledby={`sp-${project.slug}`} className="flex w-full flex-col">
       <LabelRule className="mb-8">
@@ -31,6 +31,7 @@ export default function SelectedProjectCard({ project, wide = false }: Props) {
             src={project.image.src}
             alt={project.image.alt}
             label="Preview"
+            fig={`Prj. ${String(index + 1).padStart(2, "0")}`}
             sizes={wide ? "(min-width: 1024px) 480px, 100vw" : "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"}
             className={wide ? "w-full max-w-[480px]" : ""}
           />

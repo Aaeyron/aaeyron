@@ -63,6 +63,33 @@ export function CornerMarks({ hover = false, inset = "-5px" }: { hover?: boolean
 }
 
 /**
+ * Self-drawing 1px SVG perimeter stroke for PhotoFrame and ImageFrame.
+ * Animates stroke-dashoffset 1 → 0 when its parent .enter or [data-reveal].is-visible triggers.
+ */
+export function FrameBorderDraw() {
+  return (
+    <svg
+      aria-hidden
+      focusable="false"
+      viewBox="0 0 100 100"
+      preserveAspectRatio="none"
+      fill="none"
+      className="pointer-events-none absolute -inset-px z-20 h-[calc(100%+2px)] w-[calc(100%+2px)]"
+    >
+      <rect
+        x="0.5"
+        y="0.5"
+        width="99"
+        height="99"
+        pathLength={1}
+        vectorEffect="non-scaling-stroke"
+        className="frame-stroke"
+      />
+    </svg>
+  );
+}
+
+/**
  * Section label: plain bold text followed by a thin grey rule that draws in (no box, no number).
  * `size="lg"` when the label is the section's only title (e.g. About's "Focus"); the default is a
  * smaller label above a heading or a group. Decorative rule is aria-hidden.

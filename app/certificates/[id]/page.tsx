@@ -53,6 +53,7 @@ export default async function CertificateDetail({ params }: { params: Promise<{ 
   const cert = findCert((await params).id);
   if (!cert) notFound();
 
+  const certIndex = certifications.findIndex((c) => c.id === cert.id);
   const links = [
     ...(cert.credentialUrl ? [{ label: cert.credentialLabel ?? "Verify credential", href: cert.credentialUrl }] : []),
     ...(cert.links ?? []),
@@ -84,6 +85,7 @@ export default async function CertificateDetail({ params }: { params: Promise<{ 
           aspect="aspect-[1.3]"
           fit="object-contain"
           label={cert.date}
+          fig={`Cert. ${String(certIndex + 1).padStart(2, "0")}`}
           priority
           sizes="(min-width: 1024px) 640px, 100vw"
           className="self-start lg:col-span-7"

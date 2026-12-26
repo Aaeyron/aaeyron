@@ -698,6 +698,32 @@ html:has(dialog[open]) {
     clip-path: inset(0 0 0 0);
   }
 }
+@keyframes frame-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+    box-shadow: 0 0 0 transparent;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    box-shadow: var(--shadow-card);
+  }
+}
+@keyframes border-draw {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0.95;
+  }
+  75% {
+    stroke-dashoffset: 0;
+    opacity: 0.85;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
 @keyframes img-scan-sweep {
   0% {
     opacity: 0;
@@ -728,13 +754,21 @@ html:has(dialog[open]) {
   animation: draw-x var(--motion-dur) var(--ease-out) both;
   animation-delay: calc(var(--enter-i, 0) * var(--motion-stagger) + var(--motion-draw-delay));
 }
+.enter .frame-reveal {
+  animation: frame-in 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--enter-i, 0) * var(--motion-stagger));
+}
+.enter .frame-stroke {
+  animation: border-draw 820ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--enter-i, 0) * var(--motion-stagger) + 40ms);
+}
 .enter .img-reveal {
   animation: img-unveil 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(var(--enter-i, 0) * var(--motion-stagger) + 120ms);
+  animation-delay: calc(var(--enter-i, 0) * var(--motion-stagger) + 220ms);
 }
 .enter .img-scan {
   animation: img-scan-sweep 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(var(--enter-i, 0) * var(--motion-stagger) + 120ms);
+  animation-delay: calc(var(--enter-i, 0) * var(--motion-stagger) + 220ms);
 }
 
 /* 2 · Scroll reveal */
@@ -772,7 +806,34 @@ html.reveal-ready [data-reveal].is-visible .draw-x {
   transform: none;
 }
 
-/* 3b · Image shutter reveal (bottom-to-top exposure wipe + focus pull + scan hairline) */
+/* 3b · Frame placeholder + Border draw + Image shutter reveal */
+.frame-stroke {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+html.reveal-ready [data-reveal] .frame-reveal {
+  opacity: 0;
+  transform: translateY(12px) scale(0.97);
+  box-shadow: 0 0 0 transparent;
+  transition:
+    opacity 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color var(--dur-fast) var(--ease-out);
+  transition-delay: calc(var(--reveal-i, 0) * var(--motion-stagger));
+}
+html.reveal-ready [data-reveal].is-visible .frame-reveal {
+  opacity: 1;
+  transform: none;
+  box-shadow: var(--shadow-card);
+}
+html.reveal-ready [data-reveal].is-visible .frame-stroke {
+  animation: border-draw 820ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--reveal-i, 0) * var(--motion-stagger) + 40ms);
+}
 .img-reveal {
   will-change: clip-path, transform, opacity;
 }
@@ -808,7 +869,7 @@ html.reveal-ready [data-reveal] .img-reveal {
     clip-path 760ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 760ms cubic-bezier(0.22, 1, 0.36, 1),
     opacity 540ms var(--ease-out);
-  transition-delay: calc(var(--reveal-i, 0) * var(--motion-stagger) + 120ms);
+  transition-delay: calc(var(--reveal-i, 0) * var(--motion-stagger) + 220ms);
 }
 html.reveal-ready [data-reveal].is-visible .img-reveal {
   opacity: 1;
@@ -817,13 +878,14 @@ html.reveal-ready [data-reveal].is-visible .img-reveal {
 }
 html.reveal-ready [data-reveal].is-visible .img-scan {
   animation: img-scan-sweep 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(var(--reveal-i, 0) * var(--motion-stagger) + 120ms);
+  animation-delay: calc(var(--reveal-i, 0) * var(--motion-stagger) + 220ms);
 }
 
 /* Safety net: if JS fails to boot, reveal everything after 2.5s. */
 html.reveal-ready:not(.reveal-js) [data-reveal],
 html.reveal-ready:not(.reveal-js) [data-reveal] .corner,
 html.reveal-ready:not(.reveal-js) [data-reveal] .draw-x,
+html.reveal-ready:not(.reveal-js) [data-reveal] .frame-reveal,
 html.reveal-ready:not(.reveal-js) [data-reveal] .img-reveal {
   animation: reveal-fallback 0s linear 2.5s forwards;
 }
@@ -860,6 +922,7 @@ html.reveal-ready:not(.reveal-js) [data-reveal] .img-reveal {
   [data-reveal],
   [data-reveal] .corner,
   [data-reveal] .draw-x,
+  [data-reveal] .frame-reveal,
   [data-reveal] .img-reveal {
     opacity: 1 !important;
     transform: none !important;
@@ -868,12 +931,16 @@ html.reveal-ready:not(.reveal-js) [data-reveal] .img-reveal {
   .enter,
   .enter .corner,
   .enter .draw-x,
+  .enter .frame-reveal,
+  .enter .frame-stroke,
   .enter .img-reveal,
+  .frame-stroke,
   .img-scan,
   .page-in,
   .nav-enter {
     animation: none !important;
   }
+  .frame-stroke,
   .img-scan {
     display: none;
   }

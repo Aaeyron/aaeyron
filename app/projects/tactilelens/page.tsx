@@ -59,6 +59,7 @@ export default function TactileLensPage() {
             src={project.image.src}
             alt={project.image.alt}
             label={project.title}
+            fig="Prj. 01"
             priority
             sizes="(min-width: 1024px) 896px, 100vw"
           />
