@@ -75,30 +75,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ success: true, provider: "resend" });
   }
 
-  // Graceful fallback to Web3Forms if RESEND_API_KEY has not been added yet.
-  const web3Key = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
-  if (web3Key) {
-    const res = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        access_key: web3Key,
-        subject: `New message from aaeyron.tech: ${sanitizeHeader(subject)}`,
-        from_name: "aaeyron.tech contact form",
-        replyto: sanitizeHeader(email),
-        name: `${firstName} ${lastName}`,
-        email,
-        phone: phone || "Not given",
-        topic: subject,
-        message,
-        botcheck: false,
-      }),
-    });
-    const data = (await res.json().catch(() => null)) as { success?: boolean } | null;
-    if (!res.ok || !data?.success) {
-      return NextResponse.json({ success: false, error: "Failed to deliver email." }, { status: 502 });
-    }
-    return NextResponse.json({ success: true, provider: "web3forms" });
+  // No RESEND_API_KEY yet: tell the browser to fall back to Web3Forms directly (Web3Forms free tier
+  // blocks server-side requests via Cloudflare, so the fallback must run in the browser).
+  if (process.env.NEXT_PUBLIC_WEB3FORMS_KEY) {
+    return NextResponse.json({ success: false, fallback: "web3forms" }, { status: 200 });
   }
 
   console.warn("[contact] Neither RESEND_API_KEY nor NEXT_PUBLIC_WEB3FORMS_KEY is configured.");

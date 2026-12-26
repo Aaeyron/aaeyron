@@ -9,6 +9,8 @@ const MESSAGE_MIN = 10;
 const MESSAGE_MAX = 1000;
 const COOLDOWN_S = 30;
 const ENDPOINT = "/api/contact";
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
 const DEV = process.env.NODE_ENV === "development";
 
 type Values = { firstName: string; lastName: string; email: string; phone: string; subject: string; message: string };
@@ -110,22 +112,54 @@ export default function ContactForm() {
 
     setStatus("sending");
     try {
+      const payload = {
+        firstName: values.firstName.trim(),
+        lastName: values.lastName.trim(),
+        email: values.email.trim(),
+        phone: values.phone.trim(),
+        subject: values.subject.trim(),
+        message: values.message.trim(),
+        botcheck: "",
+      };
+
       const res = await fetch(ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          firstName: values.firstName.trim(),
-          lastName: values.lastName.trim(),
-          email: values.email.trim(),
-          phone: values.phone.trim(),
-          subject: values.subject.trim(),
-          message: values.message.trim(),
-          botcheck: "",
-        }),
+        body: JSON.stringify(payload),
       });
-      const data = (await res.json().catch(() => null)) as { success?: boolean } | null;
-      if (!res.ok || !data?.success) throw new Error(`Contact API responded ${res.status}`);
-      finishSuccess();
+      const data = (await res.json().catch(() => null)) as { success?: boolean; fallback?: string } | null;
+
+      if (res.ok && data?.success) {
+        finishSuccess();
+        return;
+      }
+
+      // If RESEND_API_KEY isn't configured yet, submit directly to Web3Forms from the browser.
+      if (data?.fallback === "web3forms" && WEB3FORMS_KEY) {
+        const w3Res = await fetch(WEB3FORMS_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: `New message from aaeyron.tech: ${payload.subject}`,
+            from_name: "aaeyron.tech contact form",
+            replyto: payload.email,
+            name: `${payload.firstName} ${payload.lastName}`,
+            email: payload.email,
+            phone: payload.phone || "Not given",
+            topic: payload.subject,
+            message: payload.message,
+            botcheck: false,
+          }),
+        });
+        const w3Data = (await w3Res.json().catch(() => null)) as { success?: boolean } | null;
+        if (w3Res.ok && w3Data?.success) {
+          finishSuccess();
+          return;
+        }
+      }
+
+      throw new Error(`Contact API responded ${res.status}`);
     } catch (err) {
       if (DEV) console.error("[contact] send failed:", err);
       setStatus("error"); // entered text is kept
