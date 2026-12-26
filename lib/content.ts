@@ -186,7 +186,7 @@ export const contactLinks: ContactLink[] = [
 ];
 
 /** Social media (footer icons). Separate from the GitHub / LinkedIn / Email contact links. */
-export type SocialLink = { id: "facebook" | "instagram" | "tiktok" | "x" | "discord"; label: string; href: string };
+export type SocialLink = { id: "facebook" | "instagram" | "tiktok" | "x" | "discord" | "youtube"; label: string; href: string };
 
 export const socialLinks: SocialLink[] = [
   { id: "facebook", label: "Facebook", href: "https://www.facebook.com/Aaeyronn" },
@@ -194,6 +194,7 @@ export const socialLinks: SocialLink[] = [
   { id: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@aaeyron_" },
   { id: "x", label: "X (Twitter)", href: "https://x.com/aaron_seth14842" },
   { id: "discord", label: "Discord", href: "https://discordapp.com/users/492283894402514952" },
+  { id: "youtube", label: "YouTube", href: "https://www.youtube.com/@aaronsethnagtalon" },
 ];
 
 export const githubUser = "Aaeyron";
