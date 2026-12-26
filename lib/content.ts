@@ -29,6 +29,7 @@ export const aboutMe = {
     "I work on web apps, mobile apps, backends, and databases. I care about making software that is simple and easy to use.",
     "I wrote my first “Hello, World!” on August 11, 2023, and I’ve learned best by building ever since. Every project teaches me something new, and I try to do better on the next one.",
     "Right now, I’m looking for internships, collaborations and other opportunities where I can contribute and keep learning.",
+    "I also want to connect with fellow students who love building things. Whether you want to share ideas, talk about careers and ways to improve, or just be part of a small online group where we can learn and grow together, I’d be happy to connect.",
   ],
 };
 
