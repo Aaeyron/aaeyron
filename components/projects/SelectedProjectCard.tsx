@@ -25,12 +25,14 @@ export default function SelectedProjectCard({ project, wide = false }: Props) {
         {project.label ?? "Project"}
       </LabelRule>
 
-      <div className={`grid gap-8 ${wide && project.image ? "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-14" : ""}`}>
+      <div className={`grid gap-8 ${wide && project.image ? "lg:grid-cols-[min(45%,480px)_minmax(0,1fr)] lg:items-center lg:gap-12" : ""}`}>
         {project.image && (
           <ImageFrame
             src={project.image.src}
             alt={project.image.alt}
-            sizes={wide ? "(min-width: 1024px) 55vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"}
+            label="Preview"
+            sizes={wide ? "(min-width: 1024px) 480px, 100vw" : "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"}
+            className={wide ? "w-full max-w-[480px]" : ""}
           />
         )}
 

@@ -54,8 +54,14 @@ export default function TactileLensPage() {
       </SectionHeader>
 
       {project.image && (
-        <div data-reveal>
-          <ImageFrame src={project.image.src} alt={project.image.alt} priority sizes="(min-width: 1280px) 1200px, 100vw" />
+        <div className="max-w-4xl" data-reveal>
+          <ImageFrame
+            src={project.image.src}
+            alt={project.image.alt}
+            label={project.title}
+            priority
+            sizes="(min-width: 1024px) 896px, 100vw"
+          />
         </div>
       )}
 

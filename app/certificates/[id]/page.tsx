@@ -83,6 +83,7 @@ export default async function CertificateDetail({ params }: { params: Promise<{ 
           alt={cert.alt}
           aspect="aspect-[1.3]"
           fit="object-contain"
+          label={cert.date}
           priority
           sizes="(min-width: 1024px) 640px, 100vw"
           className="self-start lg:col-span-7"

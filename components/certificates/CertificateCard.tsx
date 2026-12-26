@@ -26,14 +26,15 @@ export default function CertificateCard({
       {/* A plain hairline separates each certificate (no number or tag). */}
       <span aria-hidden className="mb-8 block h-px bg-line-strong" />
 
-      <div className="grid gap-8 lg:grid-cols-[min(36%,400px)_minmax(0,1fr)] lg:gap-14">
+      <div className="grid gap-8 lg:grid-cols-[min(28%,310px)_minmax(0,1fr)] lg:gap-12">
         <ImageFrame
           src={cert.image}
           alt={cert.alt}
           aspect="aspect-[1.3]"
           fit="object-contain"
-          sizes="(min-width: 1024px) 380px, 420px"
-          className="max-w-[420px] self-start"
+          label={cert.date}
+          sizes="(min-width: 1024px) 310px, 310px"
+          className="w-full max-w-[310px] self-start"
         />
 
         <div className="flex min-w-0 flex-col">

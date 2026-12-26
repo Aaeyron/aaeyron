@@ -52,7 +52,7 @@ export function Bullet({ item }: { item: ProductBullet }) {
   );
 }
 
-/** The one framed element: a screenshot or certificate image in a bordered box with corner marks. */
+/** The one framed element: a screenshot or certificate image in a bordered drafting frame with corner marks. */
 export function ImageFrame({
   src,
   alt,
@@ -60,6 +60,7 @@ export function ImageFrame({
   aspect = "aspect-[16/10]",
   fit = "object-cover object-top",
   priority = false,
+  label,
   className = "",
 }: {
   src: string;
@@ -68,14 +69,53 @@ export function ImageFrame({
   aspect?: string;
   fit?: string;
   priority?: boolean;
+  /** Optional minimalist caption bar at the bottom of the frame (matching PhotoFrame). */
+  label?: string;
   className?: string;
 }) {
+  const isContained = fit.includes("object-contain");
+
   return (
-    <figure className={`field-frame card relative border border-line bg-bg p-2.5 ${className}`}>
-      <CornerMarks inset="-4px" />
-      <span aria-hidden className="tex tex-lines" />
-      <div className={`relative ${aspect} overflow-hidden border border-[var(--field-line)] bg-surface`}>
-        <Image src={src} alt={alt} fill priority={priority} sizes={sizes} className={fit} />
+    <figure className={`relative ${className}`}>
+      <CornerMarks inset="-5px" />
+      <div className="field-frame card relative border border-line bg-bg p-3 transition-colors duration-200 hover:border-line-strong">
+        {/* Fine diagonal drafting pattern in the outer mat ring (matches PhotoFrame). */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(135deg,var(--lines)_0_1px,transparent_1px_6px)]"
+        />
+
+        <div
+          className={`relative ${aspect} overflow-hidden border border-[var(--field-line)] bg-surface ${
+            isContained ? "p-2" : ""
+          }`}
+        >
+          {/* Subtle placeholder grid & crosshair visible behind the image while loading or around contained edges. */}
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--lines)_1px,transparent_1px),linear-gradient(to_bottom,var(--lines)_1px,transparent_1px)] bg-[size:20px_20px] opacity-60"
+          />
+          <span
+            aria-hidden
+            className="pointer-events-none absolute left-1/2 top-1/2 h-px w-6 -translate-x-1/2 -translate-y-1/2 bg-line-strong opacity-60"
+          />
+          <span
+            aria-hidden
+            className="pointer-events-none absolute left-1/2 top-1/2 h-6 w-px -translate-x-1/2 -translate-y-1/2 bg-line-strong opacity-60"
+          />
+
+          <div className="relative h-full w-full">
+            <Image src={src} alt={alt} fill priority={priority} sizes={sizes} className={fit} />
+          </div>
+        </div>
+
+        {label && (
+          <figcaption className="relative mt-2.5 flex items-center gap-3 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-muted">
+            <span className="truncate">{label}</span>
+            <span aria-hidden className="h-px flex-1 bg-line" />
+            <span aria-hidden className="size-1.5 shrink-0 bg-ink" />
+          </figcaption>
+        )}
       </div>
     </figure>
   );
