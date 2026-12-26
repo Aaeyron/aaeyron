@@ -1,7 +1,7 @@
-import { Suspense } from "react";
+import { Suspense, type CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { getGitHubContributions, githubProfile } from "@/lib/github-contributions";
-import { Highlight, Panel, SectionHeader } from "../ui/primitives";
+import { FrameBorderDraw, Highlight, Panel, SectionHeader } from "../ui/primitives";
 import GitHubDetails from "./GitHubDetails";
 
 const cell = 12;
@@ -73,17 +73,21 @@ async function ContributionCalendar() {
           {days.map((day) => {
             const date = new Date(`${day.date}T00:00:00Z`);
             const week = Math.floor((date.getTime() - start) / (7 * dayMs));
+            const dayOfWeek = date.getUTCDay();
+            const delayMs = week * 14 + dayOfWeek * 22;
             return (
               <rect
                 key={day.date}
                 x={left + week * step}
-                y={top + date.getUTCDay() * step}
+                y={top + dayOfWeek * step}
                 width={cell}
                 height={cell}
                 rx={1}
                 fill={colors[day.level]}
                 stroke="var(--line)"
                 strokeWidth={0.5}
+                className={day.level > 0 ? "contrib-cell contrib-active" : "contrib-cell"}
+                style={{ "--cell-delay": `${delayMs}ms` } as CSSProperties}
               >
                 <title>{`${day.count} ${day.count === 1 ? "contribution" : "contributions"} on ${dateFormat.format(date)}`}</title>
               </rect>
@@ -122,7 +126,8 @@ export default function GitHubContributions() {
           <p>A look at my contributions as I build projects, practise new skills, and keep learning.</p>
         </SectionHeader>
         <div data-reveal>
-          <Panel className="p-5 sm:p-8">
+          <Panel className="frame-reveal p-5 sm:p-8">
+            <FrameBorderDraw />
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4 font-mono text-xs text-muted">
               <span className="text-ink">{githubProfile.handle}</span>
               <span>Contribution activity</span>
