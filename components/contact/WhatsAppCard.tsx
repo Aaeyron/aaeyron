@@ -1,12 +1,13 @@
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { profile } from "@/lib/content";
-import { LabelRule } from "../ui/primitives";
+import { FrameBorderDraw, LabelRule } from "../ui/primitives";
 
 /** "Chat with me directly": WhatsApp quick contact beside the form. Same plain rectangle as the form
- * (no corner marks, tags or shadow), with the link bordered like a form field. */
+ * (no corner marks, tags or shadow), with a geometric wipe + self-drawing border on entry. */
 export default function WhatsAppCard() {
   return (
-    <div data-reveal className="min-w-0 border border-line-strong bg-bg p-5 sm:p-8">
+    <div className="contact-box-side relative min-w-0 border border-line-strong bg-bg p-5 sm:p-8">
+      <FrameBorderDraw />
       <LabelRule as="h2" size="lg">
         Chat with me directly
       </LabelRule>
@@ -17,9 +18,13 @@ export default function WhatsAppCard() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Message me on WhatsApp at ${profile.whatsapp.display} (opens in a new tab)`}
-        className="sharp group mt-8 flex min-h-12 items-center gap-4 border border-muted px-3.5 py-3 text-ink transition-[border-color] duration-200 hover:border-ink"
+        className="sharp group relative mt-8 flex min-h-12 items-center gap-4 border border-muted px-3.5 py-3 text-ink transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-ink"
       >
-        <MessageCircle size={20} aria-hidden className="shrink-0" />
+        <span
+          aria-hidden
+          className="absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 bg-ink transition-transform duration-300 ease-out group-hover:scale-x-100"
+        />
+        <MessageCircle size={20} aria-hidden className="shrink-0 transition-transform duration-200 group-hover:scale-110" />
         <span className="min-w-0 flex-1">
           <span className="block font-semibold leading-tight">Message me on WhatsApp</span>
           <span className="mt-1 block text-sm text-muted">{profile.whatsapp.display}</span>

@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { profile } from "@/lib/content";
-import { LabelRule } from "../ui/primitives";
+import { FrameBorderDraw, LabelRule } from "../ui/primitives";
 
 const MESSAGE_MIN = 10;
 const MESSAGE_MAX = 1000;
@@ -202,10 +202,10 @@ export default function ContactForm() {
   );
 
   return (
-    <div data-reveal className="min-w-0">
-      {/* One plain rectangle holds the whole form (no corner marks, tags or shadow); inside, the
-          each field is one plain rectangle too. */}
-      <div className="contact-form border border-line-strong bg-bg p-5 sm:p-8">
+    <div className="contact-box min-w-0">
+      {/* One plain rectangle holds the whole form; a self-drawing border traces its perimeter on entry. */}
+      <div className="contact-form relative border border-line-strong bg-bg p-5 sm:p-8">
+        <FrameBorderDraw />
         <LabelRule as="h2" size="lg">
           Send a message
         </LabelRule>
