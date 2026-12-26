@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { FaFacebookF, FaInstagram, FaTiktok } from "react-icons/fa";
+import { FaDiscord, FaFacebookF, FaInstagram, FaTiktok } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { profile, socialLinks, type SocialLink } from "@/lib/content";
 import { CornerMarks, LabelRule } from "../ui/primitives";
@@ -9,6 +9,7 @@ const icons: Record<SocialLink["id"], ComponentType<{ size?: number; "aria-hidde
   instagram: FaInstagram,
   tiktok: FaTiktok,
   x: FaXTwitter,
+  discord: FaDiscord,
 };
 
 const firstName = profile.shortName.split(" ")[0];
