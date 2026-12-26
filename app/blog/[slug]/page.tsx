@@ -34,7 +34,7 @@ function BackLink({ className = "" }: { className?: string }) {
 }
 
 /**
- * /blog/[slug]: full reading view for one blog entry, opened from "View details" on /blog.
+ * /blog/[slug]: full reading view for one blog entry, opened from "Read full story" on /blog.
  * Open layout (no cards), same building blocks as /certificates/[id] and /projects/tactilelens.
  * Not in the nav, so the navbar keeps Blog active (isActivePath matches /blog/*).
  */

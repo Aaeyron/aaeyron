@@ -84,7 +84,7 @@ export default function Blog() {
               </p>
               <div className="mt-4">
                 <Link href={`/blog/${post.slug}`} className={textLink}>
-                  View details <span className="sr-only">: {post.title}</span>
+                  Read full story <span className="sr-only">: {post.title}</span>
                   <ArrowRight
                     size={16}
                     aria-hidden
