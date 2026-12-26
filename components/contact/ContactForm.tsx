@@ -8,10 +8,7 @@ import { LabelRule } from "../ui/primitives";
 const MESSAGE_MIN = 10;
 const MESSAGE_MAX = 1000;
 const COOLDOWN_S = 30;
-const ENDPOINT = "https://api.web3forms.com/submit";
-// Inlined at build time (public by design: Web3Forms keys are meant for the browser). If it's
-// missing the form shows its error state; it never opens the visitor's email app.
-const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+const ENDPOINT = "/api/contact";
 const DEV = process.env.NODE_ENV === "development";
 
 type Values = { firstName: string; lastName: string; email: string; phone: string; subject: string; message: string };
@@ -35,9 +32,6 @@ function validate(v: Values): Errors {
   else if (len < MESSAGE_MIN) e.message = `Please write at least ${MESSAGE_MIN} characters`;
   return e;
 }
-
-const fullName = (v: Values) => `${v.firstName.trim()} ${v.lastName.trim()}`;
-const subjectFor = (v: Values) => `New message from aaeyron.tech: ${v.subject.trim()}`;
 
 function FieldLabel({ htmlFor, optional, children }: { htmlFor: string; optional?: boolean; children: ReactNode }) {
   return (
@@ -63,7 +57,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 const sendBtn =
   "group inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 font-medium text-ink aria-disabled:cursor-not-allowed aria-disabled:opacity-50";
 
-/** "Send Me a Message" form for the Contact page. Sends through Web3Forms. */
+/** "Send Me a Message" form for the Contact page. Sends through /api/contact. */
 export default function ContactForm() {
   const uid = useId();
   const id = (f: string) => `${uid}-${f}`;
@@ -114,36 +108,26 @@ export default function ContactForm() {
     // Bots fill the hidden field: pretend it worked, send nothing.
     if (honeypot.current?.value) return finishSuccess();
 
-    if (!ACCESS_KEY) {
-      if (DEV) console.warn("[contact] NEXT_PUBLIC_WEB3FORMS_KEY is not set (add it to .env.local / Vercel and rebuild). The form can't send.");
-      setStatus("error"); // entered text is kept
-      return;
-    }
-
     setStatus("sending");
     try {
-      const email = values.email.trim();
       const res = await fetch(ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          access_key: ACCESS_KEY,
-          subject: subjectFor(values),
-          from_name: "aaeyron.tech contact form",
-          replyto: email, // Web3Forms' Reply-To field, so replying goes straight to the visitor
-          name: fullName(values),
-          email,
-          phone: values.phone.trim() || "Not given",
-          topic: values.subject.trim(),
+          firstName: values.firstName.trim(),
+          lastName: values.lastName.trim(),
+          email: values.email.trim(),
+          phone: values.phone.trim(),
+          subject: values.subject.trim(),
           message: values.message.trim(),
-          botcheck: false,
+          botcheck: "",
         }),
       });
       const data = (await res.json().catch(() => null)) as { success?: boolean } | null;
-      if (!res.ok || !data?.success) throw new Error(`Web3Forms responded ${res.status}`);
+      if (!res.ok || !data?.success) throw new Error(`Contact API responded ${res.status}`);
       finishSuccess();
     } catch (err) {
-      if (DEV) console.error("[contact] Web3Forms send failed:", err);
+      if (DEV) console.error("[contact] send failed:", err);
       setStatus("error"); // entered text is kept
     }
   };
