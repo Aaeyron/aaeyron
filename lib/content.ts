@@ -27,7 +27,7 @@ export const aboutMe = {
   paragraphs: [
     "I’m a 4th-year Information Technology student at Holy Cross of Davao College in Davao City, Philippines. I like building websites and apps that solve real problems.",
     "I work on web apps, mobile apps, backends, and databases. I care about making software that is simple and easy to use.",
-    "I wrote my first “Hello, World!” on August 11, 2023, and I’ve learned best by building ever since. Every project teaches me something new, and I try to do better on the next one.",
+    "I’m also pursuing my own startup idea, where I currently work as the lead developer and lead marketing. Building it has pushed me to handle both the technical side and how to share a product with the people who need it.",
     "Right now, I’m looking for internships, collaborations and other opportunities where I can contribute and keep learning.",
     "I also want to connect with fellow students who love building things. Whether you want to share ideas, talk about careers and ways to improve, or just be part of a small online group where we can learn and grow together, I’d be happy to connect.",
   ],
