@@ -684,7 +684,35 @@ html:has(dialog[open]) {
   from { opacity: 0; transform: translateY(6px); }
 }
 @keyframes reveal-fallback {
-  to { opacity: 1; transform: none; }
+  to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+}
+@keyframes img-unveil {
+  from {
+    opacity: 0.25;
+    transform: scale(1.08);
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes img-scan-sweep {
+  0% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
 }
 
 /* 1 · Page-load entrance */
@@ -699,6 +727,14 @@ html:has(dialog[open]) {
 .enter .draw-x {
   animation: draw-x var(--motion-dur) var(--ease-out) both;
   animation-delay: calc(var(--enter-i, 0) * var(--motion-stagger) + var(--motion-draw-delay));
+}
+.enter .img-reveal {
+  animation: img-unveil 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--enter-i, 0) * var(--motion-stagger) + 120ms);
+}
+.enter .img-scan {
+  animation: img-scan-sweep 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--enter-i, 0) * var(--motion-stagger) + 120ms);
 }
 
 /* 2 · Scroll reveal */
@@ -736,10 +772,59 @@ html.reveal-ready [data-reveal].is-visible .draw-x {
   transform: none;
 }
 
+/* 3b · Image shutter reveal (bottom-to-top exposure wipe + focus pull + scan hairline) */
+.img-reveal {
+  will-change: clip-path, transform, opacity;
+}
+.img-reveal img {
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .group:hover .img-reveal img {
+    transform: scale(1.025);
+  }
+}
+.img-scan {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  background: linear-gradient(
+    to top,
+    transparent 0%,
+    color-mix(in srgb, var(--ink) 45%, transparent) 50%,
+    transparent 51%
+  );
+  background-size: 100% 2px;
+  background-repeat: no-repeat;
+  background-position: bottom;
+}
+html.reveal-ready [data-reveal] .img-reveal {
+  opacity: 0.25;
+  transform: scale(1.08);
+  clip-path: inset(100% 0 0 0);
+  transition:
+    clip-path 760ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 760ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 540ms var(--ease-out);
+  transition-delay: calc(var(--reveal-i, 0) * var(--motion-stagger) + 120ms);
+}
+html.reveal-ready [data-reveal].is-visible .img-reveal {
+  opacity: 1;
+  transform: scale(1);
+  clip-path: inset(0 0 0 0);
+}
+html.reveal-ready [data-reveal].is-visible .img-scan {
+  animation: img-scan-sweep 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--reveal-i, 0) * var(--motion-stagger) + 120ms);
+}
+
 /* Safety net: if JS fails to boot, reveal everything after 2.5s. */
 html.reveal-ready:not(.reveal-js) [data-reveal],
 html.reveal-ready:not(.reveal-js) [data-reveal] .corner,
-html.reveal-ready:not(.reveal-js) [data-reveal] .draw-x {
+html.reveal-ready:not(.reveal-js) [data-reveal] .draw-x,
+html.reveal-ready:not(.reveal-js) [data-reveal] .img-reveal {
   animation: reveal-fallback 0s linear 2.5s forwards;
 }
 
@@ -774,16 +859,23 @@ html.reveal-ready:not(.reveal-js) [data-reveal] .draw-x {
   /* No movement, content shows immediately. */
   [data-reveal],
   [data-reveal] .corner,
-  [data-reveal] .draw-x {
+  [data-reveal] .draw-x,
+  [data-reveal] .img-reveal {
     opacity: 1 !important;
     transform: none !important;
+    clip-path: none !important;
   }
   .enter,
   .enter .corner,
   .enter .draw-x,
+  .enter .img-reveal,
+  .img-scan,
   .page-in,
   .nav-enter {
     animation: none !important;
+  }
+  .img-scan {
+    display: none;
   }
   .status-dot::after {
     display: none;

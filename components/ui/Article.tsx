@@ -76,7 +76,7 @@ export function ImageFrame({
   const isContained = fit.includes("object-contain");
 
   return (
-    <figure className={`relative ${className}`}>
+    <figure className={`group relative ${className}`}>
       <CornerMarks inset="-5px" />
       <div className="field-frame card relative border border-line bg-bg p-3 transition-colors duration-200 hover:border-line-strong">
         {/* Fine diagonal drafting pattern in the outer mat ring (matches PhotoFrame). */}
@@ -104,9 +104,10 @@ export function ImageFrame({
             className="pointer-events-none absolute left-1/2 top-1/2 h-6 w-px -translate-x-1/2 -translate-y-1/2 bg-line-strong opacity-60"
           />
 
-          <div className="relative h-full w-full">
+          <div className="img-reveal relative h-full w-full overflow-hidden">
             <Image src={src} alt={alt} fill priority={priority} sizes={sizes} className={fit} />
           </div>
+          <span aria-hidden className="img-scan" />
         </div>
 
         {label && (

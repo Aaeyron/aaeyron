@@ -32,9 +32,9 @@ export default function PhotoFrame({
   className?: string;
 }) {
   return (
-    <figure className={`relative ${className}`}>
+    <figure className={`group relative ${className}`}>
       <CornerMarks />
-      <div className="field-frame card relative border border-line bg-bg p-3">
+      <div className="field-frame card relative border border-line bg-bg p-3 transition-colors duration-200 hover:border-line-strong">
         <span
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(135deg,var(--lines)_0_1px,transparent_1px_6px)]"
@@ -46,15 +46,32 @@ export default function PhotoFrame({
         )}
 
         <div className={`relative ${aspect} overflow-hidden border border-[var(--field-line)] bg-surface`}>
-          <Image
-            src={src}
-            alt={alt}
-            fill
-            sizes={sizes}
-            priority={priority}
-            placeholder={typeof src === "string" ? "empty" : "blur"}
-            className={`object-cover ${position}`}
+          {/* Subtle placeholder grid & crosshair visible briefly as the shutter unveils the photo. */}
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--lines)_1px,transparent_1px),linear-gradient(to_bottom,var(--lines)_1px,transparent_1px)] bg-[size:20px_20px] opacity-60"
           />
+          <span
+            aria-hidden
+            className="pointer-events-none absolute left-1/2 top-1/2 h-px w-6 -translate-x-1/2 -translate-y-1/2 bg-line-strong opacity-60"
+          />
+          <span
+            aria-hidden
+            className="pointer-events-none absolute left-1/2 top-1/2 h-6 w-px -translate-x-1/2 -translate-y-1/2 bg-line-strong opacity-60"
+          />
+
+          <div className="img-reveal relative h-full w-full overflow-hidden">
+            <Image
+              src={src}
+              alt={alt}
+              fill
+              sizes={sizes}
+              priority={priority}
+              placeholder={typeof src === "string" ? "empty" : "blur"}
+              className={`object-cover ${position}`}
+            />
+          </div>
+          <span aria-hidden className="img-scan" />
         </div>
 
         <figcaption className="relative mt-3 flex items-center gap-3 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-muted">
