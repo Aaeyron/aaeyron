@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { aiWorkflow, certifications, selectedProjects } from "@/lib/content";
+import { aiWorkflow, selectedProjects } from "@/lib/content";
 import BackgroundBoxes from "@/components/layout/BackgroundBoxes";
 import Hero from "@/components/home/Hero";
 import TechStack from "@/components/home/TechStack";
 import GitHubContributions from "@/components/home/GitHubContributions";
 import ContactBlock from "@/components/home/ContactBlock";
 import SelectedProjectCard from "@/components/projects/SelectedProjectCard";
-import { CertificateList } from "@/components/certificates/CertificateCard";
+import ProofOfIdentity from "@/components/home/ProofOfIdentity";
 import { Highlight, SectionHeader, Tag } from "@/components/ui/primitives";
 
 // Re-render hourly so the internship "incoming" → "currently" switch also reaches the HTML.
@@ -64,13 +64,12 @@ export default function Home() {
           <SectionHeader
             id="certs-title"
             index="03"
-            label="Certifications"
-            title={<>Skills, <Highlight>certified</Highlight>.</>}
-            action={<MoreLink href="/certificates">View all certificates</MoreLink>}
+            label="Proof of work"
+            title={<>Proof of identity and <Highlight>capabilities</Highlight>.</>}
           >
-            <p>Courses I’ve completed.</p>
+            <p>How I think, use AI tools, and deliver real software.</p>
           </SectionHeader>
-          <CertificateList certs={certifications.filter((c) => !c.certificatesPageOnly)} />
+          <ProofOfIdentity />
         </div>
       </section>
 
