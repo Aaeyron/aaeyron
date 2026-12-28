@@ -1171,6 +1171,27 @@ export const blogPosts: BlogPost[] = [
     takeaway: "Treat AI as a helpful tool, not a shortcut. Write clear instructions, test the results, and stay responsible for your work.",
     relatedLink: { label: "See my AI workflow on About", href: "/about#workflow-title" },
   },
+  {
+    slug: "claude-vs-codex-vs-antigravity",
+    tag: "AI Tools",
+    date: "December 2026",
+    dateIso: "2026-12-28",
+    readTime: "5 min read",
+    title: "Claude vs. Codex vs. Antigravity: My Top 3 AI Coding Tools",
+    shortTitle: "Claude vs. Codex vs. Antigravity",
+    summary: "My honest ranking of Claude, Codex, and Antigravity after using all three on my projects, capstone work, and complete app builds.",
+    paragraphs: [
+      "A lot of developers and students today talk about which AI coding tool is the best. After using Antigravity, Codex, and Claude on my own projects, capstone work, and daily tasks, I have my own clear ranking. Each tool is good at different things, and knowing where each one helps most is better than expecting one tool to do everything.",
+      "My number 3 pick is Antigravity. Antigravity works best for me when I want to build the first working version of a system or software quickly. It is also very useful when planning the system structure from the start and checking every layer of the code before moving forward. Even though it is third on my list, it is still a great tool whenever I want to plan how everything connects and make sure each part of the app is solid.",
+      "My number 2 pick is Codex, which is my second best AI agent tool overall. Codex helped me a lot across general daily tasks, especially during our capstone project and even when working on our papers. What I like most about Codex is that it gives great results for its price. It is much more affordable than Claude, and even though it still costs a bit, the price feels very friendly for students and builders.",
+      "For design and coding skills, I would rate Codex a 9.5 out of 10. It handles page layouts, clean design, and code updates very well. Still, there are times when you really need to review its output carefully before agreeing with it. No matter how smart an AI tool is, checking its work first helps stop small mistakes from becoming bigger problems later.",
+      "My number 1 pick is Claude, and honestly, it does not need much explanation. For coding, I rate Claude a straight 10 out of 10. From frontend screens to backend logic, databases, and getting an entire app ready to go live, Claude feels ahead of the rest across the whole build.",
+      "What makes Claude stand out the most compared to the other two tools is how well it fixes bugs and errors. Whenever something breaks in a confusing way or a problem affects several parts of the project, Claude understands what is going on faster and gives cleaner fixes than both Codex and Antigravity. It is the tool I trust most when the work gets hard and everything needs to run smoothly.",
+      "Using all three showed me that you do not need to stick to only one tool. I use Antigravity to get a first working version ready, plan the system structure, and check each layer of code. I use Codex as a strong and affordable tool for design, coding, and capstone work. And when I need 10 out of 10 coding and better bug fixing from start to finish, Claude is still number one for me.",
+    ],
+    takeaway: "Every AI tool has its own strength. Pick the right one for the task, always check the output before you agree with it, and stay in charge of your final work.",
+    relatedLink: { label: "See my AI workflow on About", href: "/about#workflow-title" },
+  },
 ];
 
 /** Navbar, phone menu and footer links. No "Home": the logo and the "← Home" links cover it. */
