@@ -27,16 +27,8 @@ export default function CertificateCard({
 
   return (
     <article aria-labelledby={titleId}>
-      {/* Drafting index header: number · issuer, animated hairline, and issue date with end tick. */}
-      <div className="mb-7 flex items-center gap-3 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-muted">
-        {num && <span className="font-semibold text-ink">{num}</span>}
-        <span className="truncate">{cert.issuer}</span>
-        <span aria-hidden className="draw-x h-px min-w-8 flex-1 bg-line-strong" />
-        <time dateTime={cert.dateIso} className="hidden shrink-0 sm:inline">
-          {cert.date}
-        </time>
-        <span aria-hidden className="h-2 w-px shrink-0 bg-ink" />
-      </div>
+      {/* A plain hairline separates each certificate. */}
+      <span aria-hidden className="mb-8 block h-px bg-line-strong" />
 
       <div className="grid gap-8 lg:grid-cols-[min(28%,310px)_minmax(0,1fr)] lg:items-start lg:gap-12">
         <ImageFrame
