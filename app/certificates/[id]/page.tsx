@@ -84,7 +84,6 @@ export default async function CertificateDetail({ params }: { params: Promise<{ 
           alt={cert.alt}
           aspect="aspect-[1.3]"
           fit="object-contain"
-          label={cert.date}
           fig={`Cert. ${String(certIndex + 1).padStart(2, "0")}`}
           priority
           sizes="(min-width: 1024px) 640px, 100vw"

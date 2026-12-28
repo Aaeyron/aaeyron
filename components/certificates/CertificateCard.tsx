@@ -23,7 +23,6 @@ export default function CertificateCard({
   const H = headingLevel;
   const titleId = `cert-${cert.id}`;
   const num = index !== undefined ? String(index + 1).padStart(2, "0") : null;
-  const skills = cert.details?.skills?.slice(0, 4);
 
   return (
     <article aria-labelledby={titleId}>
@@ -36,7 +35,6 @@ export default function CertificateCard({
           alt={cert.alt}
           aspect="aspect-[1.3]"
           fit="object-contain"
-          label={cert.date}
           fig={num ? `Cert. ${num}` : "Cert."}
           sizes="(min-width: 1024px) 310px, 310px"
           className="w-full max-w-[310px] self-start"
@@ -47,33 +45,17 @@ export default function CertificateCard({
           <span aria-hidden className="pointer-events-none absolute bottom-1 left-0 top-1 w-px bg-line" />
           <span aria-hidden className="pointer-events-none absolute left-0 top-1 h-px w-3 bg-ink" />
 
-          <p className="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-muted">
-            <span className="text-ink">{cert.tag ?? "Completed"}</span>
-            {cert.finalProject && (
-              <>
-                {" "}
-                <span aria-hidden className="text-line-strong">/</span> Final project
-              </>
-            )}
-          </p>
-
-          <H id={titleId} className="mt-2.5 text-2xl font-semibold leading-tight tracking-[-0.025em] text-ink sm:text-[1.75rem]">
+          <H id={titleId} className="text-2xl font-semibold leading-tight tracking-[-0.025em] text-ink sm:text-[1.75rem]">
             {cert.title}
           </H>
           {cert.description && (
             // Short preview only (3 lines); the full text is on /certificates/<id>.
-            <p className="mt-3.5 line-clamp-3 max-w-[65ch] text-base leading-[1.7] text-muted sm:text-[1.0625rem]">
+            <p className="mt-4 line-clamp-3 max-w-[65ch] text-base leading-[1.7] text-muted sm:text-[1.0625rem]">
               {cert.description}
             </p>
           )}
 
-          {skills && skills.length > 0 && (
-            <p className="mt-4 font-mono text-xs text-muted">
-              {skills.join(" / ")}
-            </p>
-          )}
-
-          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-line pt-3">
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-line pt-3">
             <Link href={`/certificates/${cert.id}`} className={textLink}>
               View details
               <span className="sr-only"> for {cert.title}</span>
